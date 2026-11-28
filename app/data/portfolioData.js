@@ -35,6 +35,14 @@ export const contactIntro = {
   title: "연락처",
 };
 
+// 연락처 아래 버튼 줄. 페이지 끝에서 바로 다음 행동으로 이어지게 둡니다(11-28).
+// 첫 칸이 주 행동이고, href 가 "mailto:" 면 profile.email 을 붙입니다.
+export const contactActions = [
+  { label: "메일 보내기", href: "mailto:", primary: true },
+  { label: "이력서 PDF 받기", href: "/resume.pdf", download: true },
+  { label: "GitHub 보기", href: "https://github.com/mick243", external: true },
+];
+
 // 없는 주소로 들어왔을 때 보이는 화면(app/not-found.js)의 문구입니다.
 export const notFound = {
   title: "찾는 페이지가 없어요",

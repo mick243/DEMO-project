@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Reveal from "./Reveal";
-import { profile, contactIntro } from "../data/portfolioData";
+import { profile, contactIntro, contactActions } from "../data/portfolioData";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
@@ -35,6 +35,19 @@ export default function Contact() {
             <div className="contact-info-item">
               <div className="contact-info-label">위치</div>
               <div className="contact-info-value">{profile.location}</div>
+            </div>
+            <div className="contact-actions">
+              {contactActions.map((a) => (
+                <a
+                  key={a.label}
+                  href={a.href === "mailto:" ? `mailto:${profile.email}` : a.href}
+                  className={`btn ${a.primary ? "btn-primary" : "btn-ghost"}`}
+                  {...(a.download ? { download: true } : {})}
+                  {...(a.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  {a.label}
+                </a>
+              ))}
             </div>
           </Reveal>
 
