@@ -77,7 +77,6 @@ export const projects = [
     thumbnail: "/projects/arcade-finder/thumb.jpg",
     // 홈 프로젝트 카드에 쓰는 한 줄 설명과 대표 성과입니다.
     cardSummary: "리듬게임 유저를 위한 오락실 지도와 실시간 제보 서비스",
-    cardHighlight: "지도 첫 렌더 −75% · 서버 응답 p95 −86%",
     hero: "/projects/arcade-finder/01-map.jpg",
     tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "k6", "Vitest", "Gemini"],
     // type(상세 제목 아래 '개인 프로젝트 (1인 개발)' 줄)과 focus(가장 중요하게 본 것)는 2026.11.15 사용자 요청으로 뺐습니다.
@@ -710,7 +709,6 @@ export const projects = [
     updated: "2026.11.12",
     thumbnail: "/projects/petmedisearch/thumb.jpg",
     cardSummary: "팀으로 만든 반려동물 병원 · 약국 찾기 앱을 2년 뒤 혼자 다시 만든 프로젝트",
-    cardHighlight: "업종 전환 시 지도 재조회 6 → 0 · 목록 응답 30.7MB → 4.6KB",
     // 세로로 긴 모바일 화면을 상세 상단에 그대로 쓰면 히어로가 3천 픽셀이 됩니다.
     // 실제 화면 두 장을 16:10 으로 세워 둔 같은 이미지를 씁니다.
     hero: "/projects/petmedisearch/thumb.jpg",
@@ -1297,7 +1295,6 @@ export const projects = [
     thumbnail: "/projects/one-line-desk/thumb.jpg",
     // 홈 카드 한 줄 설명과 대표 성과(열린 PR #35 의 칸). 그 PR 이 병합되기 전에는 화면에 쓰이지 않습니다.
     cardSummary: "회의실 · 탕비실 · 문의를 한 줄로 묻고 확인 카드로 받는 사내 안내 데스크",
-    cardHighlight: "AI와 규칙이 같을 때만 바로 예약 · 담당 카드 오답 5 → 0 · 자동 테스트 1,608건",
     hero: "/projects/one-line-desk/01-home.jpg",
     tags: ["TypeScript", "React", "Fastify", "PostgreSQL", "PGlite", "Vitest", "MCP", "Fly.io"],
     type: "개인 프로젝트 (1인 개발 · 에이전트 팀)",
@@ -2158,7 +2155,6 @@ export const projects = [
     // RANGE(range8.kr) 데스크톱 메인 화면을 1600x1000 으로 찍어 900x563 으로 줄인 것입니다.
     thumbnail: "/projects/outsourcing/thumb.jpg",
     cardSummary: "카페24 기반 쇼핑몰 두 곳의 UI/UX 구현과 퍼블리싱",
-    cardHighlight: "RANGE · Deeto 모두 기한 안에 오픈",
     tags: ["UI/UX", "카페24", "Figma", "퍼블리싱"],
     type: "외주 프로젝트",
     role: "UI/UX · 퍼블리싱",
