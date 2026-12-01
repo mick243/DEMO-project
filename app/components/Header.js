@@ -4,11 +4,11 @@ import { useState } from "react";
 
 // 프로젝트 상세 페이지에서도 동작하도록 루트 기준 앵커를 씁니다.
 const NAV = [
-  { href: "/#about", label: "소개" },
   { href: "/#skills", label: "기술 스택" },
   { href: "/#projects", label: "프로젝트" },
   // { href: "/#process", label: "진행 방식" },
   { href: "/#education", label: "교육" },
+  { href: "/#about", label: "이력서와 연락처" },
   // 연락처는 11-30 에 소개 섹션 안으로 합쳐 '소개' 가 함께 맡습니다.
 ];
 

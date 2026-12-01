@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import Icon from "./Icons";
 import { profile, profileJson, heroActions, heroChecklist } from "../data/portfolioData";
 
@@ -56,9 +57,9 @@ export default function Hero() {
           <a href="#projects" className="btn btn-primary">
             {heroActions.primary}
           </a>
-          <a href="#contact" className="btn btn-ghost">
+          <Link href="/resume" className="btn btn-ghost">
             {heroActions.secondary}
-          </a>
+          </Link>
         </div>
       </div>
 

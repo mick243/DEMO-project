@@ -22,12 +22,12 @@ export const heroChecklist = [
 // 히어로 버튼. 주 행동은 프로젝트 보기 하나입니다(DESIGN_PROMPT.md 1화면 1행동).
 export const heroActions = {
   primary: "프로젝트 보기",
-  secondary: "연락처 보기",
+  secondary: "이력서 보기",
 };
 
-// 소개 섹션 제목입니다.
+// 맨 아래 섹션 제목입니다. 자기소개 글 없이 이력서 · GitHub · 연락처만 있어 이름을 맞췄고, 맨 아래로 옮겼습니다(12-01).
 export const aboutIntro = {
-  title: "소개",
+  title: "이력서와 연락처",
 };
 
 // 소개 섹션 아래 연락처 줄. 연락처 섹션을 따로 두지 않고 소개에 합쳤습니다(11-30).

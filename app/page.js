@@ -15,11 +15,12 @@ export default function Home() {
         <div className="container">
           <Hero />
         </div>
-        <About />
         <Skills />
         <Projects />
         {/* <Process /> */}
         <Education />
+        {/* 이력서 · GitHub · 연락처는 다 본 뒤에 오도록 맨 아래에 둡니다(12-01). */}
+        <About />
       </main>
       <Footer />
     </>
