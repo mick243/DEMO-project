@@ -44,6 +44,55 @@ function scrollToIndex(el, i) {
   el.scrollTo({ top: slide.offsetTop, left: slide.offsetLeft, behavior: reduce ? "auto" : "smooth" });
 }
 
+// 카드 대표 화면. video 가 있는 프로젝트는 짧은 무음 실행 영상을 반복 재생합니다.
+// 지금 보이는 카드이고 화면 안에 들어왔을 때만 재생하고, 그 전에는 영상을 받지 않습니다(preload=none).
+// 움직임 줄이기를 켠 사람에게는 영상 대신 썸네일만 보여 줍니다. 썸네일은 영상이 뜨기 전 첫 화면(poster)도 맡습니다.
+function CardMedia({ project, active, eager }) {
+  const ref = useRef(null);
+  const [still, setStill] = useState(true);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    if (!project.video) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setStill(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [project.video]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [still]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (active && inView) el.play().catch(() => {});
+    else el.pause();
+  }, [active, inView, still]);
+
+  if (!project.video || still) {
+    return <img src={project.thumbnail} alt={`${project.name} 화면`} loading={eager ? "eager" : "lazy"} />;
+  }
+  return (
+    <video
+      ref={ref}
+      src={project.video}
+      poster={project.videoPoster || project.thumbnail}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={`${project.name} 실행 화면`}
+    />
+  );
+}
+
 export default function Projects() {
   const stageRef = useRef(null);
   const navRef = useRef(null);
@@ -175,7 +224,7 @@ export default function Projects() {
                   >
                     <Link href={`/projects/${p.slug}`} className="pj-card card">
                       <div className="pj-media">
-                        <img src={p.thumbnail} alt={`${p.name} 화면`} loading={i === 0 ? "eager" : "lazy"} />
+                        <CardMedia project={p} active={active === i} eager={i === 0} />
                       </div>
                       <div className="pj-body">
                         <p className="pj-meta">

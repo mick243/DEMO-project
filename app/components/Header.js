@@ -9,7 +9,7 @@ const NAV = [
   { href: "/#projects", label: "프로젝트" },
   // { href: "/#process", label: "진행 방식" },
   { href: "/#education", label: "교육" },
-  { href: "/#contact", label: "문의" },
+  // 연락처는 11-30 에 소개 섹션 안으로 합쳐 '소개' 가 함께 맡습니다.
 ];
 
 export default function Header() {
