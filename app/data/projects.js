@@ -400,7 +400,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/01-map.jpg",
         anim: "/projects/arcade-finder/01-map.webp",
-        caption: "전국 900곳 넘는 오락실. 화면 안에 들어온 마커만 그립니다.",
+        caption: "전국 900곳이 넘는 오락실을 지도에 올렸습니다. 다만 마커는 지금 화면 안에 들어온 것만 그립니다.",
         tech: [
           { text: "지도 기본 마커를 직접 만든 오버레이로 바꾸고, 그 뒤 점 중심이 실제 위치와 어긋나던 기준점(줌 12 에서 약 680m)을 바로잡았습니다.", code: ["new naver.maps.Marker({ position, map, icon: markerIcon(arcade, selected) })","class Impl extends naver.maps.OverlayView { … }","anchor: new naver.maps.Point(0, 0)"] },
           { text: "마커 위치를 transform 으로 옮기고, 합성 레이어를 늘리던 will-change 는 내 위치 마커에만 남겼습니다.", code: ["style=\"position: absolute; … left: 138px; top: 199px;\"","this.element.style.transform = `translate3d(${x}px, ${y}px, 0)`","if (options.promote) this.element.style.willChange = 'transform';"] },
@@ -411,7 +411,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/02-gps-filter.jpg",
         anim: "/projects/arcade-finder/02-gps-filter.webp",
-        caption: "GPS 추적 기준점과 기종 AND 필터. 걸어가면 반경 · 거리 · 순위가 따라옵니다.",
+        caption: "GPS로 내 위치를 기준점으로 잡고 기종을 여러 개 고르면, 그 기종이 모두 있는 곳만 남습니다. 걸어가는 동안 반경과 거리, 순위도 함께 따라옵니다.",
         tech: [
           { text: "위치를 한 번만 받던 것을 계속 따라가게 바꿨습니다. 15m 미만 이동은 무시하고, 정확도가 300m 보다 나쁜 좌표는 버려 순위가 튀지 않습니다.", code: ["navigator.geolocation.getCurrentPosition((pos) => setCenter({ lat: …, lng: … }))","if (prev && distanceKm(prev, next) < MIN_MOVE_KM) return;"] },
           { text: "거리 · 순위 계산을 서버 정렬에서 브라우저로 옮기고, 서버에는 기준점이 300m 이상 움직였을 때만 다시 묻습니다.", code: ["ORDER BY b.distance_km ASC NULLS LAST, b.name ASC","prev && distanceKm(prev, origin) < REFETCH_MOVE_KM ? prev : origin"] },
@@ -422,17 +422,18 @@ export const projects = [
         src: "/projects/arcade-finder/03-search.jpg",
         anim: "/projects/arcade-finder/03-search.webp",
         caption:
-          "지점 이름은 항상 그리지 않고, 누르거나 호버했을 때만 띄웁니다. ‘서울대 짱’같이 유사 언어로 검색하면 DB에서 탐색해서 지점을 찾습니다.",
+          "지점 이름은 늘 띄워 두지 않고 누르거나 마우스를 올렸을 때만 보여 줍니다. ‘서울대 짱’처럼 상호 조각까지 쓰면 맞는 한 곳을 바로 골라 상세를 열고, ‘서울대입구’처럼 지명만 쓰면 그 주변을 찾습니다.",
         tech: [
           { text: "늘 보이던 지점 이름을 점으로 접어 두고, 마우스를 올리거나 골랐을 때만 펼칩니다. 칠할 면적이 97% 줄었습니다.", code: ["<span class=\"mk-label\">${escapeHtml(arcade.name)}</span>",".mk .mk-label { display: none } / .mk:hover .mk-label { display: inline }"] },
           { text: "펼친 이름이 옆 마커에 가려지던 것을, 안쪽 요소가 아니라 오버레이 전체를 맨 위로 올려 고쳤습니다.", code: [".mk:hover { … z-index: 8; }","handleEnter = () => { this.element.style.zIndex = String(HOVER_Z); };"] },
           { text: "검색어를 낱말로 나눠, 낱말마다 이름이나 주소 어느 한쪽에 걸리면 찾습니다(‘홍대 짱’ → ‘짱오락실 홍대점’). 그 뒤 제어 문자가 섞이면 서버 오류가 나던 것도 막았습니다.", code: ["a.name ILIKE '%' || $3::text || '%' OR a.address ILIKE '%' || $3::text || '%'","SELECT bool_and(a.name ILIKE '%' || t || '%' OR …) FROM unnest($3::text[]) AS t","q.replace(/\\p{Cc}/gu, ' ').trim().split(/\\s+/).filter(Boolean).slice(0, 8)"] },
+          { text: "상호 조각까지 이름에 모두 든 곳이 딱 한 곳이면, 지명으로 읽혀도 지역 검색으로 넘기지 않고 그곳을 바로 고릅니다(‘서울대 짱’ → 짱오락실 서울대입구점). 지명만 쓰면 그대로 그 주변을 찾습니다.", code: ["}): { action: 'fit' | 'place' | 'none'; fallbackFit: boolean } {", "if (namedPick) return { action: 'pick', fallbackFit: false };"] },
         ],
       },
       {
         src: "/projects/arcade-finder/04-assistant.jpg",
         anim: "/projects/arcade-finder/04-assistant.webp",
-        caption: "오락실 도우미. 앱 안쪽 데이터로 답하고, 범위 밖 질문에는 답하지 않습니다.",
+        caption: "오락실 도우미는 앱 안의 데이터로만 답합니다. 범위를 벗어난 질문에는 답하지 않습니다.",
         tech: [
           { text: "Gemini 에게 앱 DB 를 조회하는 함수를 쥐여 줘서 앱 안의 데이터로 답합니다. 결과를 8곳에서 자르던 것을 쪽 나누기로 바꾸고, 기종 별칭도 풀어 줍니다.", code: ["const MAX_ROWS = 8; … m.name.toLowerCase().includes(needle)","PAGE_SIZE = 5 · MAX_PAGE = 20 · pageOf(args.page)","resolveMachines(name, await listMachines())"] },
           { text: "범위 밖 질문은 정해 둔 한 문장으로 거절합니다. 거절할 때는 도구도 검색도 부르지 않도록 규칙을 다시 썼습니다.", code: ["…는 도구를 부르지 말고 \"…리듬게임에 대해서만 답할 수 있어요.\" 한 문장으로만 거절","범위 밖 질문은 **도구도 검색도 부르지 말고** 다음 한 문장으로만 거절합니다"] },
@@ -444,7 +445,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/05-report.jpg",
         anim: "/projects/arcade-finder/05-report.webp",
-        caption: "기체 1대가 1행. 1호기 · 2호기 · 3호기의 컨디션을 따로 제보합니다.",
+        caption: "기체 한 대가 한 줄입니다. 그래서 1호기, 2호기, 3호기의 상태를 따로따로 제보합니다.",
         tech: [
           { text: "기종마다 대수만 적던 표를 기체 한 대를 한 줄로 두는 표로 바꿔, 1호기 · 2호기 상태를 따로 받습니다.", code: ["arcade_machines (arcade_id, machine_id, cabinet_count, condition)","arcade_cabinets (… cabinet_no …) UNIQUE (arcade_id, machine_id, cabinet_no)"] },
           { text: "상태 점수는 최근 30일 제보와 등록 상태를 함께 평균 내 1 ~ 5 정수로 반올림해 보여 줍니다.", code: "ROUND((COALESCE(rep.total, 0) + COALESCE(c.condition, 0))::numeric / …)::int" },
@@ -454,7 +455,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/06-live-feed.jpg",
         anim: "/projects/arcade-finder/06-live-feed.webp",
-        caption: "실시간 제보 피드. 30초마다 자동 갱신됩니다.",
+        caption: "올라온 제보는 실시간 피드에 모이고, 피드는 30초마다 저절로 새로 고쳐집니다.",
         tech: [
           { text: "제보 피드는 30초마다 새로 불러옵니다. 서버 오류 한 번에 목록이 비던 것을 고쳐, 실패하면 옛 목록을 두고 안내만 띄웁니다.", code: ["await fetch(`/api/reports?${params}`).then((r) => r.json());","if (!res.ok) { setLoadError(…); return; } … catch { … }"] },
           { text: "검색 입력은 300ms 동안 모았다가 보내고, 엔터 · 버튼은 기다리지 않고 바로 찾습니다. 모바일 한글 입력 중 엔터로 마지막 글자가 빠지던 것도 고쳤습니다.", code: ["const submitSearch = () => setDebouncedQ(q);","const submitSearch = (value: string) => { setQ(value); setDebouncedQ(value); };"] },
@@ -465,7 +466,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/07-tier.jpg",
         anim: "/projects/arcade-finder/07-tier.webp",
-        caption: "서열표. 클리어한 사람의 투표 평균으로 같은 레벨 안의 체감 난이도를 배치합니다.",
+        caption: "서열표는 그 채보를 클리어한 사람들의 투표 평균으로 같은 레벨 안의 체감 난이도 순서를 매깁니다.",
         tech: [
           { text: "‘클리어한 사람만 투표’ 를 DB 규칙으로 막아, API 를 우회해도 표가 들어가지 않습니다.", code: "FOREIGN KEY (player_id, chart_id) REFERENCES clear_records (player_id, chart_id)" },
           { text: "평균과 등급은 투표가 들어올 때 그 채보만 다시 계산해 두고, 볼 때는 계산하지 않습니다.", code: "UPDATE charts c SET vote_count = sc.n, avg_vote = …, tier_code = CASE … END" },
@@ -475,7 +476,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/08-tier-special.jpg",
         anim: "/projects/arcade-finder/08-tier-special.webp",
-        caption: "투표가 갈리면 ‘개인차’, 특수 패턴 표시가 3명 이상이면 ‘특수패턴’ 칸으로 옮겨집니다.",
+        caption: "투표가 갈리는 채보는 ‘개인차’ 칸으로, 특수 패턴 표시가 3명 이상 모인 채보는 ‘특수패턴’ 칸으로 옮겨 갑니다.",
         tech: [
           { text: "표가 적으면 ‘미정’, 표가 크게 갈리면 ‘개인차’, 나머지는 가장 가까운 등급에 놓습니다.", code: "WHEN sc.n < sc.min_votes THEN 'undecided' WHEN sc.convergence < … THEN 'unique'" },
           { text: "특수 패턴 표시는 처음엔 한 사람이 켜면 모두에게 보였는데, 누가 표시했는지 기록해 3명 이상일 때만 ‘특수패턴’ 칸으로 옮기게 바꿨습니다.", code: ["ALTER TABLE charts ADD COLUMN IF NOT EXISTS is_special BOOLEAN …","special_marks (player_id, chart_id) PK · special_count >= special_min"] },
@@ -485,7 +486,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/09-community.jpg",
         anim: "/projects/arcade-finder/09-community.webp",
-        caption: "게임 탭 10개 + ‘전체’. 탭은 테이블이 아니라 컬럼입니다.",
+        caption: "게임마다 탭이 하나씩, 모두 10개에 ‘전체’ 탭이 더 있습니다. 탭을 나누는 건 따로 만든 테이블이 아니라 컬럼 하나입니다.",
         tech: [
           { text: "게임마다 테이블을 나누지 않고 글에 게임 칸 하나를 둬서, 게임이 늘어도 테이블은 늘지 않습니다.", code: "machine_id INTEGER REFERENCES machines(id) ON DELETE CASCADE," },
           { text: "말머리는 별도 표로 둬서, 고정 목록을 코드에 박지 않았습니다.", code: "category TEXT NOT NULL REFERENCES board_categories(code)," },
@@ -497,7 +498,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/10-post-image.jpg",
         anim: "/projects/arcade-finder/10-post-image.webp",
-        caption: "이미지를 본문 안 원하는 위치에 5장까지 넣습니다.",
+        caption: "사진은 본문 안 원하는 자리에 끼워 넣고, 한 글에 5장까지 넣습니다.",
         tech: [
           { text: "서식 없이 글자만 저장하던 편집기를 Tiptap 으로 바꾸고, 저장은 HTML 이 아니라 JSON 으로 합니다. HTML 을 그대로 그리지 않아 스크립트를 끼워 넣을 틈이 없습니다.", code: ["serialize(): out += child.nodeValue … imageMarker(id)","posts.body_doc JSONB ← normalizeDoc(doc) → <RichText>"] },
           { text: "사진과 동영상은 합쳐서 한 글에 5개까지 넣습니다.", code: "if (ids.length > MAX_ATTACHMENTS_PER_POST) … '첨부는 사진·동영상 합쳐 5개까지'" },
@@ -508,7 +509,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/11-post-video.jpg",
         anim: "/projects/arcade-finder/11-post-video.webp",
-        caption: "영상 첨부와 유튜브 링크 임베드.",
+        caption: "동영상 파일을 고르면 서버로 올라가는 동안 ‘올리는 중…’이 뜨고, 다 올라가면 커서 자리에 플레이어가 들어갑니다. 유튜브는 주소만 붙여도 본문에 영상이 박히고, 올린 글의 영상은 화면에 보일 때만 불러옵니다.",
         tech: [
           { text: "유튜브 링크는 영상 id 만 저장하고, 추적 쿠키가 없는 주소는 코드가 만듭니다.", code: "return `https://www.youtube-nocookie.com/embed/${videoId}`;" },
           { text: "유튜브 · 사진 · 동영상은 화면에 보일 때만 불러오고, 16:9 자리를 미리 잡아 화면이 밀리지 않습니다. 측정 글의 첫 화면 첨부 전송이 19.44MB 에서 0 이 됐습니다.", code: ["<iframe src={youtubeEmbedUrl(videoId)} title=\"유튜브 영상\" … allowFullScreen />","<iframe … loading=\"lazy\" />"] },
@@ -1016,7 +1017,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/01-home.jpg",
         anim: "/projects/petmedisearch/01-home.webp",
-        caption: "홈. 아이 카드와 다음 접종 D-day, 즐겨찾기 수, 커뮤니티 최신 글을 한 화면에.",
+        caption: "홈 한 화면에 아이 카드와 다음 접종까지 남은 날, 즐겨찾기 수, 커뮤니티 최신 글을 모았습니다.",
         tech: [
           { text: "접종 D-day 는 화면에서 셉니다. 날짜만 있는 값을 보는 사람의 자정 기준으로 읽도록 고쳐, 시간대 때문에 하루 어긋나던 것을 막았습니다.", code: ["const target = new Date(date);","const target = parseServerTime(date);"] },
           { text: "‘오후 2시 반 예약’ 처럼 시각도 적을 수 있게, 날짜 칸은 그대로 두고 시각 칸을 따로 더했습니다.", code: "ADD COLUMN `due_time` time NULL DEFAULT NULL … AFTER `due_date`" },
@@ -1026,7 +1027,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/02-map.jpg",
         anim: "/projects/petmedisearch/02-map.webp",
-        caption: "지도. 화면에 들어온 범위만 조회하고, 줌이 넓으면 서버가 집계한 숫자 풍선을 그립니다.",
+        caption: "지도는 지금 보이는 범위만 조회합니다. 넓게 볼 때는 서버가 미리 세어 둔 숫자 풍선으로 묶어서 보여 줍니다.",
         tech: [
           { text: "처음에는 시설 전체를 한 번에 받았습니다(응답 13MB, 마커 2만 개). 지금은 지도가 멈추면 화면 범위 안의 시설만, 화면 가운데에 가까운 것부터 받습니다.", code: ["SELECT * FROM medical_facilities WHERE 1=1 … LIMIT 10000","AND lat BETWEEN ? AND ? AND lng BETWEEN ? AND ?","ORDER BY (POW(lat - ?, 2) + POW(lng - ?, 2)) ASC"] },
           { text: "줌을 넓히면 마커 대신 서버가 격자로 센 숫자 풍선만 그립니다. 개수로 잘라 보내면 잘린 지역이 통째로 사라지던 문제도 함께 풀렸습니다.", code: ["filteredResults.map((place) => (<MapMarker …","<MarkerClusterer averageCenter={true} minLevel={5}>","ROUND(lat, ${digits}) AS cellLat … GROUP BY cellLat, cellLng"] },
@@ -1036,7 +1037,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/03-map-filter.jpg",
         anim: "/projects/petmedisearch/03-map-filter.webp",
-        caption: "업종 필터. 병원만, 약국만, 또는 전체.",
+        caption: "업종 필터로 병원만, 약국만, 또는 둘 다 골라 봅니다.",
         tech: [
           { text: "업종을 바꾸면 고른 업종만 서버에 다시 묻습니다. 처음에는 숫자 풍선(집계)에 업종이 전해지지 않아 필터가 무시되고 있었습니다.", code: ["if (selectedCategory === 'onlyHospital') return place.type === '병원';","...(selectedCategory === 'onlyHospital' ? { type: '병원' } : …)"] },
           { text: "업종을 빠르게 바꾸면 먼저 보낸 응답이 늦게 와 새 결과를 덮어써 지도가 요동쳤습니다. 요청에 순번을 매겨 최신 응답만 반영합니다.", code: ["const cells = await fetchPlaceClusters({…}); setClusters(cells);","const seq = ++requestSeqRef.current; … if (seq !== …current) return;"] },
@@ -1046,7 +1047,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/04-search.jpg",
         anim: "/projects/petmedisearch/04-search.webp",
-        caption: "지역명이나 지점명으로 검색하면 지도가 첫 결과로 옮겨 갑니다.",
+        caption: "지역 이름이나 지점 이름으로 검색하면 지도가 첫 번째 결과로 옮겨 갑니다.",
         tech: [
           { text: "이름이 바뀐 광역 지역(세종특별자치시 · 강원특별자치도 등)을 옛 이름으로 쳐도 찾도록, 검색어를 실제 저장 표기로 넓혀 줍니다. ‘세종시’ 는 0건에서 132건이 됐습니다.", code: ["AND (bplcnm LIKE ? OR rdnwhladdr LIKE ? OR sitewhladdr LIKE ?)","REGION_ALIASES = { '세종시': '세종특별자치시', … }"] },
           { text: "검색어를 낱말로 나눠 상호에 그대로 맞을수록 위로 올립니다. 검색 로직은 따로 떼어 테스트를 붙였습니다.", code: ["AND (bplcnm LIKE ? OR rdnwhladdr LIKE ? OR sitewhladdr LIKE ?)","(bplcnm LIKE ?) * 3 + (bplcnm LIKE ?) * 2 + (rdnwhladdr LIKE ?)"] },
@@ -1055,7 +1056,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/05-facility.jpg",
         anim: "/projects/petmedisearch/05-facility.webp",
-        caption: "마커를 누르면 상호 · 영업 상태 · 지번과 도로명 주소 · 즐겨찾기가 열립니다.",
+        caption: "마커를 누르면 상호와 영업 상태, 지번과 도로명 주소가 뜨고, 그 자리에서 즐겨찾기에 담습니다.",
         tech: [
           { text: "지번 주소와 도로명 주소를 두 줄로 따로 보여 주고, 눌러서 복사할 수 있습니다(2024 팀 원본 기능).", code: "{place.sitewhladdr ? (…)} … {place.rdnwhladdr ? (…)}" },
           { text: "전화번호나 주소가 비어 있으면 빈칸 대신 안내 문구를 적습니다(2024 팀 원본 기능).", code: "<p>준비되지 않은 정보입니다</p>" },
@@ -1065,7 +1066,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/06-review.jpg",
         anim: "/projects/petmedisearch/06-review.webp",
-        caption: "후기. 별점과 사진 5장까지. 목록에는 사진을 싣지 않습니다.",
+        caption: "후기에는 별점과 사진을 5장까지 붙입니다. 다만 후기 목록에는 사진을 싣지 않습니다.",
         tech: [
           { text: "후기 목록에는 사진 대신 장수만 싣고, 사진은 펼친 글 것만 따로 받습니다.", code: ["SELECT * FROM reviews WHERE facility_id = ? ORDER BY created_at DESC","COALESCE(JSON_LENGTH(images), 0) AS image_count"] },
           { text: "같은 작업에서 페이지도 나눴습니다. 사진을 뺀 것과 함께, 같은 목록이 14.4MB 에서 725 B 가 됐습니다.", code: ["… WHERE facility_id = ? ORDER BY created_at DESC","… ORDER BY created_at DESC, review_id DESC LIMIT ? OFFSET ?"] },
@@ -1076,7 +1077,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/07-community.jpg",
         anim: "/projects/petmedisearch/07-community.webp",
-        caption: "커뮤니티. 카테고리 탭 9개와 '통합'. 탭은 테이블이 아니라 컬럼입니다.",
+        caption: "커뮤니티는 카테고리 탭 9개에 '통합' 탭을 더했습니다. 탭을 나누는 건 따로 만든 테이블이 아니라 컬럼 하나입니다.",
         tech: [
           { text: "글에 카테고리 칸 하나를 두는 구조는 원본 그대로이고, 늘 비어 있던 ‘통합’ 탭이 조건 없이 전체 글을 보도록 고쳤습니다.", code: ["WHERE p.category_id = ?","${isAll ? '' : 'WHERE p.category_id = ?'}"] },
           { text: "글을 지워도 행을 없애지 않고 지운 시각만 적어서, 글과 댓글을 함께 되살릴 수 있습니다.", code: ["DELETE FROM posts WHERE post_id = ? and user_id = ?","UPDATE posts SET deleted_at = ? WHERE post_id = ? AND deleted_at IS NULL …"] },
@@ -1086,7 +1087,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/08-post-detail.jpg",
         anim: "/projects/petmedisearch/08-post-detail.webp",
-        caption: "글 상세와 댓글. 댓글에는 관리자가 등록한 이모티콘을 넣을 수 있습니다.",
+        caption: "글 상세에서 댓글을 달 때는 관리자가 등록해 둔 이모티콘도 함께 넣습니다.",
         tech: [
           { text: "댓글 300건이 달린 글을 한 번에 주지 않고, 원댓글 단위로 나눠 그 아래 답글만 딸려 보냅니다(68,081 B → 1,363 B).", code: ["… WHERE c.post_id = ? ORDER BY c.created_at ASC","… ORDER BY c.created_at ASC, c.comment_id ASC LIMIT ? OFFSET ?"] },
           { text: "이모티콘을 지우면 뒤 번호가 당겨져 같은 주소가 다른 그림이 되는데, 캐시 때문에 옛 그림이 나왔습니다. 캐시를 줄여 봐도 안 돼서, 그림 지문을 주소에 붙였습니다.", code: ["res.set('Cache-Control', 'public, max-age=86400');","res.set('Cache-Control', 'public, max-age=60');","res.set('Cache-Control', cacheControlFor(req.query.v, …content_hash));"] },
@@ -1096,7 +1097,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/09-post-write.jpg",
         anim: "/projects/petmedisearch/09-post-write.webp",
-        caption: "글쓰기. 작성과 수정이 같은 편집기를 씁니다.",
+        caption: "글을 쓸 때와 고칠 때 같은 편집기를 씁니다.",
         tech: [
           { text: "작성과 수정 화면이 편집기 설정을 따로 들고 있어 한쪽에만 정렬 기능이 빠져 있었습니다. 설정을 공용 하나로 모으고, 본문 사진은 긴 변 900px 로 줄여 넣게 했습니다.", code: ["const formats = ['size', 'color', … 'link', 'image'];","formats={QUILL_FORMATS}","const modules = useQuillModules(quillRef);"] },
           { text: "받은 값을 그대로 넣어 빈 제목도 DB 에 가서야 막히던 것을, 작성과 수정이 같은 검증 함수를 거치게 했습니다.", code: ["const { category_id, title, content } = req.body;","const { error, value } = validatePost(req.body);"] },
@@ -1106,7 +1107,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/10-vaccinations.jpg",
         anim: "/projects/petmedisearch/10-vaccinations.webp",
-        caption: "접종·검진 일정. 남은 날짜와 시각, 기기별 알림 켜기.",
+        caption: "접종·검진 일정은 남은 날짜와 시각을 함께 보여 주고, 알림은 기기마다 따로 켭니다.",
         tech: [
           { text: "알림은 서버가 3일 · 2일 · 1일 전에 한 번씩 웹 푸시로 보냅니다.", code: "const DEFAULT_DAYS = [3, 2, 1];" },
           { text: "보낸 기록을 키로 막아, 작업이 겹쳐 돌아도 같은 일정 알림이 두 번 나가지 않습니다.", code: "INSERT IGNORE INTO vaccination_reminders (vaccination_id, days_before)" },
@@ -1116,7 +1117,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/11-favorites.jpg",
         anim: "/projects/petmedisearch/11-favorites.webp",
-        caption: "즐겨찾기. 지도에서 누른 별이 여기 모입니다.",
+        caption: "지도에서 별을 누른 곳은 즐겨찾기에 모입니다.",
         tech: [
           { text: "같은 시설은 기본키로 한 번만 저장됩니다. 없는 시설에도 ‘추가했습니다’ 가 뜨던 거짓 성공을, 중복일 때만 성공으로 받도록 고쳤습니다.", code: ["INSERT IGNORE INTO favorite_facilities (user_id, facility_id) …","INSERT INTO favorite_facilities … if (err.code === 'ER_DUP_ENTRY')"] },
           { text: "목록에는 업종 배지와 주소 한 줄을 보여 주고, 도로명이 없으면 지번으로 대신합니다. 긴 주소는 말줄임으로 자릅니다.", code: "{f.rdnwhladdr || f.sitewhladdr || '주소 정보가 없습니다'}" },
@@ -1125,7 +1126,7 @@ export const projects = [
       {
         src: "/projects/petmedisearch/12-mypage.jpg",
         anim: "/projects/petmedisearch/12-mypage.webp",
-        caption: "마이페이지. 내가 쓴 글 · 댓글 · 후기. 목록에는 제목과 날짜만 싣습니다.",
+        caption: "마이페이지에는 내가 쓴 글과 댓글, 후기가 모입니다. 목록에는 제목과 날짜만 싣습니다.",
         tech: [
           { text: "내가 쓴 글 목록은 본문 없이 제목과 날짜만 받습니다(같은 계정 3,087 B → 153 B).", code: ["SELECT * FROM posts WHERE user_id = ? ORDER BY created_at DESC","SELECT * FROM posts WHERE user_id = ? AND deleted_at IS NULL … LIMIT 20","SELECT post_id, title, created_at FROM posts WHERE user_id = ? …"] },
           { text: "내가 쓴 후기도 사진 대신 장수만 받습니다(같은 계정 214,370 B → 289 B).", code: ["SELECT * FROM reviews WHERE user_id = ? ORDER BY created_at DESC","SELECT * FROM reviews WHERE user_id = ? … LIMIT 20","COALESCE(JSON_LENGTH(images), 0) AS image_count"] },
@@ -1562,7 +1563,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/01-home.jpg",
         anim: "/projects/one-line-desk/01-home.webp",
-        caption: "홈에서 한 줄로 물으면 담당 카드가 바로 나옵니다. 질문 원문은 저장하지 않습니다.",
+        caption: "홈에서 한 줄로 물으면 담당 카드가 곧바로 나옵니다. 질문 원문은 저장하지 않습니다.",
         tech: [
           { text: "AI 는 담당 후보 가운데 번호 하나(또는 ‘없음’)만 고르고, 카드에 보이는 글은 서버가 분장표 원문 그대로 그립니다. 그래서 모델이 틀려도 없는 내용을 지어내지 못합니다.", code: "z.enum(['none', ...candidates.map((_, i) => String(i + 1))])" },
           { text: "휴가 질문은 규칙이 먼저 읽고, 규칙이 못 읽을 때만 모델을 부릅니다.", code: ["if (!LEAVE_WORDS.test(text)) return { ...rule, viaAi: false };","if (… || ruleRead || !USE_VERB.test(text)) return { ...rule, viaAi: false };","ruleRead = … || rule.planHours > 0 || rule.holidaysSkipped.length > 0 || …"] },
@@ -1572,7 +1573,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/02-rooms-preview.jpg",
         anim: "/projects/one-line-desk/02-rooms-preview.webp",
-        caption: "보내기 전에 '찾기만 해요 / 바로 예약돼요'를 먼저 알려 줍니다.",
+        caption: "보내기 전에 이 문장이 '찾기만 해요'인지 '바로 예약돼요'인지 먼저 알려 줍니다.",
         tech: [
           { text: "서버는 브라우저가 보여 준 미리 알림과 판단이 같을 때만 실행합니다.", code: ["const command = isCommand(text);","const command = (intent === 'reserve' && preview === 'may-run-reserve') || …"] },
           { text: "‘잡아 줘 · 빌려 줘’ 처럼 쓰기 동사가 있어야 시키는 말로 보고 [예약하기]로 바뀝니다. 예전에는 ‘알려 줘’ 같은 말끝만 보고도 명령으로 읽었습니다.", code: ["return COMMAND_END.test(plain);","if (!RESERVE_VERB.test(plain) && !RENT_VERB.test(plain)) return false;"] },
@@ -1582,7 +1583,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/03-rooms-candidates.jpg",
         anim: "/projects/one-line-desk/03-rooms-candidates.webp",
-        caption: "후보 회의실과 맞은 조건. 카드마다 '아직 예약되지 않았어요'를 적습니다.",
+        caption: "후보 회의실마다 맞은 조건을 보여 주고, 카드에는 '아직 예약되지 않았어요'라고 적어 둡니다.",
         tech: [
           { text: "길이를 말하지 않으면 1시간으로 잡고, 이제는 그렇게 했다고 답에 적습니다.", code: ["minutes: slots.minutes ?? defaultMinutes,","const lengthNote = slots.minutes ? '' : ` · 길이를 말하지 않아 …으로 봤어요…`;"] },
           { text: "읽은 조건을 칩으로 보여 주고, 칩을 고치면 새 창을 띄우지 않고 그 자리에서 다시 찾습니다.", code: ["actions.show({ title: '회의실 후보', cards: res.cards });","if (onResults) onResults(res.cards);"] },
@@ -1592,7 +1593,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/04-rooms-confirm.jpg",
         anim: "/projects/one-line-desk/04-rooms-confirm.webp",
-        caption: "확인 시트. [예약하기]를 누르는 순간 빈 회의실인지 다시 확인합니다.",
+        caption: "확인 시트에서 [예약하기]를 누르면, 그 순간 회의실이 아직 비어 있는지 한 번 더 확인하고 예약합니다.",
         tech: [
           { text: "예약은 ‘제안 → 확인 시트 → 실행’ 순서로만 일어나고, 확인 시트를 건너뛰는 실행은 막혀 있습니다.", code: "return { status: 'sheet', planId, sheet: await handler.sheet(…), … };" },
           { text: "확인이 두 번 와도 ‘제안’ 상태일 때만 ‘실행 중’ 으로 바뀌어 한 번만 실행됩니다.", code: "update plans set state = 'executing' where id = $1 … and state = 'proposed'" },
@@ -1603,7 +1604,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/05-rooms-now.jpg",
         anim: "/projects/one-line-desk/05-rooms-now.webp",
-        caption: "지금 빈 회의실 현황. 내 층을 먼저, 점검 중인 설비도 함께 보여 줍니다.",
+        caption: "지금 비어 있는 회의실을 내 층부터 보여 주고, 점검 중인 설비도 함께 알려 줍니다.",
         tech: [
           { text: "읽기만 하는 질문이라 확인 없이 바로 답합니다.", code: "case 'overview': return { ...base, ...(await this.overview(…)) };" },
           { text: "장비 · 대여 · 설비 점검을 따로 관리해서, 총무가 점검 중으로 바꾸면 카드에 바로 나옵니다.", code: "create table room_facility_status (… primary key (room_id, facility))" },
@@ -1613,7 +1614,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/06-notices.jpg",
         anim: "/projects/one-line-desk/06-notices.webp",
-        caption: "공지는 제목 · 게시일 · 원문 한 줄만. 본문은 원문에서 봅니다.",
+        caption: "공지는 제목과 게시일, 원문 한 줄만 보여 줍니다. 본문은 원문에서 읽습니다.",
         tech: [
           { text: "공지 본문은 우리 DB 에 두지 않고, 물을 때 게시판 사본에서 그 공지만 읽습니다.", code: "const body = bodies.get(hit.id);" },
           { text: "질문에 맞는 문장 하나를 고치지 않고 그대로 보여 줍니다. AI 는 문장 번호만 고르고, 요약이나 새 문장은 만들지 않습니다.", code: "const PickSchema = z.object({ pick: z.number().int().min(1) });" },
@@ -1623,7 +1624,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/07-pantry-preview.jpg",
         anim: "/projects/one-line-desk/07-pantry-preview.webp",
-        caption: "올리기 전 공개 미리보기. 우리 층 모두에게 보일 이름을 먼저 보여 주고, 내 이름은 안 보입니다.",
+        caption: "탕비실에 올리기 전에 우리 층 모두에게 보일 이름을 미리 보여 줍니다. 올린 사람인 내 이름은 드러나지 않습니다.",
         tech: [
           { text: "미리보기 카드가 곧 확인 단계이고, [올리기]는 제안 토큰을 키로 한 번만 게시됩니다.", code: "const receiptKey = `plan:${payload.jti}`;" },
           { text: "게시 직전에 이름을 다시 검사해 사람 이름 · 연락처 같은 글자를 막습니다. 직원 명부의 이름까지 걸러 내도록 넓혔습니다.", code: ["const check = checkItemName(name);","return checkItemName(name, { personNames });"] },
@@ -1633,7 +1634,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/08-leave.jpg",
         anim: "/projects/one-line-desk/08-leave.webp",
-        caption: "휴가 신청 전 카드. 남은 연차 · 소멸일 · 규정 한 줄을 보여 주고, 신청은 그룹웨어로 보냅니다.",
+        caption: "휴가를 신청하기 전에 남은 연차와 소멸일, 규정 한 줄을 카드로 보여 줍니다. 신청은 그룹웨어로 넘깁니다.",
         tech: [
           { text: "앱 안의 휴가 승인을 끄고 그룹웨어 신청으로 넘깁니다. 결재 원본을 맡으면 3년 보존 의무가 7일 보관 원칙과 부딪히기 때문입니다.", code: ["await inquiries.decide(req.deskUser!, req.params.id, req.body);","if (!ctx.config.leaveInApp) throw leaveInAppOff();"] },
           { text: "남은 연차는 앱이 늘 계산하던 것을, 근태 기록의 숫자를 먼저 쓰고 없을 때만 계산해 그 사실을 카드에 적게 바꿨습니다. 5인 미만 사업장은 계산하지 않습니다.", code: ["const balance = computeLeave(record, today);","if (hr && hr.periodStart <= today && today <= hr.periodEnd) … source: 'hr'","if (policy.smallWorkplace) return null;"] },
@@ -1643,7 +1644,7 @@ export const projects = [
       {
         src: "/projects/one-line-desk/09-ai-eval.jpg",
         anim: "/projects/one-line-desk/09-ai-eval.webp",
-        caption: "운영자 화면의 정답률 표. 정답을 단 가상 문장으로 낱말 규칙과 AI 를 따로 셉니다.",
+        caption: "운영자 화면에는 정답률 표가 있습니다. 정답을 달아 둔 가상 문장으로 낱말 규칙과 AI의 정답률을 따로 셉니다.",
         tech: [
           { text: "정답을 달아 둔 가상 문장으로 낱말 규칙과 AI 의 정답률을 따로 셉니다. 직원이 쓴 글은 쓰지 않습니다.", code: "const out: CaseResult[] = cases.map((c) => ({ ...c, rule: byRules(c) }));" },
           { text: "이 화면은 AI 를 붙이지 않은 로컬이라 규칙 칸만 찼습니다(44/56, 79%). 모델을 붙이면 [AI 로 다시 재기]로 AI 칸도 채워집니다.", code: "ai: ran ? rows.filter((r) => r.ai === r.expect).length : null," },
@@ -1652,7 +1653,7 @@ export const projects = [
       },
       {
         src: "/projects/one-line-desk/10-team-today.jpg",
-        caption: "오늘 우리 팀 한 줄. 홈에는 휴가 · 자리비움 수만 보이고, 펼쳐야 이름이 보입니다.",
+        caption: "홈의 '오늘 우리 팀' 줄에는 휴가와 자리비움 인원수만 보이고, 펼쳐야 이름이 나옵니다.",
         tech: [
           { text: "홈에는 같은 부서에서 오늘 빠지는 사람 수만 보여 주고, [누구인지 보기]를 눌러야 이름과 시간을 보여 줍니다. 이름을 볼 때마다 접속기록이 남고, 휴가 종류 · 사유와 회의는 읽지 않습니다.", code: ["return { enabled: true, team: user.department, leave: leave.length, away: away.length, … };","await ctx.access.record({ … action: 'team.headcount', subjectRefs: refs, … });"] },
           { text: "나를 포함해 3명 이하인 팀은 수만으로도 누구인지 드러나서, 수도 이름도 보여 주지 않습니다.", code: "if (d.members.length <= TEAM_TODAY_SMALL) return { ...off(user), small: true };" },
@@ -1661,7 +1662,7 @@ export const projects = [
       },
       {
         src: "/projects/one-line-desk/11-repeat-missed-week.jpg",
-        caption: "매주 반복 예약에서 이미 차 있어 빠진 주에, 같은 시간 빈 다른 회의실을 버튼으로 붙입니다.",
+        caption: "매주 반복 예약에서 이미 차 있어 빠진 주가 생기면, 같은 시간에 비어 있는 다른 회의실을 버튼 하나로 붙입니다.",
         tech: [
           { text: "반복 예약에서 뺀 주마다, 처음 찾을 때와 같은 조건(인원 · 장비 · 층)으로 같은 시간에 빈 다른 회의실 1순위를 찾아 [그날 ○○ 잡기] 버튼으로 붙입니다. 빈 곳이 없는 주는 버튼이 없고, 버튼은 4개까지입니다.", code: ["const MISSED_WEEK_ACTIONS = 4;","searchSlots({ rooms, busy, query: weekQuery, start: w.start, end: w.end, now, home: user.floor }).candidates[0]"] },
           { text: "버튼을 눌러도 바로 잡지 않고, 다른 예약처럼 확인 시트를 한 번 거칩니다.", code: "out.push(this.primaryFor(user, best, weekQuery, `${dayLabel(date)} ${best.room.name} 잡기`));" },
@@ -2003,7 +2004,7 @@ export const projects = [
       {
         src: "/projects/bandit/01-main.jpg",
         caption:
-          "웹 앱 첫 화면. 내 이름을 고르기 전에는 누구에게 온 변경인지 알 수 없다고 안내하고, 오른쪽 위에 DB 연결 상태와 결정 사항 수를 띄웁니다.",
+          "웹 앱 첫 화면입니다. 내 이름을 고르기 전에는 누구에게 온 변경인지 알 수 없다고 안내하고, 오른쪽 위에는 DB 연결 상태와 결정 사항 수를 띄웁니다.",
         tech: [
           { text: "처음 설계한 Electron 데스크톱 앱을 걷어 내고, Vite + React 로 만든 PWA 로 바꿨습니다.", code: ["defineConfig({ main: …, preload: …, renderer: { plugins: [react()] } })","base: './', plugins: [react(), serviceWorkerPrecache()],"] },
           { text: "Node 전용이던 DB 연결 코드를 떼어 내, 브라우저와 Node 가 함께 씁니다.", code: ["client = createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, …)","export function connectDb(url: string, publishableKey: string): DbClient {"] },
