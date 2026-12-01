@@ -3,6 +3,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import ScrollStrip from "./ScrollStrip";
 import { projects } from "../data/projects";
+import { ddTocLabels } from "../data/portfolioData";
 import { highlightLines } from "./highlight";
 
 // 딥다이브 페이지의 몸통입니다. 프로젝트 상세(/projects/<slug>)의 성능 표 제목에서 들어옵니다.
@@ -111,9 +112,27 @@ export default function DeepDive({ dd }) {
               ))}
             </dl>
 
+            {/* 목차는 성능 표 위, 페이지 머리 바로 아래에 둡니다(12-01). 절이 열 개 남짓이라 접히게 두면 세 줄이 됩니다. 커뮤니티 게임 탭과 같은 장치로
+                한 줄에 고정하고, 넘치는 쪽에만 화살표를 띄웁니다. */}
+            <ScrollStrip
+              as="nav"
+              className="dd-toc"
+              wrapClassName="dd-toc-wrap"
+              ariaLabel="이 페이지의 목차"
+            >
+              {/* 측정 항목 표와 용어 풀이도 목차 앞쪽에서 바로 갈 수 있게 둡니다(12-01). */}
+              {perf && <a href="#dd-perf">{ddTocLabels.perf}</a>}
+              {dd.glossary && <a href="#dd-gloss">{ddTocLabels.glossary}</a>}
+              {dd.sections.map((s) => (
+                <a key={s.id} href={`#${s.id}`}>
+                  {s.title}
+                </a>
+              ))}
+            </ScrollStrip>
+
             {/* 상세 페이지에서 보던 그 표를 먼저 다시 보여 줍니다 — 어디서 온 페이지인지 바로 알도록. */}
             {perf && (
-              <div className="perf dd-summary">
+              <div id="dd-perf" className="perf dd-summary">
                 <div className="perf-table-wrap">
                   <table className="perf-table">
                     <thead>
@@ -146,7 +165,7 @@ export default function DeepDive({ dd }) {
 
             {/* 처음 보는 용어를 한곳에 풀어 둡니다. 접을 수 있지만 기본은 펼쳐 둡니다. */}
             {dd.glossary && (
-              <details className="dd-gloss" open>
+              <details id="dd-gloss" className="dd-gloss" open>
                 <summary>
                   처음 보는 용어 풀이
                   <span>{dd.glossary.reduce((n, g) => n + g.items.length, 0)}개</span>
@@ -166,21 +185,6 @@ export default function DeepDive({ dd }) {
                 ))}
               </details>
             )}
-
-            {/* 절이 열 개 남짓이라 접히게 두면 세 줄이 됩니다. 커뮤니티 게임 탭과 같은 장치로
-                한 줄에 고정하고, 넘치는 쪽에만 화살표를 띄웁니다. */}
-            <ScrollStrip
-              as="nav"
-              className="dd-toc"
-              wrapClassName="dd-toc-wrap"
-              ariaLabel="이 페이지의 목차"
-            >
-              {dd.sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`}>
-                  {s.title}
-                </a>
-              ))}
-            </ScrollStrip>
 
             {dd.sections.map((s) => (
               <section key={s.id} className="dd-section">

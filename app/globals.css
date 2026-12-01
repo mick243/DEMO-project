@@ -1732,7 +1732,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 /* ---------- 딥다이브 페이지 ---------- */
 .dd-summary { margin-top: 0; margin-bottom: 8px; }
 .dd-lead-note { max-width: 780px; }
-.dd-section { scroll-margin-top: 96px; }
+.dd-section, #dd-perf, #dd-gloss { scroll-margin-top: 96px; }
 .dd-text {
   font-size: 15px;
   line-height: 1.85;
@@ -1983,7 +1983,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   /* 위 여백과 아래 여백을 비슷하게 둡니다 — 줄이 아래 경계선에 붙고 위만 넓으면
      위 상자에서 떨어져 나온 조각처럼 보입니다. 지금은 위 20 · 아래 18 로,
      줄이 '위 내용과 경계선 사이 한가운데' 에 섭니다. */
-  margin: 20px 0 12px;
+  margin: 24px 0 20px;
 }
 .dd-toc {
   display: flex;
@@ -1995,14 +1995,17 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   font-family: var(--font-mono);
   font-size: 12.5px;
   letter-spacing: 0.02em;
-  color: var(--text-secondary);
+  /* 흰 바탕에 회색 테두리면 버튼으로 안 보인다는 피드백(12-01) — 청록 옅은 바탕에 진한 청록 글자로 둡니다. */
+  font-weight: 600;
+  color: var(--accent-strong);
   padding: 7px 13px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(14, 122, 114, 0.28);
   border-radius: 999px;
-  background: var(--bg-base);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  background: var(--accent-tint);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.dd-toc a:hover { color: var(--accent-blue); border-color: var(--accent-blue); }
+.dd-toc a:hover { color: var(--on-accent); background: var(--accent-strong); border-color: var(--accent-strong); }
 .dd-toc a:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
 
 /* 모바일 앱 화면은 세로로 길어, 폭을 채우면 한 장이 페이지를 다 먹습니다.

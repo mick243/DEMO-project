@@ -38,6 +38,12 @@ export const aboutContact = {
   action: "메일 보내기",
 };
 
+// 딥다이브 페이지 목차 앞쪽에 붙는 두 버튼. 성능 표와 용어 풀이로 바로 갑니다(12-01).
+export const ddTocLabels = {
+  perf: "측정 항목",
+  glossary: "용어 풀이",
+};
+
 // 없는 주소로 들어왔을 때 보이는 화면(app/not-found.js)의 문구입니다.
 export const notFound = {
   title: "찾는 페이지가 없어요",
@@ -91,7 +97,7 @@ export const skillGroups = [
     icon: "cloud",
     title: "AI · Infra · Tool",
     sub: "함께 다룬 기술",
-    items: ["MCP", "Gemini", "Docker", "Cloud Run", "Fly.io", "Vercel", "Git", "Figma", "Swagger", "k6"],
+    items: ["MCP", "Docker", "Cloud Run", "Fly.io", "Git", "Figma", "Swagger", "k6"],
   },
 ];
 
@@ -113,11 +119,9 @@ export const skillColors = {
   Supabase: ["#3ECF8E", "#0B3D27"],
   PGlite: ["#24486F", "#ffffff"],
   MCP: ["#191919", "#ffffff"],
-  Gemini: ["#1A6FE0", "#ffffff"],
   Docker: ["#1D63ED", "#ffffff"],
   "Cloud Run": ["#1A5FD0", "#ffffff"],
   "Fly.io": ["#7B3BE2", "#ffffff"],
-  Vercel: ["#000000", "#ffffff"],
   Git: ["#C93D1F", "#ffffff"],
   Figma: ["#8B3DF0", "#ffffff"],
   Swagger: ["#85EA2D", "#173647"],
