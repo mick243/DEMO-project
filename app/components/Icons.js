@@ -1,4 +1,4 @@
-// 소개 카드 · 히어로 체크리스트에 쓰는 아이콘. 이름(resume · github · check)으로 고릅니다.
+// 소개 카드 · 히어로 체크리스트 · 기술 스택에 쓰는 아이콘. 이름(resume · github · check · code · server · cloud)으로 고릅니다.
 // 색은 currentColor 를 따르므로 CSS 의 color 로 칠합니다.
 
 function Resume(props) {
@@ -27,7 +27,37 @@ function Check(props) {
   );
 }
 
-const ICONS = { resume: Resume, github: Github, check: Check };
+function Code(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="3" y="4" width="18" height="13" rx="2" />
+      <path d="M8 21h8M12 17v4" />
+      <path d="M10 8.5 7.5 10.5 10 12.5M14 8.5l2.5 2-2.5 2" />
+    </svg>
+  );
+}
+
+function Server(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="4" y="3" width="16" height="5" rx="1.5" />
+      <rect x="4" y="9.5" width="16" height="5" rx="1.5" />
+      <rect x="4" y="16" width="16" height="5" rx="1.5" />
+      <path d="M7.5 5.5h.01M7.5 12h.01M7.5 18.5h.01M11 5.5h5M11 12h5M11 18.5h5" />
+    </svg>
+  );
+}
+
+function Cloud(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 7.5a3.75 3.75 0 0 1 .5 7.5z" />
+      <path d="M12 15v3M12 18h-5M12 18h5M7 18v2M17 18v2" />
+    </svg>
+  );
+}
+
+const ICONS = { resume: Resume, github: Github, check: Check, code: Code, server: Server, cloud: Cloud };
 
 export default function Icon({ name, ...props }) {
   const Svg = ICONS[name];

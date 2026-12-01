@@ -1,6 +1,8 @@
 import Reveal from "./Reveal";
-import { skillGroups, skillsIntro } from "../data/portfolioData";
+import Icon from "./Icons";
+import { skillGroups, skillsIntro, skillColors } from "../data/portfolioData";
 
+// 분류마다 한 줄: 왼쪽에 아이콘과 분류 이름, 오른쪽에 기술별 색 배지를 둡니다.
 export default function Skills() {
   return (
     <section id="skills" className="section">
@@ -9,27 +11,35 @@ export default function Skills() {
           <h2 className="section-title">기술 스택</h2>
           <p className="section-desc">{skillsIntro.desc}</p>
         </Reveal>
-        <div className="skills-grid">
+        <Reveal className="skills-board card">
           {skillGroups.map((g, i) => (
-            <Reveal
-              key={g.title}
-              delay={i * 80}
-              className={`skill-card card${g.primary ? " skill-card-primary" : ""}`}
-            >
-              <div className="skill-card-title">
-                {g.title}
-                {g.sub && <span className="skill-card-sub">{g.sub}</span>}
+            <div key={g.title} className={`skill-row skill-row-${i % 3}`}>
+              <div className="skill-row-head">
+                <span className="skill-row-icon">
+                  <Icon name={g.icon} />
+                </span>
+                <div>
+                  <div className="skill-row-title">{g.title}</div>
+                  {g.sub && <div className="skill-row-sub">{g.sub}</div>}
+                </div>
               </div>
-              <div className="skill-tags">
-                {g.items.map((item) => (
-                  <span key={item} className="tag">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
+              <ul className="skill-badges">
+                {g.items.map((item) => {
+                  const [bg, ink] = skillColors[item] || [];
+                  return (
+                    <li
+                      key={item}
+                      className="skill-badge"
+                      style={bg ? { "--badge-bg": bg, "--badge-ink": ink } : undefined}
+                    >
+                      {item}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

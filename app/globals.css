@@ -348,34 +348,92 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .about-card-desc { font-size: 14.5px; color: var(--text-secondary); max-width: 440px; word-break: keep-all; }
 .about-card:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 3px; }
+/* 소개 아래 연락처 줄: 이메일 · 위치를 왼쪽에, 메일 보내기 버튼을 오른쪽에 둡니다. */
+.about-contact {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+  padding: 22px 28px;
+  scroll-margin-top: 96px;
+}
+.about-contact-items { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0; }
+.about-contact-label { font-size: 12.5px; color: var(--text-muted); margin-bottom: 4px; }
+.about-contact-value { font-size: 16px; font-weight: 600; color: var(--text-primary); margin: 0; }
+a.about-contact-value { text-decoration: none; border-bottom: 1px solid var(--border); }
+a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: var(--accent-strong); }
+@media (max-width: 520px) {
+  .about-contact { padding: 20px; }
+  .about-contact .btn { width: 100%; justify-content: center; }
+}
  
 /* ---------- Skills ---------- */
-.skills-grid {
+/* 한 장의 카드 안에 분류마다 한 줄. 왼쪽은 아이콘과 분류 이름, 오른쪽은 기술별 색 배지입니다. */
+.skills-board { padding: 12px 32px; }
+.skill-row {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 22px 0;
 }
-@media (max-width: 520px) { .skills-grid { grid-template-columns: 1fr; } }
-.skill-card { padding: 22px; }
-/* 주력(프론트엔드) 카드는 한 줄을 다 쓰고 강조색 테두리를 둡니다. */
-.skill-card-primary { grid-column: 1 / -1; border-color: var(--accent-blue); }
-.skill-card-primary .tag { font-size: 13.5px; padding: 6px 12px; }
-.skill-card-sub {
-  margin-left: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
+.skill-row + .skill-row { border-top: 1px solid var(--border); }
+.skill-row-head { display: flex; align-items: center; gap: 14px; }
+.skill-row-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--row-color);
+  background: var(--row-tint);
+}
+.skill-row-icon svg { width: 24px; height: 24px; }
+.skill-row-0 { --row-color: var(--lane-0); --row-tint: var(--lane-0-tint); }
+.skill-row-1 { --row-color: var(--lane-1); --row-tint: var(--lane-1-tint); }
+.skill-row-2 { --row-color: var(--lane-3); --row-tint: var(--lane-3-tint); }
+.skill-row-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.skill-row-sub {
+  margin-top: 2px;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
-.skill-card-primary .skill-card-sub { color: var(--accent-blue); }
-.skill-card-title {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 14px;
-  color: var(--accent-cyan);
+.skill-row-0 .skill-row-sub { color: var(--accent-strong); font-weight: 600; }
+.skill-badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
 }
-.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-badge {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--badge-bg, var(--bg-surface-3));
+  color: var(--badge-ink, var(--accent-cyan2));
+  white-space: nowrap;
+  box-shadow: 0 1px 2px var(--shadow-lift);
+  transition: transform 0.15s ease;
+}
+.skill-badge:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .skill-badge { transition: none; } .skill-badge:hover { transform: none; } }
+@media (max-width: 760px) {
+  .skills-board { padding: 4px 20px; }
+  .skill-row { grid-template-columns: 1fr; gap: 14px; }
+  .skill-badge { font-size: 13px; padding: 8px 12px; }
+}
  
 /* ---------- Career ---------- */
 .timeline { position: relative; padding-left: 28px; }
@@ -510,8 +568,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   align-items: center;
   overflow: hidden;
 }
-.pj-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
-.pj-card:hover .pj-media img { transform: scale(1.02); }
+.pj-media img, .pj-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.pj-card:hover .pj-media img, .pj-card:hover .pj-media video { transform: scale(1.02); }
+/* 실행 영상은 세로로 긴 모바일 화면도 있어, 위쪽(머리글 · 검색창)이 잘리지 않게 위 기준으로 맞춥니다. */
+.pj-media video { object-position: center top; }
 /* 대표 성과 줄을 뺀 뒤(11-28) 글이 짧아져, 바닥에 붙인 링크와 태그 사이가 비었습니다.
    글 묶음을 세로 가운데에 두고 링크를 태그 바로 아래로 붙입니다. */
 .pj-body {
@@ -751,45 +811,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .process-title { font-weight: 600; font-size: 15.5px; margin-bottom: 6px; }
 .process-desc { font-size: 13.5px; color: var(--text-secondary); }
- 
-/* ---------- Contact ---------- */
-.contact-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 40px;
-}
-@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
- 
-.contact-info-item { margin-bottom: 22px; }
-.contact-info-label {
-  font-family: var(--font-body);
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-.contact-info-value { font-size: 15.5px; font-weight: 500; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
- 
-.form-card { padding: 28px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-@media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
-.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-.form-field label { font-size: 12.5px; color: var(--text-secondary); }
-.form-field input, .form-field textarea {
-  background: var(--bg-surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 11px 12px;
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 14px;
-  resize: vertical;
-}
-.form-field input:focus, .form-field textarea:focus {
-  outline: none;
-  border-color: var(--accent-blue);
-}
-.form-note { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
  
 /* ---------- Footer ---------- */
 .footer {
@@ -1044,6 +1065,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 860px) {
   .shot { grid-template-columns: 1fr; gap: 14px; }
 }
+.shot picture { display: block; }
 .shot img {
   width: 100%;
   display: block;

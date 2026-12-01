@@ -422,7 +422,15 @@ export default function ProjectDetail({ params }) {
                 <div className="shots">
                   {project.gallery.map((g) => (
                     <figure key={g.src} className={`shot${project.galleryPortrait ? " portrait" : ""}`}>
-                      <img src={g.src} alt={g.caption} loading="lazy" />
+                      {/* anim 이 있으면 실제 작동을 녹화한 움직이는 WebP 를 보여 주고, 움직임 줄이기를 켠 사람에게는 src(정지 화면)를 줍니다. */}
+                      {g.anim ? (
+                        <picture>
+                          <source srcSet={g.src} media="(prefers-reduced-motion: reduce)" />
+                          <img src={g.anim} alt={g.caption} loading="lazy" />
+                        </picture>
+                      ) : (
+                        <img src={g.src} alt={g.caption} loading="lazy" />
+                      )}
                       <figcaption>
                         <p className="shot-caption">{g.caption}</p>
                         {g.tech && (

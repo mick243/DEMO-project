@@ -30,18 +30,13 @@ export const aboutIntro = {
   title: "소개",
 };
 
-// 연락처 섹션 제목입니다. 소개 섹션처럼 제목만 두고 바로 이메일 · 위치로 잇습니다.
-export const contactIntro = {
-  title: "연락처",
+// 소개 섹션 아래 연락처 줄. 연락처 섹션을 따로 두지 않고 소개에 합쳤습니다(11-30).
+// 이력서 · GitHub 는 바로 위 카드가 맡으므로, 여기는 이메일 · 위치와 메일 보내기 하나만 둡니다.
+export const aboutContact = {
+  emailLabel: "이메일",
+  locationLabel: "위치",
+  action: "메일 보내기",
 };
-
-// 연락처 아래 버튼 줄. 페이지 끝에서 바로 다음 행동으로 이어지게 둡니다(11-28).
-// 첫 칸이 주 행동이고, href 가 "mailto:" 면 profile.email 을 붙입니다.
-export const contactActions = [
-  { label: "메일 보내기", href: "mailto:", primary: true },
-  { label: "이력서 PDF 받기", href: "/resume.pdf", download: true },
-  { label: "GitHub 보기", href: "https://github.com/mick243", external: true },
-];
 
 // 없는 주소로 들어왔을 때 보이는 화면(app/not-found.js)의 문구입니다.
 export const notFound = {
@@ -78,6 +73,7 @@ export const skillsIntro = {
 export const skillGroups = [
   {
     key: "frontend",
+    icon: "code",
     title: "Frontend",
     sub: "주력",
     primary: true,
@@ -85,17 +81,48 @@ export const skillGroups = [
   },
   {
     key: "backend",
+    icon: "server",
     title: "Backend · DB",
     sub: "함께 다룬 기술",
     items: ["Node.js", "Express", "Fastify", "RESTful API", "PostgreSQL", "MySQL", "Supabase", "PGlite"],
   },
   {
     key: "infra_tools",
+    icon: "cloud",
     title: "AI · Infra · Tool",
     sub: "함께 다룬 기술",
     items: ["MCP", "Gemini", "Docker", "Cloud Run", "Fly.io", "Vercel", "Git", "Figma", "Swagger", "k6"],
   },
 ];
+
+// 기술 스택 배지 색. [바탕, 글자] 순서이고, 흰 글자는 바탕과 대비 4.5:1 이상이 되게 각 브랜드 색을 조금 짙게 잡았습니다.
+// 여기에 없는 기술은 기본 회색 배지로 나옵니다.
+export const skillColors = {
+  React: ["#087EA4", "#ffffff"],
+  "Next.js": ["#000000", "#ffffff"],
+  TypeScript: ["#3178C6", "#ffffff"],
+  "Styled-components": ["#C2507A", "#ffffff"],
+  Vite: ["#5A61E6", "#ffffff"],
+  Vitest: ["#4F7A12", "#ffffff"],
+  "Node.js": ["#3C873A", "#ffffff"],
+  Express: ["#353535", "#ffffff"],
+  Fastify: ["#1F1F1F", "#ffffff"],
+  "RESTful API": ["#526078", "#ffffff"],
+  PostgreSQL: ["#336791", "#ffffff"],
+  MySQL: ["#00758F", "#ffffff"],
+  Supabase: ["#3ECF8E", "#0B3D27"],
+  PGlite: ["#24486F", "#ffffff"],
+  MCP: ["#191919", "#ffffff"],
+  Gemini: ["#1A6FE0", "#ffffff"],
+  Docker: ["#1D63ED", "#ffffff"],
+  "Cloud Run": ["#1A5FD0", "#ffffff"],
+  "Fly.io": ["#7B3BE2", "#ffffff"],
+  Vercel: ["#000000", "#ffffff"],
+  Git: ["#C93D1F", "#ffffff"],
+  Figma: ["#8B3DF0", "#ffffff"],
+  Swagger: ["#85EA2D", "#173647"],
+  k6: ["#6A4FF0", "#ffffff"],
+};
 
 // 기술 스택 섹션과 같은 데이터를 그대로 써서 terminal의 stack을 만듭니다.
 const stackJson = skillGroups
