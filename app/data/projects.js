@@ -81,7 +81,7 @@ export const projects = [
     // 홈 프로젝트 카드에 쓰는 한 줄 설명과 대표 성과입니다.
     cardSummary: "리듬게임 유저를 위한 오락실 지도와 실시간 제보 서비스",
     hero: "/projects/arcade-finder/01-map.jpg",
-    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "k6", "Vitest", "Gemini"],
+    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "k6", "Prometheus", "Grafana", "Vitest", "Gemini"],
     // type(상세 제목 아래 '개인 프로젝트 (1인 개발)' 줄)과 focus(가장 중요하게 본 것)는 2026.11.15 사용자 요청으로 뺐습니다.
     role: "기획, 프론트엔드, 백엔드, 데이터 수집, 성능 측정 전 과정",
     summary:
@@ -130,6 +130,7 @@ export const projects = [
           "캐시 : 참조 데이터는 5분 동안 캐시해, 스크립트로 기종을 더하면 화면에 최대 5분 늦게 반영되는 것을 받아들였습니다.",
           "지도 : 지도가 멈춘 뒤 30~70ms 동안 마커를 맞추는 비용을 받아들이고, 처음 622ms 동안 화면이 멈추던 것을 없앴습니다.",
           "압축 · 보안 : 서버가 멈추지 않게 비동기 압축만 쓰고 brotli는 4단계로, 1,400B 미만은 압축하지 않았습니다. 로그인 제한으로 남의 계정이 10분 잠길 수 있는 것은 감수했고, 세션을 localStorage로 옮기는 것은 보안이 낮아져 하지 않았습니다.",
+          "감시 : 메모리 1GB 실서버에는 지표 수집기(Prometheus agent)와 exporter만 두고, 그래프와 알림은 Grafana Cloud로 넘겼습니다. 알림 규칙 12개를 걸었고, 디스크 경고가 실제로 울려 메일로 받았습니다.",
         ],
       },
       {
@@ -1831,7 +1832,7 @@ export const projects = [
     updated: "2026.10.16",
     thumbnail: "/projects/bandit/thumb.jpg",
     cardSummary: "팀 결정 사항이 바뀌면 관련 담당자에게만 알리는 AI 에이전트용 팀 위키",
-    cardHighlight: "6인 팀 통합환경 담당 · 자동 배포 28번 모두 성공",
+    cardHighlight: "6인 팀 통합환경 담당 · 배포 파이프라인 구성",
     hero: "/projects/bandit/01-main.jpg",
     tags: ["TypeScript", "Node.js", "MCP", "Supabase", "PostgreSQL", "Cloud Run", "Vite", "PWA"],
     type: "팀 프로젝트 (통합환경 담당)",
@@ -1889,10 +1890,10 @@ export const projects = [
         key: "R",
         en: "Result",
         label: "결과",
-        title: "자동 배포 28번 모두 성공, SQL 검사 211개 통과",
+        title: "SQL 검사 211개 통과, main 병합 시 자동 배포 구성",
         body: "가짜 DB 시험에서 멈추지 않고, 실제 Supabase와 Cloud Run, 실제 대화형 Claude Code 화면을 읽는 자동 시험으로 다시 확인했습니다.",
         points: [
-          "main 병합 → 자동 배포 28번이 모두 성공했습니다.",
+          "main에 병합되면 Cloud Run에 자동으로 배포되도록 구성했습니다.",
           "SQL 검사 211개가 통과하고, 모두 ROLLBACK으로 끝나 팀 DB에 흔적을 남기지 않습니다.",
           "확인 카드가 3번 중 3번 원문 그대로 표시됩니다.",
           "PR 12개(10개 병합) · 결정 기록 61건 · 공통 타입 41개를 남겼습니다.",
@@ -1931,7 +1932,7 @@ export const projects = [
         { node: "fn", text: "쓰기 규칙을 SQL 함수와 트리거로 강제해 앱이 규칙을 건너뛸 수 없게 함" },
         { node: "mcp", text: "MCP 서버와 위키 도구(조회 · 검색 · 저장 · 되돌리기)" },
         { node: "pwa", text: "오프라인으로 처음 열면 빈 화면이 뜨던 서비스 워커를, 빌드 파일 목록을 설치 때 모두 저장하도록 고침" },
-        { node: "deploy", text: "Cloud Run 배포 실패를 한글 파일 이름 깨짐(5개 → 0개)까지 추적해 풀고 자동 배포 구성, 28번 모두 성공" },
+        { node: "deploy", text: "Cloud Run 배포 실패를 한글 파일 이름 깨짐(5개 → 0개)까지 추적해 풀고 자동 배포 구성" },
       ],
       note: "알림 대상은 DB 함수가 정합니다(바꾼 본인과 담당자 없는 결정은 제외). 웹 알림은 창이 열려 있을 때만 오고 웹 푸시는 아직 없습니다. 배포 트리거는 저장소가 아니라 GCP에 설정했습니다.",
     },
@@ -1942,7 +1943,7 @@ export const projects = [
           { what: "확인할 변경 카드", sub: "대화형 세션 자동 시험 · 대기 1건 / 2건", was: "요약되거나 오해", now: "카드만 3/3 · 2/2", delta: "hooks 로 그림" },
           { what: "확인할 변경 생성 규칙", sub: "팀원 PR 의 테스트 12장면을 SQL 로", was: "10번 장면 실패", now: "12장면 일치", delta: "두 구현 동기화" },
           { what: "Container import failed", sub: "이미지 안에서 깨진 한글 파일 이름", was: "5개", now: "0개 (업로드 157개)", delta: "배포 성공" },
-          { what: "배포 방식", sub: "리비전 1 ~ 7 은 PC 에서 손으로", was: "손 배포", now: "main 머지 → 자동", delta: "28번 모두 성공" },
+          { what: "배포 방식", sub: "리비전 1 ~ 7 은 PC 에서 손으로", was: "손 배포", now: "main 머지 → 자동", delta: "머지마다 배포" },
           { what: "비밀 값 위치", sub: "팀 토큰 · DB 주소 · 키", was: "환경 변수 평문", now: "Secret Manager", delta: "실행 계정만 읽기" },
           { what: "등록 확인 출력", sub: "Authorization 헤더", was: "토큰 그대로", now: "(가림, N자)", delta: "테스트 6개" },
         ],
@@ -2077,7 +2078,7 @@ export const projects = [
         problem: "빌드는 성공했는데 새 리비전이 2초 만에 'Container import failed' 로 켜지지 않았습니다.",
         cause: "이미지 레이어를 열어 보니 docs/ 아래 한글 이름 파일 5개의 이름이 UTF-8 이 아닌 바이트로 깨져 있었습니다. 올린 소스 zip 은 정상이라, 빌드 쪽에서 압축을 풀 때 깨진 것으로 판단했습니다.",
         fix: "서버는 위키를 DB 에서 읽으므로 docs/ · team-wiki/ · samples/ 를 .gcloudignore 로 업로드에서 뺐습니다. 루트에 start 스크립트가 없어 실행 명령도 빌드 환경 변수로 정했습니다.",
-        result: "업로드 목록에서 ASCII 가 아닌 이름이 0개가 됐고 배포에 성공했습니다. 이후 자동 배포 28번이 모두 성공했습니다.",
+        result: "업로드 목록에서 ASCII 가 아닌 이름이 0개가 됐고 배포에 성공했습니다.",
         visual: {
           type: "flow",
           before: [
@@ -2088,7 +2089,7 @@ export const projects = [
           after: [
             "docs 등 업로드 제외",
             "ASCII 아닌 이름 0개",
-            "자동 배포 28번 성공"
+            "배포 성공"
           ]
         },
       },

@@ -136,6 +136,7 @@ export const resume = {
         "Supabase",
         "Docker",
         "k6",
+        "Grafana · Prometheus",
         "MCP",
         "Figma",
       ],
@@ -160,7 +161,7 @@ export const resume = {
         "API 응답에 brotli 압축을 적용하여 서버 전송 용량 감소",
       ],
       result: ["초기 마커 동기화로 렌더 속도 622ms → 156ms로 개선.", "지도 API 응답 1.2MB → 90KB로 감소"],
-      stack: "Next.js, React, TypeScript, PostgreSQL, Prisma, Vitest, k6, Naver Maps, Naver Cloud Platform",
+      stack: "Next.js, React, TypeScript, PostgreSQL, Prisma, Vitest, k6, Prometheus, Grafana, Naver Maps, Naver Cloud Platform",
       shot: { src: "/resume/arcade.jpg", alt: "오락실 파인더 지도 화면", caption: "지도 화면 : 화면 안에 들어온 마커만 표시" },
     },
     {
@@ -234,7 +235,6 @@ export const resume = {
       result: [
         "서버 & DB 코드 157개 파일 PR & 머지",
         "한글이 깨진 파일 이름 5개 → 0개로 해결",
-        "자동 배포 28번 모두 성공",
         "토큰이 화면에 찍히는 경로를 막아 토큰 노출 차단",
         [
           "Cloud Run 운영 서버의 성능을 측정했습니다.",
