@@ -425,10 +425,13 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   color: var(--badge-ink, var(--accent-cyan2));
   white-space: nowrap;
   box-shadow: 0 1px 2px var(--shadow-lift);
-  transition: transform 0.15s ease;
 }
-.skill-badge:hover { transform: translateY(-2px); }
-@media (prefers-reduced-motion: reduce) { .skill-badge { transition: none; } .skill-badge:hover { transform: none; } }
+/* 기술 스택은 누르는 곳이 아니라서 마우스를 올려도 카드와 배지가 움직이지 않게 둡니다. */
+.skills-board.card:hover {
+  border-color: var(--border);
+  transform: none;
+  box-shadow: 0 1px 2px var(--shadow-soft);
+}
 @media (max-width: 760px) {
   .skills-board { padding: 4px 20px; }
   .skill-row { grid-template-columns: 1fr; gap: 14px; }
