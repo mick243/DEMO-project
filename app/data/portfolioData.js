@@ -97,7 +97,7 @@ export const skillGroups = [
     icon: "cloud",
     title: "AI · Infra · Tool",
     sub: "함께 다룬 기술",
-    items: ["MCP", "Docker", "Cloud Run", "Fly.io", "Git", "Figma", "Swagger", "k6"],
+    items: ["MCP", "Docker", "Cloud Run", "Fly.io", "Git", "Figma", "Swagger", "k6", "Prometheus", "Grafana"],
   },
 ];
 
@@ -126,6 +126,8 @@ export const skillColors = {
   Figma: ["#8B3DF0", "#ffffff"],
   Swagger: ["#85EA2D", "#173647"],
   k6: ["#6A4FF0", "#ffffff"],
+  Prometheus: ["#B8401F", "#ffffff"],
+  Grafana: ["#B84E00", "#ffffff"],
 };
 
 // 기술 스택 섹션과 같은 데이터를 그대로 써서 terminal의 stack을 만듭니다.
