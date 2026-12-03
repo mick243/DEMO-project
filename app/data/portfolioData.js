@@ -72,9 +72,6 @@ export const aboutCards = [
 
 // 기술 스택 섹션. 진행한 프로젝트에서 실제로 쓴 기술을 모았고, 버전은 적지 않습니다.
 // 주력은 프론트엔드이고(primary), 나머지는 원인을 따라 서버 · 배포까지 내려가며 함께 다룬 기술입니다.
-export const skillsIntro = {
-  desc: "화면은 React와 Next.js로 만들어요. 느린 원인이 서버에 있으면 서버, DB, 배포까지 따라가요.",
-};
 
 export const skillGroups = [
   {
