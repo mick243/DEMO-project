@@ -1,72 +1,62 @@
 import { Fragment } from "react";
-import Link from "next/link";
 import Icon from "./Icons";
-import { profile, profileJson, heroActions, heroChecklist } from "../data/portfolioData";
+import { profile, heroChecklist, navItems, heroFoldersLabel } from "../data/portfolioData";
 
-function renderJson(json) {
-  // 아주 단순한 하이라이팅: 키는 cyan, 문자열 값은 amber 톤
-  return json.split("\n").map((line, i) => {
-    const match = line.match(/^(\s*)"([^"]+)":\s*(.*)$/);
-    if (match) {
-      const [, indent, key, rest] = match;
-      return (
-        <div key={i}>
-          {indent}
-          <span className="k">&quot;{key}&quot;</span>: {renderValue(rest)}
-        </div>
-      );
-    }
-    return <div key={i}>{line}</div>;
-  });
+// 폴더 그림은 직접 그린 것입니다. 마우스를 올리면 앞판이 살짝 젖혀져 안의 종이가 보입니다.
+function Folder() {
+  return (
+    <svg className="hero-folder-svg" viewBox="0 0 120 96" aria-hidden="true" focusable="false">
+      <path className="hero-folder-back" d="M4 12a6 6 0 0 1 6-6h30l10 10h60a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" />
+      <rect className="hero-folder-paper" x="16" y="22" width="88" height="56" rx="3" />
+      <path className="hero-folder-front" d="M4 34a6 6 0 0 1 6-6h100a6 6 0 0 1 6 6v52a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" />
+    </svg>
+  );
 }
 
-function renderValue(rest) {
-  if (rest.startsWith('"')) {
-    return <span className="s">{rest}</span>;
-  }
-  return rest;
-}
-
+// 히어로: 큰 직무명과 이름, 아래에 헤더 메뉴와 같은 네 곳을 폴더로 둡니다(12-03 A').
 export default function Hero() {
   return (
-    <section id="top" className="section hero" style={{ borderTop: "none" }}>
-      <div>
-        <h1 className="hero-title">
-          {profile.role}
-          <br />
-          <span className="accent">
-            {profile.tagline.map((line, i) => (
-              <Fragment key={line}>
-                {i > 0 && <br />}
-                {line}
-              </Fragment>
+    <section id="top" className="hero" style={{ borderTop: "none" }}>
+      <div className="hero-board">
+        <div>
+          <h1 className="hero-title">
+            <span className="hero-role">{profile.role}</span>
+            <span className="hero-name">
+              {profile.tagline.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
+            </span>
+          </h1>
+          {heroChecklist.length > 0 && (
+            <ul className="hero-checklist">
+              {heroChecklist.map((item) => (
+                <li key={item}>
+                  <Icon name="check" className="hero-check" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="hero-bottom">
+          <p className="hero-folders-label">
+            {heroFoldersLabel}
+            <span aria-hidden="true"> ››</span>
+          </p>
+          <nav className="hero-folders" aria-label="바로 가기">
+            {navItems.map((n) => (
+              <a key={n.href} href={n.href} className="hero-folder">
+                <Folder />
+                <span className="hero-folder-name">{n.label}</span>
+              </a>
             ))}
-          </span>
-        </h1>
-        {heroChecklist.length > 0 && (
-          <ul className="hero-checklist">
-            {heroChecklist.map((item) => (
-              <li key={item}>
-                <Icon name="check" className="hero-check" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="hero-actions">
-          <a href="#projects" className="btn btn-primary">
-            {heroActions.primary}
-          </a>
-          <Link href="/resume" className="btn btn-ghost">
-            {heroActions.secondary}
-          </Link>
+          </nav>
         </div>
       </div>
-
-      <figure className="terminal">
-        <figcaption className="terminal-filename">profile.json</figcaption>
-        <div className="terminal-body">{renderJson(profileJson)}</div>
-      </figure>
     </section>
   );
 }

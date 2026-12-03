@@ -19,11 +19,18 @@ export const heroChecklist = [
   // "AI를 안전하게 붙인 사내 안내 데스크를 17일 만에 완성했어요", // 성취 — 한 줄 데스크 17일 개발 · 배포
 ];
 
-// 히어로 버튼. 주 행동은 프로젝트 보기 하나입니다(DESIGN_PROMPT.md 1화면 1행동).
-export const heroActions = {
-  primary: "프로젝트 보기",
-  secondary: "이력서 보기",
-};
+// 헤더 메뉴이자 히어로 폴더입니다. 둘이 같은 목록을 씁니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
+// 상세 페이지에서도 동작하도록 루트 기준 앵커를 씁니다.
+export const navItems = [
+  { href: "/#skills", label: "기술 스택" },
+  { href: "/#projects", label: "프로젝트" },
+  // { href: "/#process", label: "진행 방식" },
+  { href: "/#education", label: "교육" },
+  { href: "/#about", label: "이력서와 연락처" },
+];
+
+// 히어로 폴더 줄 왼쪽의 작은 글입니다.
+export const heroFoldersLabel = "2026 포트폴리오";
 
 // 맨 아래 섹션 제목입니다. 자기소개 글 없이 이력서 · GitHub · 연락처만 있어 이름을 맞췄고, 맨 아래로 옮겼습니다(12-01).
 export const aboutIntro = {
@@ -151,14 +158,6 @@ export const footerCredit = {
   text: "기술 아이콘: Simple Icons(CC0) · Git 로고: Jason Long(CC BY 3.0)",
   href: "https://simpleicons.org",
 };
-
-// 히어로의 profile.json 패널입니다. 기술 목록은 바로 아래 기술 스택 섹션과 겹쳐서 싣지 않습니다(12-03).
-export const profileJson = `{
-  "role": "Frontend Developer",
-  "focus": ["React / Next.js"],
-  "status": "구직 중",
-  "response_time": "< 24h"
-}`;
 
 // desc 는 문장 하나(문자열)나 글머리표 목록(배열)입니다.
 export const education = [

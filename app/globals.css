@@ -218,26 +218,38 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
  
 /* ---------- Hero ---------- */
-.hero {
-  padding: 168px 0 96px;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+/* 12-03 A': 둥근 판 위에 큰 직무명, 아래 오른쪽에 폴더 넷. 이전 판(글 + profile.json 패널)은 claude/portfolio-homepage-pdf-audit-82a280 에 있습니다. */
+.hero { padding: 96px 0 48px; }
+.hero-board {
+  min-height: clamp(460px, 68vh, 620px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 48px;
-  align-items: center;
+  padding: 64px 56px 48px;
+  background: var(--bg-surface);
+  border-radius: 24px;
 }
-@media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; padding-top: 140px; }
-}
- 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(32px, 5.4vw, 52px);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
   margin-bottom: 20px;
 }
-.hero-title .accent { color: var(--accent-blue); }
+.hero-role {
+  display: block;
+  font-size: clamp(44px, 8.4vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--accent-blue);
+}
+.hero-name {
+  display: block;
+  margin-top: 18px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
 
 /* 히어로 이름 아래 체크리스트 */
 .hero-checklist {
@@ -264,36 +276,65 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   color: var(--accent-strong);
 }
  
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
- 
-/* Signature: terminal JSON panel */
-.terminal {
-  margin: 0;
-  min-width: 0;
-  background: var(--code-bg);
-  border-radius: var(--radius);
-  overflow: hidden;
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
 }
-.terminal-filename {
-  display: block;
-  padding: 16px 24px 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--code-caption);
+.hero-folders-label {
+  margin: 0 0 30px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
-.terminal-body {
-  padding: 20px 22px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--code-ink);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.hero-folders-label span { color: var(--accent-strong); font-weight: 700; }
+.hero-folders {
+  display: grid;
+  grid-template-columns: repeat(4, 120px);
+  gap: 36px;
 }
-/* 배열이 길어질 때 줄바꿈된 부분을 들여쓰기에 맞춥니다. */
-.terminal-body > div { padding-left: 2.4em; text-indent: -2.4em; }
-.terminal-body .k { color: var(--accent-blue); }
-.terminal-body .s { color: var(--code-string); }
+.hero-folder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.hero-folder-svg { width: 104px; height: auto; overflow: visible; }
+.hero-folder-back { fill: var(--accent-blue); }
+.hero-folder-paper { fill: #ffffff; stroke: var(--border); transition: transform 0.25s ease; }
+.hero-folder-front {
+  fill: #c4eeea;
+  stroke: var(--accent-blue);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+}
+.hero-folder-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.hero-folder:hover, .hero-folder:focus-visible { color: var(--accent-strong); }
+.hero-folder:hover .hero-folder-paper, .hero-folder:focus-visible .hero-folder-paper { transform: translateY(-8px); }
+.hero-folder:hover .hero-folder-front, .hero-folder:focus-visible .hero-folder-front { transform: perspective(300px) rotateX(-28deg); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-folder-paper, .hero-folder-front { transition: none; }
+}
+@media (max-width: 860px) {
+  .hero-bottom { flex-direction: column; align-items: stretch; gap: 20px; }
+  .hero-folders-label { margin: 0; }
+}
+@media (max-width: 760px) {
+  .hero { padding: 84px 0 32px; }
+  .hero-board { padding: 40px 24px 32px; min-height: 0; }
+  .hero-folders { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+  .hero-folder-svg { width: 88px; }
+}
  
 /* ---------- About ---------- */
 /* 이력서 · GitHub 두 카드를 같은 크기로 나란히(1:1). 좁은 화면에서는 위아래로 쌓습니다. */
