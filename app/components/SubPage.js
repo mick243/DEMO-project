@@ -1,8 +1,8 @@
-import Header from "./Header";
+import TabBar from "./TabBar";
 import Footer from "./Footer";
 import { navItems } from "../data/portfolioData";
 
-// 홈의 폴더 하나가 여는 페이지의 틀입니다. 헤더 · 섹션 하나 · 푸터(12-03 A').
+// 홈의 폴더 하나가 여는 페이지의 틀입니다. 섹션 하나 · 푸터 · 아래 탭(12-03 A').
 export function subPageMetadata(href) {
   const item = navItems.find((n) => n.href === href);
   return { title: `${item.label} | 강정민` };
@@ -11,7 +11,7 @@ export function subPageMetadata(href) {
 export default function SubPage({ children }) {
   return (
     <>
-      <Header />
+      <TabBar />
       <main className="subpage">{children}</main>
       <Footer />
     </>

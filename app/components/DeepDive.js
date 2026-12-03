@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Header from "./Header";
+import TabBar from "./TabBar";
 import Footer from "./Footer";
 import ScrollStrip from "./ScrollStrip";
 import { projects } from "../data/projects";
@@ -92,7 +92,7 @@ export default function DeepDive({ dd }) {
 
   return (
     <>
-      <Header />
+      <TabBar />
       <main>
         <article className="section detail" style={{ borderTop: "none" }}>
           <div className="container">

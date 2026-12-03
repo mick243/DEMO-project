@@ -19,7 +19,10 @@ export const heroChecklist = [
   // "AI를 안전하게 붙인 사내 안내 데스크를 17일 만에 완성했어요", // 성취 — 한 줄 데스크 17일 개발 · 배포
 ];
 
-// 헤더 메뉴이자 홈 폴더입니다. 둘이 같은 목록을 쓰고, 한 칸이 페이지 하나입니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
+// 홈 폴더 · 아래 탭 · 페이지 끝 폴더가 함께 쓰는 목록입니다. 한 칸이 페이지 하나입니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
+// 아래 탭과 페이지 끝 폴더의 맨 앞 칸입니다(12-03 — 위쪽 헤더를 없애며 홈 가는 길을 여기로).
+export const homeItem = { href: "/", label: "홈" };
+
 export const navItems = [
   { href: "/skills", label: "기술 스택" },
   { href: "/projects", label: "프로젝트" },

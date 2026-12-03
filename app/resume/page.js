@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Header from "../components/Header";
+import TabBar from "../components/TabBar";
 import Footer from "../components/Footer";
 import { resume } from "../data/resume";
 
@@ -66,7 +66,7 @@ const STAR = [
 export default function Resume() {
   return (
     <>
-      <Header />
+      <TabBar />
       <main>
         <article className="section detail resume" style={{ borderTop: "none" }}>
           <div className="container">
