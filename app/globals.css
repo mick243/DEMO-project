@@ -167,77 +167,47 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
 }
  
-/* ---------- Header ---------- */
-.header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 50;
-  background: var(--bg-base);
-  border-bottom: 1px solid var(--border);
-}
-.header-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 16px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.logo {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-}
-.logo span { color: var(--accent-cyan); }
- 
-.nav-desktop { display: flex; gap: 30px; }
-.nav-desktop a {
-  font-size: 14px;
-  color: var(--text-secondary);
-  transition: color 0.15s ease;
-}
-.nav-desktop a:hover { color: var(--text-primary); }
-.nav-desktop a:active, .nav-mobile a:active { color: var(--accent-strong); }
- 
-.nav-toggle { display: none; background: none; border: none; color: var(--text-primary); }
- 
-.nav-mobile {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  padding: 8px 24px 18px;
-  border-top: 1px solid var(--border);
-}
-.nav-mobile a { padding: 10px 0; font-size: 14.5px; color: var(--text-secondary); }
-.nav-mobile.open { display: flex; }
- 
-@media (max-width: 760px) {
-  .nav-desktop { display: none; }
-  .nav-toggle { display: block; }
-}
- 
 /* ---------- Hero ---------- */
+/* 12-03 A': 둥근 판 위에 큰 직무명, 아래 오른쪽에 폴더 넷. 이전 판(글 + profile.json 패널)은 claude/portfolio-homepage-pdf-audit-82a280 에 있습니다. */
+/* 홈은 이 화면 하나라서 창을 꽉 채우고, #39c5bb 를 10% 안팎으로 옅게 깝니다. */
 .hero {
-  padding: 168px 0 96px;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(57, 197, 187, 0.10), transparent 60%),
+    linear-gradient(135deg, rgba(57, 197, 187, 0.10) 0%, rgba(57, 197, 187, 0.03) 55%, rgba(57, 197, 187, 0.08) 100%),
+    var(--bg-base);
+}
+.hero-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 48px;
-  align-items: center;
+  padding-top: clamp(56px, 12vh, 120px);
+  padding-bottom: clamp(40px, 8vh, 80px);
 }
-@media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; padding-top: 140px; }
-}
- 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(32px, 5.4vw, 52px);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
   margin-bottom: 20px;
 }
-.hero-title .accent { color: var(--accent-blue); }
+.hero-role {
+  display: block;
+  font-size: clamp(44px, 8.4vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--accent-blue);
+}
+.hero-name {
+  display: block;
+  margin-top: 18px;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
 
 /* 히어로 이름 아래 체크리스트 */
 .hero-checklist {
@@ -264,37 +234,127 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   color: var(--accent-strong);
 }
  
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hero-folders-label {
+  margin: 0 0 30px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.hero-folders {
+  display: grid;
+  grid-template-columns: repeat(4, 120px);
+  gap: 36px;
+}
+.folder-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.hero-folder .folder-svg { width: 104px; height: auto; overflow: visible; }
+.folder-back { fill: var(--accent-blue); }
+.folder-paper { fill: #ffffff; stroke: var(--border); transition: transform 0.25s ease; }
+.folder-front {
+  fill: #c4eeea;
+  stroke: var(--accent-blue);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+}
+.folder-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.folder-link:hover, .folder-link:focus-visible { color: var(--accent-strong); }
+.folder-link:hover .folder-paper, .folder-link:focus-visible .folder-paper { transform: translateY(-8px); }
+.folder-link:hover .folder-front, .folder-link:focus-visible .folder-front { transform: perspective(300px) rotateX(-28deg); }
+@media (prefers-reduced-motion: reduce) {
+  .folder-paper, .folder-front { transition: none; }
+}
+@media (max-width: 860px) {
+  .hero-bottom { flex-direction: column; align-items: stretch; gap: 20px; }
+  .hero-folders-label { margin: 0; }
+}
+@media (max-width: 760px) {
+  .hero-board { padding-top: 64px; padding-bottom: 40px; }
+  .hero-folders { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+  .hero-folder .folder-svg { width: 88px; }
+}
  
-/* Signature: terminal JSON panel */
-.terminal {
-  margin: 0;
-  min-width: 0;
-  background: var(--code-bg);
-  border-radius: var(--radius);
-  overflow: hidden;
+/* 폴더가 여는 페이지: 고정 헤더 아래에서 시작하고, 첫 섹션의 윗줄은 뺍니다. */
+.subpage { min-height: calc(100vh - 120px); }
+.subpage > .section:first-child { border-top: none; }
+
+/* 아래 탭: 위쪽 헤더 대신 모든 하위 페이지에 붙습니다(12-03). PC 는 가운데에 뜬 막대, 모바일은 아래에 꽉 찬 줄. */
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(20, 33, 43, 0.10);
+  backdrop-filter: blur(8px);
 }
-.terminal-filename {
-  display: block;
-  padding: 16px 24px 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--code-caption);
+.tabbar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 76px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
-.terminal-body {
-  padding: 20px 22px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--code-ink);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.tabbar-item:hover { background: var(--accent-tint); color: var(--text-primary); }
+.tabbar-folder { width: 30px; height: auto; }
+.tabbar-item .folder-front { fill: #ffffff; }
+.tabbar-item[aria-current="page"] { color: var(--accent-strong); background: var(--accent-tint); }
+.tabbar-item[aria-current="page"] .folder-front { fill: #c4eeea; }
+.tabbar-short { display: none; }
+/* 탭이 마지막 줄을 가리지 않게 아래를 비웁니다. */
+body .footer { padding-bottom: calc(40px + 92px); }
+@media (max-width: 760px) {
+  .tabbar {
+    left: 0; right: 0; bottom: 0;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .tabbar-item { min-width: 0; padding: 4px 0; font-size: 11px; gap: 3px; }
+  .tabbar-item:hover { background: none; }
+  .tabbar-item[aria-current="page"] { background: none; }
+  .tabbar-folder { width: 26px; }
+  .tabbar-long { display: none; }
+  .tabbar-short { display: inline; }
+  body .footer { padding-bottom: calc(40px + 64px + env(safe-area-inset-bottom)); }
 }
-/* 배열이 길어질 때 줄바꿈된 부분을 들여쓰기에 맞춥니다. */
-.terminal-body > div { padding-left: 2.4em; text-indent: -2.4em; }
-.terminal-body .k { color: var(--accent-blue); }
-.terminal-body .s { color: var(--code-string); }
- 
+
 /* ---------- About ---------- */
 /* 이력서 · GitHub 두 카드를 같은 크기로 나란히(1:1). 좁은 화면에서는 위아래로 쌓습니다. */
 .about-grid {
@@ -425,7 +485,11 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   color: var(--badge-ink, var(--accent-cyan2));
   white-space: nowrap;
   box-shadow: 0 1px 2px var(--shadow-lift);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
+.skill-badge-logo { width: 15px; height: 15px; flex: none; }
 /* 기술 스택은 누르는 곳이 아니라서 마우스를 올려도 카드와 배지가 움직이지 않게 둡니다. */
 .skills-board.card:hover {
   border-color: var(--border);
@@ -435,7 +499,8 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 @media (max-width: 760px) {
   .skills-board { padding: 4px 20px; }
   .skill-row { grid-template-columns: 1fr; gap: 14px; }
-  .skill-badge { font-size: 13px; padding: 8px 12px; }
+  .skill-badge { font-size: 13px; padding: 8px 12px; gap: 6px; }
+  .skill-badge-logo { width: 14px; height: 14px; }
 }
  
 /* ---------- Career ---------- */
@@ -703,7 +768,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 .not-found .section-desc { margin-bottom: 32px; }
 
 /* ---------- Project detail ---------- */
-.detail { padding-top: 140px; }
+.detail { padding-top: 72px; }
 .detail-back {
   font-family: var(--font-mono);
   font-size: 13px;
@@ -829,6 +894,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 }
 .footer a { color: var(--text-secondary); }
 .footer a:hover { color: var(--accent-cyan); } 
+.footer .footer-credit { font-size: 12px; color: var(--text-muted); }
 /* ---------- Project detail : STAR ---------- */
 .detail-lede {
   font-size: 17px;
@@ -1613,7 +1679,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 
 /* 종이로 뽑을 때는 내비게이션과 버튼을 빼고 본문만 남깁니다. */
 @media print {
-  .resume .detail-back, .resume .detail-links, .header, .footer { display: none; }
+  .resume .detail-back, .resume .detail-links, .footer, .tabbar { display: none; }
   .resume { padding-top: 0; }
   .resume-entry { background: none; }
 }

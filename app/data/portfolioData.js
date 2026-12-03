@@ -19,11 +19,20 @@ export const heroChecklist = [
   // "AI를 안전하게 붙인 사내 안내 데스크를 17일 만에 완성했어요", // 성취 — 한 줄 데스크 17일 개발 · 배포
 ];
 
-// 히어로 버튼. 주 행동은 프로젝트 보기 하나입니다(DESIGN_PROMPT.md 1화면 1행동).
-export const heroActions = {
-  primary: "프로젝트 보기",
-  secondary: "이력서 보기",
-};
+// 홈 폴더 · 아래 탭이 함께 쓰는 목록입니다. 한 칸이 페이지 하나입니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
+// 아래 탭의 맨 앞 칸입니다(12-03 — 위쪽 헤더를 없애며 홈 가는 길을 여기로).
+export const homeItem = { href: "/", label: "홈" };
+
+export const navItems = [
+  { href: "/skills", label: "기술 스택" },
+  { href: "/projects", label: "프로젝트" },
+  // { href: "/process", label: "진행 방식" },
+  { href: "/education", label: "교육" },
+  { href: "/about", label: "이력서와 연락처", short: "이력서 · 연락처" },
+];
+
+// 히어로 폴더 줄 왼쪽의 작은 글입니다.
+export const heroFoldersLabel = "포트폴리오";
 
 // 맨 아래 섹션 제목입니다. 자기소개 글 없이 이력서 · GitHub · 연락처만 있어 이름을 맞췄고, 맨 아래로 옮겼습니다(12-01).
 export const aboutIntro = {
@@ -72,6 +81,8 @@ export const aboutCards = [
 
 // 기술 스택 섹션. 진행한 프로젝트에서 실제로 쓴 기술을 모았고, 버전은 적지 않습니다.
 // 주력은 프론트엔드이고(primary), 나머지는 원인을 따라 서버 · 배포까지 내려가며 함께 다룬 기술입니다.
+// 이력서(resume.js)의 스킬 칸도 이 목록에서 만듭니다 — 주력 = primary 묶음, 함께 쓴 기술 = 나머지를 차례대로.
+// 이력서 PDF(저장소 밖 원본 HTML)의 스킬 칸도 같은 순서로 맞춰 두었습니다(12-03). 여기를 고치면 PDF 도 다시 인쇄합니다.
 
 export const skillGroups = [
   {
@@ -80,21 +91,34 @@ export const skillGroups = [
     title: "Frontend",
     sub: "주력",
     primary: true,
-    items: ["React", "Next.js", "TypeScript", "Styled-components", "Vite", "Vitest"],
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML · CSS", "Vite", "Vitest"],
   },
   {
     key: "backend",
     icon: "server",
     title: "Backend · DB",
     sub: "함께 다룬 기술",
-    items: ["Node.js", "Express", "Fastify", "RESTful API", "PostgreSQL", "MySQL", "Supabase", "PGlite"],
+    items: ["Node.js", "Express", "Fastify", "RESTful API", "PostgreSQL", "Prisma", "MySQL", "Supabase", "PGlite"],
   },
   {
-    key: "infra_tools",
+    key: "lib_infra_tools",
     icon: "cloud",
-    title: "AI · Infra · Tool",
+    title: "Library · Infra · Tool",
     sub: "함께 다룬 기술",
-    items: ["MCP", "Docker", "Cloud Run", "Fly.io", "Git", "Figma", "Swagger", "k6", "Prometheus", "Grafana"],
+    items: [
+      "Styled-components",
+      "Redux",
+      "MCP",
+      "Docker",
+      "Cloud Run",
+      "Fly.io",
+      "k6",
+      "Prometheus",
+      "Grafana",
+      "Git",
+      "Figma",
+      "Swagger",
+    ],
   },
 ];
 
@@ -104,7 +128,11 @@ export const skillColors = {
   React: ["#087EA4", "#ffffff"],
   "Next.js": ["#000000", "#ffffff"],
   TypeScript: ["#3178C6", "#ffffff"],
+  JavaScript: ["#F0DB4F", "#323330"],
+  "HTML · CSS": ["#C9481F", "#ffffff"],
   "Styled-components": ["#C2507A", "#ffffff"],
+  Redux: ["#764ABC", "#ffffff"],
+  Prisma: ["#2D3748", "#ffffff"],
   Vite: ["#5A61E6", "#ffffff"],
   Vitest: ["#4F7A12", "#ffffff"],
   "Node.js": ["#3C873A", "#ffffff"],
@@ -127,20 +155,11 @@ export const skillColors = {
   Grafana: ["#B84E00", "#ffffff"],
 };
 
-// 기술 스택 섹션과 같은 데이터를 그대로 써서 terminal의 stack을 만듭니다.
-const stackJson = skillGroups
-  .map((g) => `    "${g.key}": [${g.items.map((i) => `"${i}"`).join(", ")}]`)
-  .join(",\n");
-
-export const profileJson = `{
-  "role": "Frontend Developer",
-  "focus": ["React / Next.js"],
-  "stack": {
-${stackJson}
-  },
-  "status": "구직 중",
-  "response_time": "< 24h"
-}`;
+// 푸터의 아이콘 출처입니다. Git 로고(CC BY 3.0)는 출처를 밝혀야 해서 싣습니다(12-03).
+export const footerCredit = {
+  text: "기술 아이콘: Simple Icons(CC0) · Git 로고: Jason Long(CC BY 3.0)",
+  href: "https://simpleicons.org",
+};
 
 // desc 는 문장 하나(문자열)나 글머리표 목록(배열)입니다.
 export const education = [

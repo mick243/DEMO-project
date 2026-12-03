@@ -1,72 +1,52 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import Icon from "./Icons";
-import { profile, profileJson, heroActions, heroChecklist } from "../data/portfolioData";
+import Folder from "./Folder";
+import { profile, heroChecklist, navItems, heroFoldersLabel } from "../data/portfolioData";
 
-function renderJson(json) {
-  // 아주 단순한 하이라이팅: 키는 cyan, 문자열 값은 amber 톤
-  return json.split("\n").map((line, i) => {
-    const match = line.match(/^(\s*)"([^"]+)":\s*(.*)$/);
-    if (match) {
-      const [, indent, key, rest] = match;
-      return (
-        <div key={i}>
-          {indent}
-          <span className="k">&quot;{key}&quot;</span>: {renderValue(rest)}
-        </div>
-      );
-    }
-    return <div key={i}>{line}</div>;
-  });
-}
-
-function renderValue(rest) {
-  if (rest.startsWith('"')) {
-    return <span className="s">{rest}</span>;
-  }
-  return rest;
-}
-
+// 홈 첫 화면 전체입니다. 큰 직무명과 이름, 아래에 네 페이지로 가는 폴더(12-03 A').
 export default function Hero() {
   return (
-    <section id="top" className="section hero" style={{ borderTop: "none" }}>
-      <div>
-        <h1 className="hero-title">
-          {profile.role}
-          <br />
-          <span className="accent">
-            {profile.tagline.map((line, i) => (
-              <Fragment key={line}>
-                {i > 0 && <br />}
-                {line}
-              </Fragment>
+    <section id="top" className="hero">
+      <div className="hero-board container">
+        <div>
+          <h1 className="hero-title">
+            <span className="hero-role">{profile.role}</span>
+            <span className="hero-name">
+              {profile.tagline.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
+            </span>
+          </h1>
+          {heroChecklist.length > 0 && (
+            <ul className="hero-checklist">
+              {heroChecklist.map((item) => (
+                <li key={item}>
+                  <Icon name="check" className="hero-check" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="hero-bottom">
+          <p className="hero-folders-label">
+            {heroFoldersLabel}
+          </p>
+          <nav className="hero-folders" aria-label="바로 가기">
+            {navItems.map((n) => (
+              <Link key={n.href} href={n.href} className="folder-link hero-folder">
+                <Folder />
+                <span className="folder-name">{n.label}</span>
+              </Link>
             ))}
-          </span>
-        </h1>
-        {heroChecklist.length > 0 && (
-          <ul className="hero-checklist">
-            {heroChecklist.map((item) => (
-              <li key={item}>
-                <Icon name="check" className="hero-check" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="hero-actions">
-          <a href="#projects" className="btn btn-primary">
-            {heroActions.primary}
-          </a>
-          <Link href="/resume" className="btn btn-ghost">
-            {heroActions.secondary}
-          </Link>
+          </nav>
         </div>
       </div>
-
-      <figure className="terminal">
-        <figcaption className="terminal-filename">profile.json</figcaption>
-        <div className="terminal-body">{renderJson(profileJson)}</div>
-      </figure>
     </section>
   );
 }

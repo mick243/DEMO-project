@@ -1,28 +1,11 @@
-import Header from "./components/Header";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Education from "./components/Education";
-import Projects from "./components/Projects";
-// import Process from "./components/Process";
-import Footer from "./components/Footer";
 
+// 홈은 첫 화면 하나입니다. 헤더 없이 폴더 넷이 각 페이지(기술 스택 · 프로젝트 · 교육 · 이력서와 연락처)를 엽니다(12-03 A').
+// 이전의 한 페이지 구성(히어로 → 기술 스택 → 프로젝트 → 교육 → 이력서와 연락처)은 claude/portfolio-homepage-pdf-audit-82a280 에 있습니다.
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main>
-        <div className="container">
-          <Hero />
-        </div>
-        <Skills />
-        <Projects />
-        {/* <Process /> */}
-        <Education />
-        {/* 이력서 · GitHub · 연락처는 다 본 뒤에 오도록 맨 아래에 둡니다(12-01). */}
-        <About />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <Hero />
+    </main>
   );
 }

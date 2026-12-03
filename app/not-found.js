@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Header from "./components/Header";
+import TabBar from "./components/TabBar";
 import Footer from "./components/Footer";
 import { notFound, profile } from "./data/portfolioData";
 
@@ -11,7 +11,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
-      <Header />
+      <TabBar />
       <main>
         <section className="section not-found" style={{ borderTop: "none" }}>
           <div className="container">
@@ -21,7 +21,7 @@ export default function NotFound() {
               <Link href="/" className="btn btn-primary">
                 홈으로
               </Link>
-              <Link href="/#projects" className="btn btn-ghost">
+              <Link href="/projects" className="btn btn-ghost">
                 프로젝트 보기
               </Link>
             </div>

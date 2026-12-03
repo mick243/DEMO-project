@@ -1,6 +1,24 @@
 import Reveal from "./Reveal";
 import Icon from "./Icons";
 import { skillGroups, skillColors } from "../data/portfolioData";
+import { skillIcons } from "../data/skillIcons";
+
+// 배지 앞 작은 로고입니다. 글자와 같은 색(currentColor)으로 칠하고, 읽는 사람에게는 이름만 읽히게 숨깁니다.
+function SkillLogo({ name }) {
+  const ic = skillIcons[name];
+  if (!ic) return null;
+  return (
+    <svg className="skill-badge-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {ic.d ? (
+        <path d={ic.d} fill="currentColor" />
+      ) : (
+        ic.stroke.map((d) => (
+          <path key={d} d={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        ))
+      )}
+    </svg>
+  );
+}
 
 // 분류마다 한 줄: 왼쪽에 아이콘과 분류 이름, 오른쪽에 기술별 색 배지를 둡니다.
 export default function Skills() {
@@ -31,6 +49,7 @@ export default function Skills() {
                       className="skill-badge"
                       style={bg ? { "--badge-bg": bg, "--badge-ink": ink } : undefined}
                     >
+                      <SkillLogo name={item} />
                       {item}
                     </li>
                   );

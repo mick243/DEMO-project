@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Header from "../components/Header";
+import TabBar from "../components/TabBar";
 import Footer from "../components/Footer";
 import { resume } from "../data/resume";
 
@@ -66,11 +66,11 @@ const STAR = [
 export default function Resume() {
   return (
     <>
-      <Header />
+      <TabBar />
       <main>
         <article className="section detail resume" style={{ borderTop: "none" }}>
           <div className="container">
-            <Link href="/#about" className="detail-back">
+            <Link href="/about" className="detail-back">
               포트폴리오
             </Link>
 
@@ -222,7 +222,7 @@ export default function Resume() {
               <a href={resume.pdf} target="_blank" rel="noreferrer" className="btn btn-primary">
                 PDF로 보기
               </a>
-              <Link href="/#about" className="btn btn-ghost">
+              <Link href="/about" className="btn btn-ghost">
                 포트폴리오
               </Link>
             </div>
