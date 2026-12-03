@@ -19,8 +19,8 @@ export const heroChecklist = [
   // "AI를 안전하게 붙인 사내 안내 데스크를 17일 만에 완성했어요", // 성취 — 한 줄 데스크 17일 개발 · 배포
 ];
 
-// 홈 폴더 · 아래 탭 · 페이지 끝 폴더가 함께 쓰는 목록입니다. 한 칸이 페이지 하나입니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
-// 아래 탭과 페이지 끝 폴더의 맨 앞 칸입니다(12-03 — 위쪽 헤더를 없애며 홈 가는 길을 여기로).
+// 홈 폴더 · 아래 탭이 함께 쓰는 목록입니다. 한 칸이 페이지 하나입니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
+// 아래 탭의 맨 앞 칸입니다(12-03 — 위쪽 헤더를 없애며 홈 가는 길을 여기로).
 export const homeItem = { href: "/", label: "홈" };
 
 export const navItems = [
@@ -30,9 +30,6 @@ export const navItems = [
   { href: "/education", label: "교육" },
   { href: "/about", label: "이력서와 연락처", short: "이력서 · 연락처" },
 ];
-
-// 페이지 끝 폴더 줄의 제목입니다(12-03).
-export const nextFoldersTitle = "다른 폴더 열기";
 
 // 히어로 폴더 줄 왼쪽의 작은 글입니다.
 export const heroFoldersLabel = "포트폴리오";

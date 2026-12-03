@@ -296,23 +296,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .subpage { min-height: calc(100vh - 120px); }
 .subpage > .section:first-child { border-top: none; }
 
-/* 페이지 끝 폴더: 지금 페이지를 뺀 셋. 홈보다 작게 둡니다(12-03). */
-.next-folders {
-  padding: 56px 0 48px;
-  border-top: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(57, 197, 187, 0.06), rgba(57, 197, 187, 0));
-}
-.next-folders-title {
-  margin: 0 0 24px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-.next-folders-list { display: flex; flex-wrap: wrap; gap: 32px; }
-.next-folders .folder-link { width: 100px; }
-.next-folders .folder-svg { width: 72px; height: auto; overflow: visible; }
-.next-folders .folder-name { font-size: 14px; }
-
 /* 아래 탭: 위쪽 헤더 대신 모든 하위 페이지에 붙습니다(12-03). PC 는 가운데에 뜬 막대, 모바일은 아래에 꽉 찬 줄. */
 .tabbar {
   position: fixed;
@@ -367,7 +350,6 @@ body .footer { padding-bottom: calc(40px + 92px); }
   .tabbar-item:hover { background: none; }
   .tabbar-item[aria-current="page"] { background: none; }
   .tabbar-folder { width: 26px; }
-  .next-folders { display: none; } /* 모바일은 아래 탭이 같은 일을 해서 페이지 끝 폴더를 숨깁니다(12-03). */
   .tabbar-long { display: none; }
   .tabbar-short { display: inline; }
   body .footer { padding-bottom: calc(40px + 64px + env(safe-area-inset-bottom)); }
@@ -1697,7 +1679,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 
 /* 종이로 뽑을 때는 내비게이션과 버튼을 빼고 본문만 남깁니다. */
 @media print {
-  .resume .detail-back, .resume .detail-links, .footer, .next-folders, .tabbar { display: none; }
+  .resume .detail-back, .resume .detail-links, .footer, .tabbar { display: none; }
   .resume { padding-top: 0; }
   .resume-entry { background: none; }
 }

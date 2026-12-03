@@ -1,5 +1,5 @@
 // 폴더 그림입니다. 직접 그린 것이라 출처 표시가 필요 없습니다(12-03).
-// 홈 · 페이지 끝 폴더 · 모바일 아래 탭이 함께 씁니다. 마우스를 올리면 앞판이 젖혀집니다(CSS).
+// 홈 첫 화면 · 아래 탭이 함께 씁니다. 마우스를 올리면 앞판이 젖혀집니다(CSS).
 export default function Folder({ className = "folder-svg" }) {
   return (
     <svg className={className} viewBox="0 0 120 96" aria-hidden="true" focusable="false">
