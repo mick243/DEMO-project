@@ -1,6 +1,6 @@
 import Reveal from "./Reveal";
 import Icon from "./Icons";
-import { skillGroups, skillsIntro, skillColors } from "../data/portfolioData";
+import { skillGroups, skillColors } from "../data/portfolioData";
 
 // 분류마다 한 줄: 왼쪽에 아이콘과 분류 이름, 오른쪽에 기술별 색 배지를 둡니다.
 export default function Skills() {
@@ -9,7 +9,6 @@ export default function Skills() {
       <div className="container">
         <Reveal>
           <h2 className="section-title">기술 스택</h2>
-          <p className="section-desc">{skillsIntro.desc}</p>
         </Reveal>
         <Reveal className="skills-board card">
           {skillGroups.map((g, i) => (
