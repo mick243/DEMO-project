@@ -81,7 +81,7 @@ export const projects = [
     // 홈 프로젝트 카드에 쓰는 한 줄 설명과 대표 성과입니다.
     cardSummary: "리듬게임 유저를 위한 오락실 지도와 실시간 제보 서비스",
     hero: "/projects/arcade-finder/01-map.jpg",
-    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "k6", "Prometheus", "Grafana", "Vitest", "Gemini"],
+    tags: ["Next.js", "React", "TypeScript", "PostgreSQL", "k6", "Prometheus", "Grafana", "Vitest"],
     // type(상세 제목 아래 '개인 프로젝트 (1인 개발)' 줄)과 focus(가장 중요하게 본 것)는 2026.11.15 사용자 요청으로 뺐습니다.
     role: "기획, 프론트엔드, 백엔드, 데이터 수집, 성능 측정 전 과정",
     summary:
@@ -1225,26 +1225,6 @@ export const projects = [
         },
       },
       {
-        title: "에러 없이 모든 시각이 9시간 어긋남",
-        problem: "23:39 에 쓴 글이 14:39 로 보였고, 방금 쓴 글이 목록에서 '9시간 전' 으로 떴습니다. 에러는 어디서도 나지 않았습니다.",
-        cause: "MySQL 컨테이너가 UTC 로 돌고 있었고 원인은 두 갈래였습니다. CURRENT_TIMESTAMP 로 들어간 값은 순간은 맞고 표시만 틀렸고, Node 의 new Date() 로 들어간 값은 순간 자체가 9시간 미래였습니다. 한 표 안에 두 기준이 섞여 있었습니다.",
-        fix: "같은 순간을 두 방식으로 임시 표에 넣어 차이를 측정한 뒤, DB 세션 · 드라이버 · 화면 세 곳을 +09:00 으로 고정했습니다. 이미 들어간 값은 보정 SQL 로 한 번 맞췄습니다.",
-        result: "같은 순간에 쓴 두 시각의 차이가 32,400초 → 0.05초가 됐고, 목록 표시도 '방금' 으로 바로잡혔습니다.",
-        visual: {
-          type: "compare",
-          rows: [
-            {
-              label: "같은 순간에 쓴 두 시각의 차이",
-              before: 32400,
-              after: 0.05,
-              beforeText: "32,400초",
-              afterText: "0.05초",
-              change: "오차 해소"
-            }
-          ]
-        },
-      },
-      {
         title: "아무 계정으로나 로그인되는 소셜 로그인",
         problem: "소셜 로그인의 state 검증이 저장된 값이 없으면 그냥 통과했습니다. 전체 점검에서는 본문의 소셜 ID 만 믿고 아무 계정의 토큰이나 내주는 경로도 찾았습니다.",
         cause: "검증 코드는 있었지만 '값이 없을 때' 를 실패로 다루지 않았습니다. 문제의 경로는 화면에서 쓰지 않는데도 열려 있었고, 소셜 ID 는 숫자라 차례로 넣어 볼 수 있었습니다.",
@@ -1305,11 +1285,6 @@ export const projects = [
         kind: "learned",
         title: "고치지 않는 것도 측정 결과다",
         desc: "CPU 의 74%를 로그인이 쓰고 있었습니다. 원인은 bcrypt cost 12 의 283ms 였고, 낮추면 그만큼 무차별 대입이 쉬워집니다. 그래서 고치지 않기로 하고, 대신 용량을 늘릴 때 볼 것이 동시 접속이 아니라 로그인 빈도라는 결론을 남겼습니다. 읽기는 요청당 1.71ms 로 거의 공짜입니다.",
-      },
-      {
-        kind: "learned",
-        title: "시간대는 조용히 틀린다",
-        desc: "모든 시각이 9시간 어긋나 있었는데 아무것도 에러를 내지 않았습니다. MySQL 의 time_zone 이 SYSTEM 이면 컨테이너가 뜬 시점의 UTC 로 굳어, CURRENT_TIMESTAMP 가 UTC 벽시계로 들어갑니다. 한글이 깨지는 문제도 같았습니다 : .sql 을 넣을 때 문자셋을 빼면 조용히 깨져서, 파일이 스스로 문자셋을 선언하게 했습니다.",
       },
       {
         kind: "open",
