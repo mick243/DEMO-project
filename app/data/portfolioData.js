@@ -146,17 +146,10 @@ export const skillColors = {
   Grafana: ["#B84E00", "#ffffff"],
 };
 
-// 기술 스택 섹션과 같은 데이터를 그대로 써서 terminal의 stack을 만듭니다.
-const stackJson = skillGroups
-  .map((g) => `    "${g.key}": [${g.items.map((i) => `"${i}"`).join(", ")}]`)
-  .join(",\n");
-
+// 히어로의 profile.json 패널입니다. 기술 목록은 바로 아래 기술 스택 섹션과 겹쳐서 싣지 않습니다(12-03).
 export const profileJson = `{
   "role": "Frontend Developer",
   "focus": ["React / Next.js"],
-  "stack": {
-${stackJson}
-  },
   "status": "구직 중",
   "response_time": "< 24h"
 }`;
