@@ -368,6 +368,7 @@ body .footer { padding-bottom: calc(40px + 92px); }
   .tabbar-item:hover { background: none; }
   .tabbar-item[aria-current="page"] { background: none; }
   .tabbar-folder { width: 26px; }
+  .next-folders { display: none; } /* 모바일은 아래 탭이 같은 일을 해서 페이지 끝 폴더를 숨깁니다(12-03). */
   .tabbar-long { display: none; }
   .tabbar-short { display: inline; }
   body .footer { padding-bottom: calc(40px + 64px + env(safe-area-inset-bottom)); }
