@@ -35,7 +35,7 @@ export const navItems = [
 export const nextFoldersTitle = "다른 폴더 열기";
 
 // 히어로 폴더 줄 왼쪽의 작은 글입니다.
-export const heroFoldersLabel = "2026 포트폴리오";
+export const heroFoldersLabel = "포트폴리오";
 
 // 맨 아래 섹션 제목입니다. 자기소개 글 없이 이력서 · GitHub · 연락처만 있어 이름을 맞췄고, 맨 아래로 옮겼습니다(12-01).
 export const aboutIntro = {

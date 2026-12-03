@@ -246,7 +246,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   color: var(--text-secondary);
   white-space: nowrap;
 }
-.hero-folders-label span { color: var(--accent-strong); font-weight: 700; }
 .hero-folders {
   display: grid;
   grid-template-columns: repeat(4, 120px);

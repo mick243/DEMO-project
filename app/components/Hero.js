@@ -36,7 +36,6 @@ export default function Hero() {
         <div className="hero-bottom">
           <p className="hero-folders-label">
             {heroFoldersLabel}
-            <span aria-hidden="true"> ››</span>
           </p>
           <nav className="hero-folders" aria-label="바로 가기">
             {navItems.map((n) => (
