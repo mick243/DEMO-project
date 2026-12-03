@@ -2,6 +2,8 @@
 // PDF 를 새로 받으면 public/resume.pdf 와 이 파일을 함께 갱신해 주세요.
 // 공개 페이지라 전화번호는 싣지 않습니다.
 
+import { skillGroups as siteSkillGroups } from "./portfolioData";
+
 export const resume = {
   name: "강정민",
   role: "Frontend Developer",
@@ -121,26 +123,10 @@ export const resume = {
       ],
     },
   ],
+  // 스킬 칸은 홈 기술 스택(portfolioData.js 의 skillGroups)에서 만들어 두 곳이 어긋나지 않게 합니다(12-03).
   skillGroups: [
-    { title: "주력 기술", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML · CSS", "Vite", "Vitest"] },
-    {
-      title: "함께 쓴 기술",
-      items: [
-        "Styled-components",
-        "Redux",
-        "Node.js",
-        "Express",
-        "Fastify",
-        "PostgreSQL · Prisma",
-        "MySQL",
-        "Supabase",
-        "Docker",
-        "k6",
-        "Grafana · Prometheus",
-        "MCP",
-        "Figma",
-      ],
-    },
+    { title: "주력 기술", items: siteSkillGroups.filter((g) => g.primary).flatMap((g) => g.items) },
+    { title: "함께 쓴 기술", items: siteSkillGroups.filter((g) => !g.primary).flatMap((g) => g.items) },
   ],
 
   // detail 은 이 사이트의 프로젝트 상세 페이지, shot 은 public/resume/ 의 실행 화면(2:1)입니다.
@@ -177,7 +163,7 @@ export const resume = {
         "역할별 화면을 나눠 불러오고(코드 분할) 설계 결정을 ADR로 갱신 및 기록하면서 진행",
       ],
       result: [
-        "1,573건(웹 86건)의 테스트 통과",
+        "1,608건(웹 90건)의 테스트 통과",
         "사이트를 처음 열 때 브라우저가 받는 JS 파일의 용량 372kB → 334kB로 감소",
         "호출되는 AI에게 규칙을 적용하여 담당 팀 안내의 오답을 5건 → 0건(검증 문장 40개)으로 감소",
       ],

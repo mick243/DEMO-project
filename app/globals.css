@@ -407,12 +407,20 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   color: var(--text-muted);
 }
 .skill-row-0 .skill-row-sub { color: var(--accent-strong); font-weight: 600; }
+/* 배지마다 아래에 '어디에서 썼나' 한 줄이 붙어서, 줄 맞춤이 되는 격자로 놓습니다. */
 .skill-badges {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px 12px;
   padding-top: 6px;
+}
+.skill-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.skill-used {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  word-break: keep-all;
 }
 .skill-badge {
   font-family: var(--font-body);
@@ -436,6 +444,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   .skills-board { padding: 4px 20px; }
   .skill-row { grid-template-columns: 1fr; gap: 14px; }
   .skill-badge { font-size: 13px; padding: 8px 12px; }
+  .skill-badges { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
  
 /* ---------- Career ---------- */

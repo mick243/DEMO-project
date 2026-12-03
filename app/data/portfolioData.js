@@ -72,6 +72,8 @@ export const aboutCards = [
 
 // 기술 스택 섹션. 진행한 프로젝트에서 실제로 쓴 기술을 모았고, 버전은 적지 않습니다.
 // 주력은 프론트엔드이고(primary), 나머지는 원인을 따라 서버 · 배포까지 내려가며 함께 다룬 기술입니다.
+// 이력서(resume.js)의 스킬 칸도 이 목록에서 만듭니다 — 주력 = primary 묶음, 함께 쓴 기술 = 나머지를 차례대로.
+// 이력서 PDF(저장소 밖 원본 HTML)의 스킬 칸도 같은 순서로 맞춰 두었습니다(12-03). 여기를 고치면 PDF 도 다시 인쇄합니다.
 
 export const skillGroups = [
   {
@@ -80,23 +82,69 @@ export const skillGroups = [
     title: "Frontend",
     sub: "주력",
     primary: true,
-    items: ["React", "Next.js", "TypeScript", "Styled-components", "Vite", "Vitest"],
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML · CSS", "Vite", "Vitest"],
   },
   {
     key: "backend",
     icon: "server",
     title: "Backend · DB",
     sub: "함께 다룬 기술",
-    items: ["Node.js", "Express", "Fastify", "RESTful API", "PostgreSQL", "MySQL", "Supabase", "PGlite"],
+    items: ["Node.js", "Express", "Fastify", "RESTful API", "PostgreSQL", "Prisma", "MySQL", "Supabase", "PGlite"],
   },
   {
-    key: "infra_tools",
+    key: "lib_infra_tools",
     icon: "cloud",
-    title: "AI · Infra · Tool",
+    title: "Library · Infra · Tool",
     sub: "함께 다룬 기술",
-    items: ["MCP", "Docker", "Cloud Run", "Fly.io", "Git", "Figma", "Swagger", "k6", "Prometheus", "Grafana"],
+    items: [
+      "Styled-components",
+      "Redux",
+      "MCP",
+      "Docker",
+      "Cloud Run",
+      "Fly.io",
+      "k6",
+      "Prometheus",
+      "Grafana",
+      "Git",
+      "Figma",
+      "Swagger",
+    ],
   },
 ];
+
+// 기술마다 어디에서 썼는지. 배지 아래에 한 줄로 붙습니다(12-03).
+// 근거는 projects.js 의 tags · ui · 본문과 이력서의 Stack · 교육 칸입니다. 프로젝트가 아닌 곳은 외주 · 데브코스로 적습니다.
+export const skillUsedIn = {
+  React: ["오락실 파인더", "PetMediSearch", "한 줄 데스크", "BANDIT"],
+  "Next.js": ["오락실 파인더"],
+  TypeScript: ["오락실 파인더", "PetMediSearch", "한 줄 데스크", "BANDIT"],
+  JavaScript: ["외주 쇼핑몰", "데브코스"],
+  "HTML · CSS": ["외주 쇼핑몰", "한 줄 데스크"],
+  Vite: ["PetMediSearch", "한 줄 데스크", "BANDIT"],
+  Vitest: ["오락실 파인더", "PetMediSearch", "한 줄 데스크"],
+  "Node.js": ["PetMediSearch", "한 줄 데스크", "BANDIT"],
+  Express: ["PetMediSearch"],
+  Fastify: ["한 줄 데스크"],
+  "RESTful API": ["PetMediSearch", "데브코스"],
+  PostgreSQL: ["오락실 파인더", "한 줄 데스크", "BANDIT"],
+  Prisma: ["오락실 파인더", "PetMediSearch"],
+  MySQL: ["PetMediSearch", "데브코스"],
+  Supabase: ["BANDIT"],
+  PGlite: ["오락실 파인더", "한 줄 데스크"],
+  "Styled-components": ["PetMediSearch"],
+  Redux: ["PetMediSearch"],
+  MCP: ["한 줄 데스크", "BANDIT"],
+  Docker: ["오락실 파인더", "PetMediSearch", "데브코스"],
+  "Cloud Run": ["BANDIT"],
+  "Fly.io": ["한 줄 데스크"],
+  k6: ["오락실 파인더", "PetMediSearch"],
+  Prometheus: ["오락실 파인더"],
+  Grafana: ["오락실 파인더"],
+  Git: ["모든 프로젝트"],
+  Figma: ["외주 쇼핑몰", "BANDIT"],
+  Swagger: ["PetMediSearch", "데브코스"],
+};
 
 // 기술 스택 배지 색. [바탕, 글자] 순서이고, 흰 글자는 바탕과 대비 4.5:1 이상이 되게 각 브랜드 색을 조금 짙게 잡았습니다.
 // 여기에 없는 기술은 기본 회색 배지로 나옵니다.
@@ -104,7 +152,11 @@ export const skillColors = {
   React: ["#087EA4", "#ffffff"],
   "Next.js": ["#000000", "#ffffff"],
   TypeScript: ["#3178C6", "#ffffff"],
+  JavaScript: ["#F0DB4F", "#323330"],
+  "HTML · CSS": ["#C9481F", "#ffffff"],
   "Styled-components": ["#C2507A", "#ffffff"],
+  Redux: ["#764ABC", "#ffffff"],
+  Prisma: ["#2D3748", "#ffffff"],
   Vite: ["#5A61E6", "#ffffff"],
   Vitest: ["#4F7A12", "#ffffff"],
   "Node.js": ["#3C873A", "#ffffff"],
