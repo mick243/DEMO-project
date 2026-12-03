@@ -425,7 +425,11 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   color: var(--badge-ink, var(--accent-cyan2));
   white-space: nowrap;
   box-shadow: 0 1px 2px var(--shadow-lift);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
+.skill-badge-logo { width: 15px; height: 15px; flex: none; }
 /* 기술 스택은 누르는 곳이 아니라서 마우스를 올려도 카드와 배지가 움직이지 않게 둡니다. */
 .skills-board.card:hover {
   border-color: var(--border);
@@ -435,7 +439,8 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 @media (max-width: 760px) {
   .skills-board { padding: 4px 20px; }
   .skill-row { grid-template-columns: 1fr; gap: 14px; }
-  .skill-badge { font-size: 13px; padding: 8px 12px; }
+  .skill-badge { font-size: 13px; padding: 8px 12px; gap: 6px; }
+  .skill-badge-logo { width: 14px; height: 14px; }
 }
  
 /* ---------- Career ---------- */
@@ -829,6 +834,7 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 }
 .footer a { color: var(--text-secondary); }
 .footer a:hover { color: var(--accent-cyan); } 
+.footer .footer-credit { font-size: 12px; color: var(--text-muted); }
 /* ---------- Project detail : STAR ---------- */
 .detail-lede {
   font-size: 17px;

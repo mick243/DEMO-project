@@ -146,6 +146,12 @@ export const skillColors = {
   Grafana: ["#B84E00", "#ffffff"],
 };
 
+// 푸터의 아이콘 출처입니다. Git 로고(CC BY 3.0)는 출처를 밝혀야 해서 싣습니다(12-03).
+export const footerCredit = {
+  text: "기술 아이콘: Simple Icons(CC0) · Git 로고: Jason Long(CC BY 3.0)",
+  href: "https://simpleicons.org",
+};
+
 // 히어로의 profile.json 패널입니다. 기술 목록은 바로 아래 기술 스택 섹션과 겹쳐서 싣지 않습니다(12-03).
 export const profileJson = `{
   "role": "Frontend Developer",
