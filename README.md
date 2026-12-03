@@ -25,7 +25,7 @@
 - `/skills` → `Skills.js` — 기술 스택. 카드 한 장 안에 분류마다 한 줄 — 왼쪽은 분류 아이콘과 이름, 오른쪽은 기술별 색 배지
   (색은 `portfolioData.js` 의 `skillColors`, 없는 기술은 회색). 배지 앞 로고는 `app/data/skillIcons.js`(Simple Icons, CC0 —
   Git 로고만 CC BY 3.0 이라 푸터에 출처를 적습니다)
-- `/projects` → `Projects.js` — 왼쪽 프로젝트 목록 + 오른쪽 카드 무대 (썸네일 · 이름 · 한 줄 설명 · 대표 성과 · 기술 스택).
+- `/projects` → `Projects.js` — 왼쪽 프로젝트 목록 + 오른쪽 카드 무대 (썸네일 · 이름 · 한 줄 설명 · 기술 스택).
   카드는 한 장씩 보입니다: 목록을 누르거나, 무대 위에서 휠 한 번에 한 장 넘어갑니다(첫 · 끝 장에서는 페이지가 이어서 스크롤).
   860px 이하에서는 목록이 위쪽 칩 줄이 되고 카드는 가로로 넘깁니다
 - `/education` → `Education.js` — 교육 타임라인
