@@ -1,18 +1,8 @@
 import { Fragment } from "react";
 import Link from "next/link";
 import Icon from "./Icons";
+import Folder from "./Folder";
 import { profile, heroChecklist, navItems, heroFoldersLabel } from "../data/portfolioData";
-
-// 폴더 그림은 직접 그린 것입니다. 마우스를 올리면 앞판이 살짝 젖혀져 안의 종이가 보입니다.
-function Folder() {
-  return (
-    <svg className="hero-folder-svg" viewBox="0 0 120 96" aria-hidden="true" focusable="false">
-      <path className="hero-folder-back" d="M4 12a6 6 0 0 1 6-6h30l10 10h60a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" />
-      <rect className="hero-folder-paper" x="16" y="22" width="88" height="56" rx="3" />
-      <path className="hero-folder-front" d="M4 34a6 6 0 0 1 6-6h100a6 6 0 0 1 6 6v52a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" />
-    </svg>
-  );
-}
 
 // 홈 첫 화면 전체입니다. 큰 직무명과 이름, 아래에 네 페이지로 가는 폴더(12-03 A').
 export default function Hero() {
@@ -50,9 +40,9 @@ export default function Hero() {
           </p>
           <nav className="hero-folders" aria-label="바로 가기">
             {navItems.map((n) => (
-              <Link key={n.href} href={n.href} className="hero-folder">
+              <Link key={n.href} href={n.href} className="folder-link hero-folder">
                 <Folder />
-                <span className="hero-folder-name">{n.label}</span>
+                <span className="folder-name">{n.label}</span>
               </Link>
             ))}
           </nav>

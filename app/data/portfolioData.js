@@ -25,8 +25,11 @@ export const navItems = [
   { href: "/projects", label: "프로젝트" },
   // { href: "/process", label: "진행 방식" },
   { href: "/education", label: "교육" },
-  { href: "/about", label: "이력서와 연락처" },
+  { href: "/about", label: "이력서와 연락처", short: "이력서 · 연락처" },
 ];
+
+// 페이지 끝 폴더 줄의 제목입니다(12-03).
+export const nextFoldersTitle = "다른 폴더 열기";
 
 // 히어로 폴더 줄 왼쪽의 작은 글입니다.
 export const heroFoldersLabel = "2026 포트폴리오";

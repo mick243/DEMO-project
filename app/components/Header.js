@@ -1,18 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Folder from "./Folder";
 import { navItems as NAV } from "../data/portfolioData";
 
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
   // 지금 보고 있는 페이지 메뉴에 표시를 답니다(상세 페이지는 프로젝트).
   const current = (href) => pathname === href || pathname.startsWith(href + "/");
 
   return (
+    <>
     <header className="header">
       <div className="header-inner">
         <Link href="/" className="logo">
@@ -25,22 +25,17 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <button
-          className="nav-toggle"
-          aria-label="메뉴 열기"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? "✕" : "☰"}
-        </button>
       </div>
-      <nav className={`nav-mobile ${open ? "open" : ""}`}>
-        {NAV.map((n) => (
-          <Link key={n.href} href={n.href} aria-current={current(n.href) ? "page" : undefined} onClick={() => setOpen(false)}>
-            {n.label}
-          </Link>
-        ))}
-      </nav>
     </header>
+    {/* 모바일은 ☰ 메뉴 대신 화면 아래 고정 탭입니다(12-03). */}
+    <nav className="tabbar" aria-label="페이지">
+      {NAV.map((n) => (
+        <Link key={n.href} href={n.href} className="tabbar-item" aria-current={current(n.href) ? "page" : undefined}>
+          <Folder className="tabbar-folder" />
+          <span>{n.short || n.label}</span>
+        </Link>
+      ))}
+    </nav>
+    </>
   );
 }
