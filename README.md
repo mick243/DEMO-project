@@ -4,19 +4,35 @@
 
 ## 페이지 구조
 
-### `/` — 메인 (`app/page.js`)
+### `/` — 홈 (`app/page.js`)
 
-한 페이지에 섹션을 쌓은 구조입니다. 순서는 히어로 → 기술 스택 → 프로젝트
-→ 교육 → 이력서와 연락처이고(연락처는 11-30 에 이 섹션으로 합쳤고, 12-01 에 이름을 ‘소개’에서 바꿔 맨 아래로 옮김), 각 섹션은 `app/components/` 의 같은 이름 컴포넌트입니다.
+첫 화면 하나뿐인 페이지입니다(12-03). 위쪽 헤더 · 푸터 · 아래 탭 없이 창을 꽉 채우고,
+배경에 강조색 #39c5bb 를 10% 안팎으로 옅게 깝니다.
 
-- `Hero.js` — 히어로 + `profile.json` 터미널 패널(시그니처 요소)
-- `About.js` — 이력서와 연락처(맨 아래, `#about`). 히어로의 두 번째 버튼 ‘이력서 보기’는 `/resume` 로 바로 갑니다. ‘이력서 전문 보기’(`/resume`)와 GitHub 두 카드를 같은 크기로 나란히(1:1) 둡니다. 카드 문구와 주소는 `portfolioData.js` 의 `aboutCards`. 그 아래 연락처 줄(이메일 · 위치 · 메일 보내기, `aboutContact`)이 있고 `#contact` 가 이 줄을 가리킵니다 — 따로 있던 연락처 섹션(`Contact.js`)은 11-30 에 여기로 합쳤습니다
-- `Skills.js` — 기술 스택. 카드 한 장 안에 분류마다 한 줄 — 왼쪽은 분류 아이콘과 이름, 오른쪽은 기술별 색 배지(색은 `portfolioData.js` 의 `skillColors`, 없는 기술은 회색)
-- `Projects.js` — 왼쪽 프로젝트 목록 + 오른쪽 카드 무대 (썸네일 · 이름 · 한 줄 설명 · 대표 성과 · 기술 스택).
+- `Hero.js` — 큰 직무명(`profile.role`)과 이름(`profile.tagline`), 그 아래 오른쪽에 폴더 넷.
+  폴더는 기술 스택 · 프로젝트 · 교육 · 이력서와 연락처 페이지로 가는 링크입니다(목록은 `portfolioData.js` 의 `navItems`).
+  왼쪽 작은 글은 `heroFoldersLabel`. `heroChecklist` 에 문장을 넣으면 이름 아래 체크 목록으로 뜹니다(지금은 비어 있음).
+  모바일(760px 이하)에서는 폴더가 2×2 로 놓입니다.
+
+예전에는 한 페이지에 히어로(+`profile.json` 터미널 패널) → 기술 스택 → 프로젝트 → 교육 → 이력서와 연락처를
+쌓았습니다. 그 구성은 `claude/portfolio-homepage-pdf-audit-82a280` 가지에 있습니다.
+
+### `/skills` · `/projects` · `/education` · `/about` — 폴더가 여는 페이지
+
+홈의 폴더 하나가 페이지 하나입니다(12-03). 넷 다 `app/components/SubPage.js` 틀(섹션 하나 · 푸터 · 아래 탭)을
+쓰고, 탭 제목은 `navItems` 의 이름으로 만듭니다(예: ‘기술 스택 | 강정민’). 섹션은 `app/components/` 의 같은 이름 컴포넌트입니다.
+
+- `/skills` → `Skills.js` — 기술 스택. 카드 한 장 안에 분류마다 한 줄 — 왼쪽은 분류 아이콘과 이름, 오른쪽은 기술별 색 배지
+  (색은 `portfolioData.js` 의 `skillColors`, 없는 기술은 회색). 배지 앞 로고는 `app/data/skillIcons.js`(Simple Icons, CC0 —
+  Git 로고만 CC BY 3.0 이라 푸터에 출처를 적습니다)
+- `/projects` → `Projects.js` — 왼쪽 프로젝트 목록 + 오른쪽 카드 무대 (썸네일 · 이름 · 한 줄 설명 · 대표 성과 · 기술 스택).
   카드는 한 장씩 보입니다: 목록을 누르거나, 무대 위에서 휠 한 번에 한 장 넘어갑니다(첫 · 끝 장에서는 페이지가 이어서 스크롤).
   860px 이하에서는 목록이 위쪽 칩 줄이 되고 카드는 가로로 넘깁니다
-- `Education.js` — 교육 타임라인
-- `Process.js` — 진행 방식 3단계. `page.js` 에서 주석 처리돼 지금은 안 보입니다
+- `/education` → `Education.js` — 교육 타임라인
+- `/about` → `About.js` — 이력서와 연락처. ‘이력서 전문 보기’(`/resume`)와 GitHub 두 카드를 같은 크기로 나란히(1:1) 둡니다.
+  카드 문구와 주소는 `portfolioData.js` 의 `aboutCards`. 그 아래 연락처 줄(이메일 · 위치 · 메일 보내기, `aboutContact`)이
+  있고 `#contact` 가 이 줄을 가리킵니다 — 따로 있던 연락처 섹션(`Contact.js`)은 11-30 에 여기로 합쳤습니다
+- `Process.js` — 진행 방식 3단계. 어느 페이지에도 넣지 않아 지금은 안 보입니다
 
 ### `/resume` — 이력서 전문 (`app/resume/page.js`)
 
@@ -27,7 +43,7 @@
 
 ### 없는 주소 — `app/not-found.js`
 
-Next.js 기본 영어 404 대신, 같은 머리글 · 바닥글에 한국어 안내와 [홈으로] [프로젝트 보기]
+Next.js 기본 영어 404 대신, 같은 바닥글 · 아래 탭에 한국어 안내와 [홈으로] [프로젝트 보기](`/projects`)
 버튼을 보여 줍니다. 문구는 `portfolioData.js` 의 `notFound` 에 있습니다.
 
 ### `/projects/<slug>` — 프로젝트 상세 (`app/projects/[slug]/page.js`)
@@ -35,7 +51,7 @@ Next.js 기본 영어 404 대신, 같은 머리글 · 바닥글에 한국어 안
 `app/data/projects.js` 의 항목마다 정적 생성합니다 (현재 `arcade-finder`,
 `petmedisearch`, `one-line-desk`, `bandit`, `outsourcing`). 순서는 가장 중요하게 본 것 ·
 PAAR(목차 이름 ‘문제 · 분석 · 행동 · 결과’) · 트러블슈팅 · 데이터 흐름 · 진행한 작업 · 작동 화면 · 배운 것이고,
-데이터가 있는 블록만 그리고 목차도 그에 맞춰 만듭니다. PAAR 는 문제(왜 중요했나) · 분석(어떤 선택지를 견주고 왜 골랐나) ·
+데이터가 있는 블록만 그리고 목차도 그에 맞춰 만듭니다. 맨 위 ‘프로젝트 목록’ 링크는 `/projects` 로 돌아갑니다. PAAR 는 문제(왜 중요했나) · 분석(어떤 선택지를 견주고 왜 골랐나) ·
 행동(어떤 트레이드오프를 관리했나) · 결과(어떤 자료로 검증했나) 네 단계이고, 글자 밑에 영문 단어(`en`)를 작게 적습니다. 결과는 핵심 수치를 목록으로 적은 뒤 바로 아래 트러블슈팅으로 이어 줍니다.
 결과의 성능 표(`perf`)와 작업 기록(`timeline`)은 데이터는 남기고 페이지에서 주석 처리해
 두었습니다. 결과 수치판(`metrics`)은 지웠습니다.
@@ -51,15 +67,21 @@ PAAR(목차 이름 ‘문제 · 분석 · 행동 · 결과’) · 트러블슈�
 
 - `app/layout.js` — 루트 레이아웃, 메타데이터
 - `app/globals.css` — 컬러 토큰 · 타이포 · 전 섹션 스타일
-- `app/components/Header.js` · `Footer.js` — 모든 페이지 공통
+- `app/components/TabBar.js` — 아래 탭. 위쪽 헤더 대신 홈을 뺀 모든 페이지에 붙습니다(12-03).
+  맨 앞 ‘홈’(`homeItem`) + 폴더 넷(`navItems`)이고, 지금 보고 있는 페이지 칸에 표시가 붙습니다(상세 · 딥다이브는 ‘프로젝트’).
+  PC 에서는 화면 아래 가운데에 뜬 막대, 760px 이하에서는 아래에 꽉 찬 줄(긴 이름은 `short` 로 줄임)입니다
+- `app/components/Folder.js` — 폴더 그림(직접 그린 SVG). 홈 폴더와 아래 탭이 함께 씁니다.
+  `HomeIcon.js` 는 홈 칸 그림이고 지금은 폴더 그림을 그대로 씁니다 — 홈 전용 그림이 생기면 이 파일만 바꿉니다
+- `app/components/Footer.js` — 홈을 뺀 모든 페이지 공통. 아이콘 출처(`footerCredit`) · 맨 위로
 - `app/components/Reveal.js` — 스크롤 시 등장하는 공용 애니메이션 래퍼
 - `public/projects/<slug>/` — 카드 썸네일 · 작동 화면 스크린샷
 
 ## 내용을 고치는 곳
 
-- **프로필 · 기술 스택 · 교육**: `app/data/portfolioData.js`
-  - 히어로의 `profile.json` 터미널에 나오는 `stack` 은 기술 스택 섹션과
-    같은 `skillGroups` 에서 생성됩니다. 한 곳만 고치면 둘 다 바뀝니다.
+- **프로필 · 기술 스택 · 교육 · 페이지 목록**: `app/data/portfolioData.js`
+  - `navItems` 하나가 홈 폴더 · 아래 탭 · 각 페이지 탭 제목을 정합니다. 칸을 더하면 `app/<경로>/page.js` 도 함께 만드세요.
+  - 이력서 페이지의 기술 목록(`resume.js`)은 기술 스택과 같은 `skillGroups` 에서 만들어집니다. 한 곳만 고치면 둘 다 바뀝니다
+    (공개 PDF 는 저장소 밖 원본 HTML 에서 따로 인쇄하므로 함께 맞추세요).
 - **이력서 페이지**: `app/data/resume.js`
   - 내려받기용 PDF 는 `public/resume.pdf` 입니다. 이력서를 새로 쓰면 두 곳을
     같이 맞추세요.
@@ -104,5 +126,6 @@ PAAR(목차 이름 ‘문제 · 분석 · 행동 · 결과’) · 트러블슈�
 ## 디자인 컨셉
 
 - **타이포**: 제목 · 본문 Pretendard(한글 · 라틴) / 코드 · 태그 · 날짜 Geist Mono (한글은 Pretendard 로 대체)
-- **시그니처 요소**: 히어로의 `profile.json` 터미널 패널. 개발자 프로필을
-  코드 형태로 보여주는 장치입니다.
+- **시그니처 요소**: 폴더. 홈 첫 화면의 폴더 넷이 곧 사이트 목차이고, 다른 페이지에서는 아래 탭의
+  작은 폴더로 이어집니다(12-03 — 그전에는 히어로의 `profile.json` 터미널 패널).
+- **강조색**: #39c5bb 하나. 홈 배경은 이 색을 10% 안팎으로 옅게 깐 그라데이션입니다.
