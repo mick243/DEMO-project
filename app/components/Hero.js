@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import Link from "next/link";
 import Icon from "./Icons";
 import { profile, heroChecklist, navItems, heroFoldersLabel } from "../data/portfolioData";
 
@@ -13,11 +14,11 @@ function Folder() {
   );
 }
 
-// 히어로: 큰 직무명과 이름, 아래에 헤더 메뉴와 같은 네 곳을 폴더로 둡니다(12-03 A').
+// 홈 첫 화면 전체입니다. 큰 직무명과 이름, 아래에 네 페이지로 가는 폴더(12-03 A').
 export default function Hero() {
   return (
-    <section id="top" className="hero" style={{ borderTop: "none" }}>
-      <div className="hero-board">
+    <section id="top" className="hero">
+      <div className="hero-board container">
         <div>
           <h1 className="hero-title">
             <span className="hero-role">{profile.role}</span>
@@ -49,10 +50,10 @@ export default function Hero() {
           </p>
           <nav className="hero-folders" aria-label="바로 가기">
             {navItems.map((n) => (
-              <a key={n.href} href={n.href} className="hero-folder">
+              <Link key={n.href} href={n.href} className="hero-folder">
                 <Folder />
                 <span className="hero-folder-name">{n.label}</span>
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

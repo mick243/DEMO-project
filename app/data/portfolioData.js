@@ -19,14 +19,13 @@ export const heroChecklist = [
   // "AI를 안전하게 붙인 사내 안내 데스크를 17일 만에 완성했어요", // 성취 — 한 줄 데스크 17일 개발 · 배포
 ];
 
-// 헤더 메뉴이자 히어로 폴더입니다. 둘이 같은 목록을 씁니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
-// 상세 페이지에서도 동작하도록 루트 기준 앵커를 씁니다.
+// 헤더 메뉴이자 홈 폴더입니다. 둘이 같은 목록을 쓰고, 한 칸이 페이지 하나입니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
 export const navItems = [
-  { href: "/#skills", label: "기술 스택" },
-  { href: "/#projects", label: "프로젝트" },
-  // { href: "/#process", label: "진행 방식" },
-  { href: "/#education", label: "교육" },
-  { href: "/#about", label: "이력서와 연락처" },
+  { href: "/skills", label: "기술 스택" },
+  { href: "/projects", label: "프로젝트" },
+  // { href: "/process", label: "진행 방식" },
+  { href: "/education", label: "교육" },
+  { href: "/about", label: "이력서와 연락처" },
 ];
 
 // 히어로 폴더 줄 왼쪽의 작은 글입니다.

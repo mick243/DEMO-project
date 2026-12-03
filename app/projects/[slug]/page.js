@@ -209,7 +209,7 @@ export default function ProjectDetail({ params }) {
       <main>
         <article className="section detail" style={{ borderTop: "none" }}>
           <div className="container">
-            <Link href="/#projects" className="detail-back">
+            <Link href="/projects" className="detail-back">
               프로젝트 목록
             </Link>
 
@@ -480,7 +480,7 @@ export default function ProjectDetail({ params }) {
                     {l.label}
                   </a>
                 ))}
-                <Link href="/#projects" className="btn btn-ghost">
+                <Link href="/projects" className="btn btn-ghost">
                   프로젝트 목록
                 </Link>
               </div>

@@ -21,7 +21,7 @@ export default function NotFound() {
               <Link href="/" className="btn btn-primary">
                 홈으로
               </Link>
-              <Link href="/#projects" className="btn btn-ghost">
+              <Link href="/projects" className="btn btn-ghost">
                 프로젝트 보기
               </Link>
             </div>

@@ -219,16 +219,24 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
  
 /* ---------- Hero ---------- */
 /* 12-03 A': 둥근 판 위에 큰 직무명, 아래 오른쪽에 폴더 넷. 이전 판(글 + profile.json 패널)은 claude/portfolio-homepage-pdf-audit-82a280 에 있습니다. */
-.hero { padding: 96px 0 48px; }
+/* 홈은 이 화면 하나라서 창을 꽉 채우고, #39c5bb 를 10% 안팎으로 옅게 깝니다. */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(57, 197, 187, 0.10), transparent 60%),
+    linear-gradient(135deg, rgba(57, 197, 187, 0.10) 0%, rgba(57, 197, 187, 0.03) 55%, rgba(57, 197, 187, 0.08) 100%),
+    var(--bg-base);
+}
 .hero-board {
-  min-height: clamp(460px, 68vh, 620px);
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 48px;
-  padding: 64px 56px 48px;
-  background: var(--bg-surface);
-  border-radius: 24px;
+  padding-top: clamp(56px, 12vh, 120px);
+  padding-bottom: clamp(40px, 8vh, 80px);
 }
 .hero-title {
   font-family: var(--font-display);
@@ -330,12 +338,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .hero-folders-label { margin: 0; }
 }
 @media (max-width: 760px) {
-  .hero { padding: 84px 0 32px; }
-  .hero-board { padding: 40px 24px 32px; min-height: 0; }
+  .hero-board { padding-top: 64px; padding-bottom: 40px; }
   .hero-folders { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
   .hero-folder-svg { width: 88px; }
 }
  
+/* 폴더가 여는 페이지: 고정 헤더 아래에서 시작하고, 첫 섹션의 윗줄은 뺍니다. */
+.subpage { padding-top: 58px; min-height: calc(100vh - 120px); }
+.subpage > .section:first-child { border-top: none; }
+.nav-desktop a[aria-current="page"], .nav-mobile a[aria-current="page"] { color: var(--accent-strong); font-weight: 700; }
+
 /* ---------- About ---------- */
 /* 이력서 · GitHub 두 카드를 같은 크기로 나란히(1:1). 좁은 화면에서는 위아래로 쌓습니다. */
 .about-grid {
