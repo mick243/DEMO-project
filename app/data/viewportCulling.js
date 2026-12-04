@@ -22,8 +22,8 @@ export const viewportCulling = {
   meta: [
     { dt: "측정 환경", dd: "Chrome · 1280×720 · 서울 zoom 12 · dev 빌드(개발용으로 실행한 것)" },
     { dt: "원본 기록", dd: "Notion 「개인 프로젝트 5」 (2026.08.25)" },
-    { dt: "구현 커밋", dd: "57f74f1 (2026.08.24)" },
-    { dt: "계측 커밋", dd: "8e8de80 (2026.08.25)" },
+    { dt: "구현", dd: "2026.08.24" },
+    { dt: "계측 도구 추가", dd: "2026.08.25" },
   ],
 
   // 표 자체는 projects.js 의 perf[0].rows 를 그대로 다시 씁니다 (수치를 두 곳에 적지 않습니다).
@@ -82,12 +82,12 @@ export const viewportCulling = {
               "원본 측정 기록. “detail-pane이 열려있을때 최적화 이슈 → 오락실 지점을 전부 출력이 아닌 화면 안에만 나오게 수정”",
             ],
             [
-              "커밋 57f74f1 (2026.08.24)",
-              "구현이 들어간 커밋. CULL_MARGIN · 커스텀 OverlayView · 마커 풀 · 2단계 디핑",
+              "컬링 구현 (2026.08.24)",
+              "구현이 들어간 작업. CULL_MARGIN · 커스텀 OverlayView · 마커 풀 · 2단계 디핑",
             ],
             [
-              "커밋 8e8de80 (2026.08.25)",
-              "계측 장치가 들어간 커밋. lib/map-perf.ts + MapPerfPanel (/?perf=1)",
+              "계측 도구 추가 (2026.08.25)",
+              "계측 장치가 들어간 작업. lib/map-perf.ts + MapPerfPanel (/?perf=1)",
             ],
             [
               "docs/PERF-A11Y-REPORT.md · README.md",
@@ -141,7 +141,7 @@ const inView = useMemo(() => {
         },
         {
           kind: "note",
-          text: "padBox(범위에 여백 더하기) · inBox(범위 안인지 검사) 자체는 이 커밋에서 만든 것이 아닙니다. 한 커밋 전(fe2e1c1)에 테스트까지 갖춰 들어왔지만 쓰는 곳이 없던 함수를 컬링이 처음 썼습니다.",
+          text: "padBox(범위에 여백 더하기) · inBox(범위 안인지 검사) 자체는 이번 작업에서 만든 것이 아닙니다. 바로 앞 작업에서 테스트까지 갖춰 들어왔지만 쓰는 곳이 없던 함수를 컬링이 처음 썼습니다.",
         },
       ],
     },
@@ -423,7 +423,7 @@ export function useCullingOff() {
       id: "sql",
       eyebrow: "09 · Server",
       title: "쿼리 자체를 고친 작업은 따로 있습니다",
-      desc: "이쪽은 DB 에 묻는 질문(SQL 쿼리) 자체를 고친 작업입니다. 위 표와는 관계없고 수치도 따로 냈습니다(커밋 5b9bf06).",
+      desc: "이쪽은 DB 에 묻는 질문(SQL 쿼리) 자체를 고친 작업입니다. 위 표와는 관계없고 수치도 따로 냈습니다(2026.09.11).",
       blocks: [
         {
           kind: "code",
@@ -531,7 +531,7 @@ LEFT JOIN mach_agg ma ON ma.arcade_id = b.id`,
       blocks: [
         {
           kind: "table",
-          head: ["", "클라이언트 (57f74f1)", "서버 (5b9bf06)"],
+          head: ["", "클라이언트 (08.24)", "서버 (09.11)"],
           rows: [
             [
               "고친 것",
