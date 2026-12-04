@@ -66,6 +66,7 @@ export const detailCopy = {
   troublesTitle: "트러블슈팅",
   troublesDesc: "직접 원인을 찾아 푼 문제들입니다. 무엇이 보였고, 원인이 무엇이었고, 어떻게 고쳐서 어떻게 확인했는지 순서로 적었습니다.",
   troublesLink: () => "트러블슈팅",
+  screensDesc: "화면마다 ‘구현 메모’를 펼치면 그 화면을 어떻게 만들었는지 볼 수 있습니다. 코드를 개선한 곳은 개선 전(− 빨간 줄)과 개선 후(+ 초록 줄)를 위아래로, 그 밖에는 기능을 움직이는 코드를 붙였습니다.",
 };
 
 export const projects = [

@@ -5,6 +5,7 @@ import Footer from "../../components/Footer";
 import { projects, detailCopy } from "../../data/projects";
 import DataFlowViews from "../../components/DataFlowViews";
 import TroubleVisual from "../../components/TroubleVisual";
+import { highlightLines } from "../../components/highlight";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -42,19 +43,36 @@ function techLines(tech) {
   return sentences(tech).map((text) => ({ text }));
 }
 
-/** 구현 메모 한 줄의 코드. 개선 단계가 둘 이상이면 단계마다 한 줄로 쌓고 앞에 '>' 를 붙입니다. */
+/** SQL 로 시작하는 한 줄이면 sql, 아니면 ts 로 칠합니다. */
+const SQL_START = /^\s*(SELECT|ORDER BY|HAVING|WHERE|WITH|UPDATE|INSERT|DELETE|FROM|JOIN|LEFT JOIN|CREATE|ALTER)\b/;
+
+/**
+ * 구현 메모 한 줄의 코드. 딥다이브 코드 블록과 같은 VS Code 다크 테마로 칠합니다.
+ * 개선 단계가 둘 이상이면 단계마다 한 줄로 쌓고, 앞 단계는 지운 줄(빨강 · −), 마지막 단계는 더한 줄(초록 · +)로 표시합니다.
+ */
 function TechCode({ code }) {
   if (!code) return null;
-  if (!Array.isArray(code)) return <code className="shot-tech-code">{code}</code>;
+  const steps = Array.isArray(code) ? code : [code];
+  const diff = steps.length > 1;
   return (
-    <code className="shot-tech-code is-steps">
-      {code.map((step, i) => (
-        <span key={i} className="shot-tech-step">
-          {i > 0 && <span className="shot-tech-arrow">&gt; </span>}
-          {step}
-        </span>
-      ))}
-    </code>
+    <pre className="shot-tech-code vsc">
+      <code>
+        {steps.map((step, i) => {
+          const mark = diff ? (i === steps.length - 1 ? " is-add" : " is-del") : "";
+          const tokens = highlightLines(step, SQL_START.test(step) ? "sql" : "ts").flat();
+          return (
+            <span key={i} className={`code-line${mark}`}>
+              {tokens.map(([kind, text], j) => (
+                <span key={j} className={`tk-${kind}`}>
+                  {text}
+                </span>
+              ))}
+              {"\n"}
+            </span>
+          );
+        })}
+      </code>
+    </pre>
   );
 }
 
@@ -417,7 +435,7 @@ export default function ProjectDetail({ params }) {
                   id="screens"
                   eyebrow="Screens"
                   title="작동 화면"
-                  desc="화면마다 ‘구현 메모’를 펼치면 그 화면을 어떻게 만들었는지 볼 수 있습니다. 코드를 개선한 곳은 ‘개선 전 > 개선 후’ 순서로, 그 밖에는 기능을 움직이는 코드를 붙였습니다."
+                  desc={detailCopy.screensDesc}
                 />
                 <div className="shots">
                   {project.gallery.map((g) => (

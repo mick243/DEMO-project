@@ -1415,24 +1415,32 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   overflow-wrap: anywhere;
 }
 .shot-tech-line + .shot-tech-line { margin-top: 1.2em; }
-/* 기능 코드 한 줄, 또는 개선 전 > 개선 후 > … 를 단계마다 한 줄씩 */
+/* 기능 코드 한 줄, 또는 개선 전 → 개선 후를 단계마다 한 줄씩. 색은 아래 VS Code 코드 블록과 같습니다. */
 .shot-tech-code {
+  margin: 6px 0 0;
+  padding: 8px 0;
+  background: var(--vsc-bg);
+  border: 1px solid var(--vsc-line);
+  border-radius: 8px;
+  overflow-x: auto;
+  /* 가로 스크롤 막대도 편집기처럼 어둡게 */
+  color-scheme: dark;
+  scrollbar-color: #424242 var(--vsc-bg);
+}
+.shot-tech-code code {
   display: block;
-  margin-top: 4px;
-  padding: 4px 8px;
-  background: var(--bg-base);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  min-width: max-content;
   font-family: var(--font-mono);
   font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--text-primary);
-  word-break: normal;
-  overflow-wrap: anywhere;
+  line-height: 1.7;
+  color: var(--vsc-text);
+  white-space: pre;
 }
-.shot-tech-step { display: block; }
-.shot-tech-code.is-steps .shot-tech-step:not(:last-child) { color: var(--text-secondary); }
-.shot-tech-arrow { color: var(--accent-strong); font-weight: 600; }
+.shot-tech-code .code-line { padding: 0 12px; }
+/* 색만으로 가르지 않도록 줄 앞에 − · + 를 붙입니다. */
+.shot-tech-code .code-line::before { display: inline-block; width: 1.4em; color: var(--vsc-caption); opacity: 0.7; }
+.shot-tech-code .code-line.is-del::before { content: "\2212"; }
+.shot-tech-code .code-line.is-add::before { content: "+"; }
 
 /* ---------- Project detail : 워싱 (2026-09) ---------- */
 /* 메타 줄 — 사용 기술과 링크를 헤더로 올렸습니다. */
@@ -1879,8 +1887,10 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 }
 
 /* 코드 블록 — VS Code 기본 다크 테마(Dark+)의 편집기 색을 따릅니다.
-   토큰은 components/highlight.js 가 나누고, 색은 아래 .tk-* 가 정합니다. */
-.dd-code {
+   토큰은 components/highlight.js 가 나누고, 색은 아래 .tk-* 가 정합니다.
+   딥다이브 코드(.dd-code)와 작동 화면의 구현 메모 코드(.shot-tech-code)가 같은 색을 씁니다. */
+.dd-code,
+.shot-tech-code.vsc {
   --vsc-bg: #1e1e1e;
   --vsc-bar: #252526;
   --vsc-line: #2d2d2d;
@@ -1899,6 +1909,8 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
   --vsc-add-mark: #81b88b;
   --vsc-del: rgba(201, 68, 68, 0.22);
   --vsc-del-mark: #c74e39;
+}
+.dd-code {
   margin: 22px 0 0;
   border: 1px solid var(--vsc-line);
   border-radius: var(--radius);
