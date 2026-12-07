@@ -198,8 +198,8 @@ export const projects = [
         badge: "수정 내용 보기",
         rows: [
           { what: "초기 마커 동기화", sub: "단일 블로킹 작업", was: "622 ms", now: "156 ms", delta: "−75%" },
-          { what: "draw() 호출", sub: "로드 시 누적", was: "1,449회 · 68 ms", now: "337회 · 20 ms", delta: "−77%" },
-          { what: "강제 스타일 · 레이아웃", sub: "Forced synchronous layout", was: "6,445 ms", now: "2,397 ms", delta: "−63%" },
+          { what: "draw() 호출", sub: "로드 시 누적", was: "1,449회, 68 ms", now: "337회, 20 ms", delta: "−77%" },
+          { what: "강제 스타일과 레이아웃", sub: "Forced synchronous layout", was: "6,445 ms", now: "2,397 ms", delta: "−63%" },
           { what: "JS 힙", sub: "Heap snapshot", was: "23.68 MB", now: "14.32 MB", delta: "−40%" },
           { what: "DOM 노드", sub: "지도 영역", was: "7,462", now: "1,902", delta: "−75%" },
         ],
