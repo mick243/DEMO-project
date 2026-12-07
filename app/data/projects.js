@@ -211,13 +211,13 @@ export const projects = [
         href: "/projects/arcade-finder/server",
         badge: "서버 작업 보기",
         rows: [
-          { what: "20 VU p95", sub: "1부 · 풀 30 + 캐싱 + 총계 분리", was: "287 ms", now: "39 ms", delta: "−86%" },
-          { what: "200 VU p95", sub: "2부 · 프로세스 1 → 8", was: "1.34 s", now: "87 ms", delta: "−94%" },
-          { what: "/api/arcades 응답 크기", sub: "4부 · brotli 압축", was: "1,224,603 B", now: "90,434 B", delta: "−92.6%" },
+          { what: "20 VU p95", sub: "1부, 풀 30 + 캐싱 + 총계 분리", was: "287 ms", now: "39 ms", delta: "−86%" },
+          { what: "200 VU p95", sub: "2부, 프로세스 1 → 8", was: "1.34 s", now: "87 ms", delta: "−94%" },
+          { what: "/api/arcades 응답 크기", sub: "4부, brotli 압축", was: "1,224,603 B", now: "90,434 B", delta: "−92.6%" },
           { what: "세션당 수신", sub: "목표 부하 ×10", was: "1,286 KB", now: "107 KB", delta: "−91.7%" },
-          { what: "월 대역폭", sub: "DAU 3,000 · 실측 기반", was: "165 GB", now: "14 GB", delta: "−92%" },
+          { what: "월 대역폭", sub: "DAU 3,000, 실측 기반", was: "165 GB", now: "14 GB", delta: "−92%" },
           { what: "만료 제보 정리", sub: "읽기마다 전체 스캔 → 인덱스", was: "3.81 ms", now: "0.46 ms", delta: "−88%" },
-          { what: "목표 부하 p95", sub: "1 → 2 프로세스 · 풀 10", was: "159 ms", now: "99 ms", delta: "−38%" },
+          { what: "목표 부하 p95", sub: "1 → 2 프로세스, 풀 10", was: "159 ms", now: "99 ms", delta: "−38%" },
         ],
         extra:
           "기준은 가입자 10,000 · DAU 3,000 → 평시 피크 3.4 req/s · 동시 54명입니다. 1프로세스가 목표의 20배(69.7 req/s)에서 실패 0% · p95 159ms 였고, 천장은 서버가 아니라 부하 생성기의 VU 가 먼저 바닥나 찾지 못했습니다.",
