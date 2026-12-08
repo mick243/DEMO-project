@@ -512,7 +512,7 @@ export const projects = [
       {
         src: "/projects/arcade-finder/11-post-video.jpg",
         anim: "/projects/arcade-finder/11-post-video.webp",
-        caption: "동영상 파일을 고르면 서버로 올라가는 동안 ‘올리는 중…’이 뜨고, 다 올라가면 커서 자리에 플레이어가 들어갑니다. 유튜브는 주소만 붙여도 본문에 영상이 박히고, 올린 글의 영상은 화면에 보일 때만 불러옵니다.",
+        caption: "[동영상]을 누르면 파일 선택 창이 열리고, MP4 · MOV 파일만 골라 보여 줍니다. 영상을 고르고 [열기]를 누르면 서버로 올라가는 동안 ‘올리는 중…’이 뜨고, 다 올라가면 커서 자리에 플레이어가 들어갑니다. 유튜브는 주소만 붙여도 본문에 영상이 박히고, 올린 글의 영상은 화면에 보일 때만 불러옵니다.",
         tech: [
           { text: "유튜브 링크는 영상 id만 저장하고, 추적 쿠키가 없는 주소는 코드가 만듭니다.", code: "return `https://www.youtube-nocookie.com/embed/${videoId}`;" },
           { text: "유튜브 · 사진 · 동영상은 화면에 보일 때만 불러오고, 16:9 자리를 미리 잡아 화면이 밀리지 않습니다. 측정 글의 첫 화면 첨부 전송이 19.44MB에서 0이 됐습니다.", code: ["<iframe src={youtubeEmbedUrl(videoId)} title=\"유튜브 영상\" … allowFullScreen />","<iframe … loading=\"lazy\" />"] },
