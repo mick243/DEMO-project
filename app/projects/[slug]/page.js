@@ -477,7 +477,7 @@ export default function ProjectDetail({ params }) {
                   id="lessons"
                   eyebrow="Retrospective"
                   title="배운 것과 남은 것"
-                  desc="비싸게 배운 것과, 아직 닫지 못한 것을 나눠 적었습니다."
+                  desc="프로젝트를 하면서 새로 배운 점과 아직 손대지 못한 과제를 정리했습니다."
                 />
                 <ul className="lessons">
                   {project.learned.map((l) => (

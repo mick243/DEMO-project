@@ -76,7 +76,7 @@ export const aboutCards = [
     icon: "github",
     eyebrow: "GitHub",
     title: "코드 저장소 보기",
-    desc: "github.com/mick243 에서 프로젝트 코드와 커밋 기록을 볼 수 있어요.",
+    desc: "github.com/mick243에서 프로젝트 코드와 커밋 기록을 볼 수 있어요.",
   },
 ];
 
