@@ -1151,6 +1151,16 @@ export const projects = [
           { text: "비밀번호를 바꾸거나 탈퇴하면, 다른 기기에 남아 있던 로그인 토큰을 끊습니다.", code: ["const decoded = jwt.verify(token, …);","if (Number(rows[0].token_version) !== claimed) { delete …authorization }"] },
         ],
       },
+      {
+        src: "/projects/petmedisearch/13-last-search.jpg",
+        anim: "/projects/petmedisearch/13-last-search.webp",
+        caption: "위치 권한이 없으면 지도는 서울시청에서 열립니다. 대신 한 번 검색해 옮긴 화면을 기기에 남겨 두어, 다음에 열 때는 그 화면에서 시작합니다.",
+        tech: [
+          { text: "검색 버튼으로 옮긴 지도의 중심과 확대 단계를 localStorage에 남깁니다. 앱을 닫았다 열어도 남아야 해서 sessionStorage를 쓰지 않았고, 개인정보처리방침에도 적었습니다.", code: ["const KEY = 'petmedi:lastSearchView';","localStorage.setItem(KEY, JSON.stringify(view));"] },
+          { text: "처음 열 때 위치를 못 얻었을 때만 그 화면으로 엽니다. 위치 권한 창에 답하는 사이 사용자가 먼저 지도를 옮겼다면 덮지 않습니다.", code: ["locate(openLastSearchView);","if (movedByUserRef.current) return;"] },
+          { text: "저장된 값은 읽을 때마다 다시 검사합니다. 비어 있던 좌표가 (0, 0)으로 바뀐 값은 지도 타일이 아예 안 그려져 버립니다.", code: "if (lat === 0 && lng === 0) return false;" },
+        ],
+      },
     ],
 
     // 트러블슈팅 — Notion 회고 · 작업 기록에서 옮겼습니다. 문제 · 원인 · 해결 · 결과 순서입니다.
@@ -1660,6 +1670,16 @@ export const projects = [
           { text: "반복 예약에서 뺀 주마다, 처음 찾을 때와 같은 조건(인원 · 장비 · 층)으로 같은 시간에 빈 다른 회의실 1순위를 찾아 [그날 ○○ 잡기] 버튼으로 붙입니다. 빈 곳이 없는 주는 버튼이 없고, 버튼은 4개까지입니다.", code: ["const MISSED_WEEK_ACTIONS = 4;","searchSlots({ rooms, busy, query: weekQuery, start: w.start, end: w.end, now, home: user.floor }).candidates[0]"] },
           { text: "버튼을 눌러도 바로 잡지 않고, 다른 예약처럼 확인 시트를 한 번 거칩니다.", code: "out.push(this.primaryFor(user, best, weekQuery, `${dayLabel(date)} ${best.room.name} 잡기`));" },
           { text: "같은 날 초대에 답하지 않은 사람에게 다시 알리는 버튼과 회의 10분 전 알림도 더했습니다. 둘 다 한 사람에게 한 번만 갑니다.", code: "note: '앱 알림만 한 번 더 가요. 한 사람에게 한 번만 보낼 수 있어요'" },
+        ],
+      },
+      {
+        src: "/projects/one-line-desk/12-cafe-reorder.jpg",
+        anim: "/projects/one-line-desk/12-cafe-reorder.webp",
+        caption: "홈에서 메뉴 이름 없이 ‘늘 먹던 걸로’라고만 써도 마지막 주문으로 카페 주문 카드가 채워집니다. 주문은 확인 시트에서 한 번 더 눌러야 들어갑니다.",
+        tech: [
+          { text: "AI는 ‘지난 주문을 다시 하려는 말인지’만 판단합니다. 지난 주문 내용과 금액은 AI에 보내지 않고, 서버가 내 마지막 주문으로 줄을 채웁니다.", code: ["reorder: z.boolean().default(false),","const last = await this.repeatable(user, menu);"] },
+          { text: "마지막 주문은 취소한 것을 빼고 읽습니다. 그사이 없어졌거나 품절된 메뉴 · 옵션은 빼고 카드의 ‘알아 둘 것’에 알립니다.", code: "const kept = items.filter((i) => byId.has(i.menuId) && !byId.get(i.menuId)!.soldOut);" },
+          { text: "AI가 실패하거나 계약 전일 때는 낱말 규칙이 대신 판단합니다. ‘지난번처럼 회의실 잡아 줘’처럼 다른 기능 낱말이 함께 있으면 카페 주문으로 보지 않습니다.", code: "export const isCafeReorder = (text: string): boolean => CAFE_REORDER.test(text) && !CAFE_REORDER_NOT.test(text);" },
         ],
       },
     ],
