@@ -154,6 +154,25 @@ export const skillColors = {
   k6: ["#6A4FF0", "#ffffff"],
   Prometheus: ["#B8401F", "#ffffff"],
   Grafana: ["#B84E00", "#ffffff"],
+  // 아래는 기술 스택에는 없고 프로젝트 카드 태그에만 나옵니다(12-09).
+  // PWA · Kakao Map 은 공식 색(#5A0FC8 · #FFCD00)이고, 나머지는 공식 색이 아니라 카드에서 서로 구분되게 고른 색입니다.
+  PWA: ["#5A0FC8", "#ffffff"],
+  "Kakao Map": ["#FFCD00", "#191919"],
+  "카페24": ["#1E4FD8", "#ffffff"],
+  "UI/UX": ["#C92A6B", "#ffffff"],
+  "퍼블리싱": ["#0F766E", "#ffffff"],
+  // 상세 페이지 "UI 라이브러리" 줄(12-09). styled-components · Redux Toolkit · react-kakao-maps-sdk 는 같은 계열 색을 그대로 쓰고,
+  // Naver Maps 는 네이버 공식 초록(#03C75A, 흰 글자는 잘 안 읽혀 진한 글자), 나머지는 공식 색이 아니라 구분되게 고른 색입니다.
+  "styled-components": ["#C2507A", "#ffffff"],
+  "Redux Toolkit": ["#764ABC", "#ffffff"],
+  "react-kakao-maps-sdk": ["#FFCD00", "#191919"],
+  "Naver Maps JS SDK": ["#03C75A", "#05301A"],
+  Tiptap: ["#262626", "#ffffff"],
+  "React Quill": ["#0E7490", "#ffffff"],
+  "react-icons": ["#B42318", "#ffffff"],
+  // 교육 섹션 태그(12-09). 공식 색이 없는 이름이라 구분되게 고른 색입니다.
+  "AI Native": ["#7C3AED", "#ffffff"],
+  "생산성": ["#B45309", "#ffffff"],
 };
 
 // 푸터의 아이콘 출처입니다. Git 로고(CC BY 3.0)는 출처를 밝혀야 해서 싣습니다(12-03).

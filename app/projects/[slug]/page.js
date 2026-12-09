@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import TabBar from "../../components/TabBar";
 import Footer from "../../components/Footer";
+import TechTag from "../../components/TechTag";
 import { projects, detailCopy } from "../../data/projects";
 import DataFlowViews from "../../components/DataFlowViews";
 import TroubleVisual from "../../components/TroubleVisual";
@@ -264,9 +265,7 @@ export default function ProjectDetail({ params }) {
                 <dd>
                   <div className="detail-tags">
                     {project.tags.map((t) => (
-                      <span key={t} className="tag">
-                        {t}
-                      </span>
+                      <TechTag key={t} name={t} />
                     ))}
                   </div>
                 </dd>
@@ -280,7 +279,7 @@ export default function ProjectDetail({ params }) {
                       <ul className="detail-libs">
                         {project.ui.libs.map((lib) => (
                           <li key={lib.name}>
-                            <span className="tag">{lib.name}</span>
+                            <TechTag name={lib.name} />
                             <span className="detail-lib-use">{lib.use}</span>
                           </li>
                         ))}
@@ -418,9 +417,7 @@ export default function ProjectDetail({ params }) {
                       )}
                       <div className="detail-tags">
                         {item.tags.map((t) => (
-                          <span key={t} className="tag">
-                            {t}
-                          </span>
+                          <TechTag key={t} name={t} />
                         ))}
                       </div>
                     </li>
