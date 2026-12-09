@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import TechTag from "./TechTag";
 import { education } from "../data/portfolioData";
 
 export default function Education() {
@@ -26,9 +27,7 @@ export default function Education() {
               )}
               <div className="timeline-tags">
                 {e.tags.map((t) => (
-                  <span key={t} className="tag">
-                    {t}
-                  </span>
+                  <TechTag key={t} name={t} />
                 ))}
               </div>
             </Reveal>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Reveal from "./Reveal";
+import TechTag from "./TechTag";
 import { projects } from "../data/projects";
 
 /**
@@ -247,9 +248,7 @@ export default function Projects() {
                         )}
                         <div className="project-tags">
                           {p.tags.map((t) => (
-                            <span key={t} className="tag">
-                              {t}
-                            </span>
+                            <TechTag key={t} name={t} />
                           ))}
                         </div>
                         <span className="pj-more" aria-hidden="true">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import TabBar from "../components/TabBar";
 import Footer from "../components/Footer";
+import TechTag from "../components/TechTag";
 import { resume } from "../data/resume";
 
 export const metadata = {
@@ -157,9 +158,7 @@ export default function Resume() {
                   <h3 className="resume-skill-title">{g.title}</h3>
                   <div className="detail-tags">
                     {g.items.map((item) => (
-                      <span key={item} className="tag">
-                        {item}
-                      </span>
+                      <TechTag key={item} name={item} />
                     ))}
                   </div>
                 </div>

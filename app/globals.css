@@ -685,6 +685,21 @@ a.about-contact-value:hover { color: var(--accent-strong); border-bottom-color: 
 }
 .project-highlight-line { display: block; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 카드 태그도 기술 스택 배지처럼 기술별 색과 로고를 씁니다. 색은 portfolioData.js 의 skillColors 입니다. */
+.tag-skill {
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  border-color: transparent;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tag-logo { width: 12px; height: 12px; flex: none; }
+/* 인쇄(이력서 PDF 저장)할 때 브라우저가 배경색을 빼면 흰 글자만 남아 안 보이므로, 태그 색은 그대로 찍게 합니다. */
+@media print {
+  .tag-skill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 .pj-more {
   align-self: flex-start;
   margin-top: 22px;
