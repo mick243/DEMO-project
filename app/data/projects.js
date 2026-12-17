@@ -1589,7 +1589,7 @@ export const projects = [
         tech: [
           { text: "길이를 말하지 않으면 1시간으로 잡고, 이제는 그렇게 했다고 답에 적습니다.", code: ["minutes: slots.minutes ?? defaultMinutes,","const lengthNote = slots.minutes ? '' : ` · 길이를 말하지 않아 …으로 봤어요…`;"] },
           { text: "읽은 조건을 칩으로 보여 주고, 칩을 고치면 새 창을 띄우지 않고 그 자리에서 다시 찾습니다.", code: ["actions.show({ title: '회의실 후보', cards: res.cards });","if (onResults) onResults(res.cards);"] },
-          { text: "‘3시 90분’의 90분은 길이로 읽고, 7시인지 19시인지 알 수 없는 ‘7시’는 되묻도록 규칙을 고쳤습니다.", code: ["text.match(/(오전|오후)?\\s*(\\d{1,2})\\s*시\\s*(반|(\\d{1,2})\\s*분)?/)","const rest = text.replace(/\\d{1,2}\\s*시(?!간)\\s*(?:반|[0-5]?\\d\\s*분)?/g, ' ');"] },
+          { text: "‘3시 90분’의 90분은 길이로 읽습니다. ‘5시’처럼 시간대 없이 말해도 정규 근무(11~18시)는 바로 정하고(5시는 17시), 시간외 근무가 있을 수 있는 6~8시는 지금 시각을 기준으로 찾아 보여 준 뒤 사람이 한 번 더 확인해야 예약합니다.", code: ["else if (!part && hour >= 6 && hour <= 8 && !inRange) return undefined;","const guess = slots.start ? undefined : guessBareStart(spoken, now, slots.date);","const rest = text.replace(/\\d{1,2}\\s*시(?!간)\\s*(?:반|[0-5]?\\d\\s*분)?/g, ' ');"] },
         ],
       },
       {
