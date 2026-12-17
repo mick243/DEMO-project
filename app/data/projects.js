@@ -60,7 +60,7 @@
 
 // 상세 페이지에서 프로젝트와 상관없이 같은 문구입니다.
 export const detailCopy = {
-  starToc: "문제 · 분석 · 행동 · 결과",
+  starToc: "문제, 분석, 행동, 결과",
   focusLabel: "이 프로젝트에서 가장 중요하게 본 것",
   uiLabel: "UI 라이브러리",
   troublesTitle: "트러블슈팅",
@@ -112,12 +112,12 @@ export const projects = [
         key: "A",
         en: "Analyze",
         label: "분석",
-        title: "서버 · 목록 · 캐시 · 지도를 하나씩 측정해 병목에서 뺐습니다",
+        title: "서버, 목록, 캐시, 지도를 하나씩 측정해 병목에서 뺐습니다",
         points: [
-          "서버: 느린 쿼리 · 반경 검색 · Node CPU · Postgres 용량을 하나씩 측정해 병목에서 뺐고, 부하 중 DB 연결 수가 상한에 그대로 붙어 있어 연결 풀을 원인으로 좁혔습니다.",
-          "목록 총계: 목록과 총계를 한 쿼리(COUNT(*) OVER)로 합쳐 봤지만, 글 5만 건에서 5.9ms → 141.4ms로 24배 느려져 되돌렸습니다. 둘을 나누고 총계만 캐시하는 쪽을 골랐습니다.",
-          "캐시: Next의 unstable_cache는 요청 밖에서 돌아가는 테스트 6건을 깨뜨려 쓰지 않았습니다. 응답째 캐시하면 다른 사람의 투표가 섞여 나가므로, 게임 · 레벨 같은 참조 데이터를 읽는 함수에만 걸었습니다.",
-          "지도: 지도를 끌어 옮기는 동안 매 프레임 다시 맞추는 방식 대신, 지도가 멈춘 뒤(idle) 한 번만 화면 안 마커를 고르는 방식을 골랐습니다. 마커를 떼는 비용이 개당 1.66ms라 떼지 않고 모아 두었다가 다시 씁니다.",
+          "서버 : 느린 쿼리, 반경 검색, Node CPU, Postgres 용량을 하나씩 측정해 병목에서 뺐고, 부하 중 DB 연결 수가 상한에 그대로 붙어 있어 연결 풀을 원인으로 좁혔습니다.",
+          "목록 총계 : 목록과 총계를 한 쿼리(COUNT(*) OVER)로 합쳐 봤지만, 글 5만 건에서 5.9ms → 141.4ms로 24배 느려져 되돌렸습니다. 둘을 나누고 총계만 캐시하는 쪽을 골랐습니다.",
+          "캐시 : Next의 unstable_cache는 요청 밖에서 돌아가는 테스트 6건을 깨뜨려 쓰지 않았습니다. 응답째 캐시하면 다른 사람의 투표가 섞여 나가므로, 게임, 레벨 같은 참조 데이터를 읽는 함수에만 걸었습니다.",
+          "지도 : 지도를 끌어 옮기는 동안 매 프레임 다시 맞추는 방식 대신, 지도가 멈춘 뒤(idle) 한 번만 화면 안 마커를 고르는 방식을 골랐습니다. 마커를 떼는 비용이 개당 1.66ms라 떼지 않고 모아 두었다가 다시 씁니다.",
         ],
       },
       {
@@ -126,11 +126,11 @@ export const projects = [
         label: "행동",
         title: "풀 상한은 30, 참조 캐시는 5분, 지도는 멈춘 뒤 30~70ms로 정했습니다",
         points: [
-          "풀 상한: 30과 50의 평균 처리량은 378 · 376회/초로 같았지만 편차가 3.2% · 20.5%였습니다. 더 빠르지 않다면 덜 흔들리고 DB 연결 여유가 남는 30을 골랐습니다.",
-          "캐시: 참조 데이터는 5분 동안 캐시해, 스크립트로 기종을 더하면 화면에 최대 5분 늦게 반영되는 것을 받아들였습니다.",
-          "지도: 지도가 멈춘 뒤 30~70ms 동안 마커를 맞추는 비용을 받아들이고, 처음 622ms 동안 화면이 멈추던 것을 없앴습니다.",
-          "압축 · 보안: 서버가 멈추지 않게 비동기 압축만 쓰고 brotli는 4단계로, 1,400B 미만은 압축하지 않았습니다. 로그인 제한으로 남의 계정이 10분 잠길 수 있는 것은 감수했고, 세션을 localStorage로 옮기는 것은 보안이 낮아져 하지 않았습니다.",
-          "감시: 메모리 1GB 실서버에는 지표 수집기(Prometheus agent)와 exporter만 두고, 그래프와 알림은 Grafana Cloud로 넘겼습니다. 알림 규칙 12개를 걸었고, 디스크 경고가 실제로 울려 메일로 받았습니다.",
+          "풀 상한 : 30과 50의 평균 처리량은 378, 376회/초로 같았지만 편차가 3.2%, 20.5%였습니다. 더 빠르지 않다면 덜 흔들리고 DB 연결 여유가 남는 30을 골랐습니다.",
+          "캐시 : 참조 데이터는 5분 동안 캐시해, 스크립트로 기종을 더하면 화면에 최대 5분 늦게 반영되는 것을 받아들였습니다.",
+          "지도 : 지도가 멈춘 뒤 30~70ms 동안 마커를 맞추는 비용을 받아들이고, 처음 622ms 동안 화면이 멈추던 것을 없앴습니다.",
+          "압축, 보안 : 서버가 멈추지 않게 비동기 압축만 쓰고 brotli는 4단계로, 1,400B 미만은 압축하지 않았습니다. 로그인 제한으로 남의 계정이 10분 잠길 수 있는 것은 감수했고, 세션을 localStorage로 옮기는 것은 보안이 낮아져 하지 않았습니다.",
+          "감시 : 메모리 1GB 실서버에는 지표 수집기(Prometheus agent)와 exporter만 두고, 그래프와 알림은 Grafana Cloud로 넘겼습니다. 알림 규칙 12개를 걸었고, 디스크 경고가 실제로 울려 메일로 받았습니다.",
         ],
       },
       {
@@ -143,7 +143,7 @@ export const projects = [
           "지도 첫 마커 그리기 622ms → 156ms(−75%), DOM 노드 7,462 → 1,902개",
           "가상 사용자 20명 기준 서버 응답 287ms → 39ms(−86%, 요청 100번 중 95번이 끝나는 시간)",
           "지도 데이터 응답 1.2MB → 90KB(−92.6%), 월 전송량 추정 165GB → 14GB",
-          "오락실 926곳 · 채보 29,178개를 실데이터로 채웠고, 자동 테스트 1,297건 중 1,293건이 통과합니다(4건은 건너뜀, 실패 0).",
+          "오락실 926곳, 채보 29,178개를 실데이터로 채웠고, 자동 테스트 1,297건 중 1,293건이 통과합니다(4건은 건너뜀, 실패 0).",
         ],
       },
     ],
@@ -156,25 +156,25 @@ export const projects = [
       lanes: [
         { key: "client", label: "화면 (브라우저)" },
         { key: "server", label: "서버 (Next.js)" },
-        { key: "store", label: "저장소 · 외부" },
+        { key: "store", label: "저장소, 외부" },
       ],
       nodes: {
-        map: { label: "지도 화면", lane: "client", note: "목록을 받아 마커를 그리고, 제보 · 리뷰를 입력" },
-        api: { label: "API 라우트", lane: "server", note: "조회 · 제보 처리, 응답 압축" },
-        pool: { label: "Prisma · pg 풀", lane: "server", note: "커넥션 풀, 참조 데이터는 5분 메모리 캐시" },
+        map: { label: "지도 화면", lane: "client", note: "목록을 받아 마커를 그리고, 제보, 리뷰를 입력" },
+        api: { label: "API 라우트", lane: "server", note: "조회, 제보 처리, 응답 압축" },
+        pool: { label: "Prisma, pg 풀", lane: "server", note: "커넥션 풀, 참조 데이터는 5분 메모리 캐시" },
         collector: { label: "수집 스크립트", lane: "server", note: "사람이 직접 실행하는 적재 배치" },
-        db: { label: "PostgreSQL", lane: "store", note: "오락실 · 기종 · 제보" },
+        db: { label: "PostgreSQL", lane: "store", note: "오락실, 기종, 제보" },
         naver: { label: "Naver Maps", lane: "store", kind: "entity", note: "지도 타일과 SDK" },
-        gemini: { label: "Gemini API", lane: "store", kind: "entity", note: "챗봇 · 리뷰 요약 · 기종 추정" },
-        sources: { label: "외부 원천 API", lane: "store", kind: "entity", note: "네이버 지역검색 · 지오코딩, 공공데이터포털" },
+        gemini: { label: "Gemini API", lane: "store", kind: "entity", note: "챗봇, 리뷰 요약, 기종 추정" },
+        sources: { label: "외부 원천 API", lane: "store", kind: "entity", note: "네이버 지역검색, 지오코딩, 공공데이터포털" },
       },
       paths: [
-        { name: "마커 읽기", steps: ["map", "좌표 · 반경 · 검색어", "api", "목록 쿼리", "pool", "반경 검색(TypedSQL)", "db"] },
+        { name: "마커 읽기", steps: ["map", "좌표, 반경, 검색어", "api", "목록 쿼리", "pool", "반경 검색(TypedSQL)", "db"] },
         { name: "응답", steps: ["api", "brotli 압축 JSON", "map"] },
-        { name: "지도 그리기", steps: ["naver", "지도 타일 · SDK", "map"] },
-        { name: "제보 쓰기", steps: ["map", "제보 JSON", "api", "제보 · 보유 기종 한 트랜잭션", "db"] },
-        { name: "AI", steps: ["map", "기종 추정 · 챗 질문", "api", "요청(하루 한도)", "gemini"] },
-        { name: "데이터 수집", steps: ["sources", "오락실 목록 · 좌표", "collector", "upsert", "db"] },
+        { name: "지도 그리기", steps: ["naver", "지도 타일, SDK", "map"] },
+        { name: "제보 쓰기", steps: ["map", "제보 JSON", "api", "제보, 보유 기종 한 트랜잭션", "db"] },
+        { name: "AI", steps: ["map", "기종 추정, 챗 질문", "api", "요청(하루 한도)", "gemini"] },
+        { name: "데이터 수집", steps: ["sources", "오락실 목록, 좌표", "collector", "upsert", "db"] },
       ],
       fixes: [
         {
@@ -186,7 +186,7 @@ export const projects = [
           text: "가입자 1만 규모 시드로 다시 측정해 찾은 실제 병목, 압축 안 된 1.2MB 응답에 brotli 적용 → 90KB",
         },
       ],
-      note: "화면 범위는 브라우저에서만 자릅니다. 서버는 좌표 · 반경 기준 목록을 보내고, 지도에 필요한 칸만 보내도록 줄이는 일은 남아 있습니다.",
+      note: "화면 범위는 브라우저에서만 자릅니다. 서버는 좌표, 반경 기준 목록을 보내고, 지도에 필요한 칸만 보내도록 줄이는 일은 남아 있습니다.",
     },
     perf: [
       {
@@ -416,7 +416,7 @@ export const projects = [
         caption: "GPS로 내 위치를 기준점으로 잡고 기종을 여러 개 고르면, 그 기종이 모두 있는 곳만 남습니다. 걸어가는 동안 반경과 거리, 순위도 함께 따라옵니다.",
         tech: [
           { text: "위치를 한 번만 받던 것을 계속 따라가게 바꿨습니다. 15m 미만 이동은 무시하고, 정확도가 300m보다 나쁜 좌표는 버려 순위가 튀지 않습니다.", code: ["navigator.geolocation.getCurrentPosition((pos) => setCenter({ lat: …, lng: … }))","if (prev && distanceKm(prev, next) < MIN_MOVE_KM) return;"] },
-          { text: "거리 · 순위 계산을 서버 정렬에서 브라우저로 옮기고, 서버에는 기준점이 300m 이상 움직였을 때만 다시 묻습니다.", code: ["ORDER BY b.distance_km ASC NULLS LAST, b.name ASC","prev && distanceKm(prev, origin) < REFETCH_MOVE_KM ? prev : origin"] },
+          { text: "거리, 순위 계산을 서버 정렬에서 브라우저로 옮기고, 서버에는 기준점이 300m 이상 움직였을 때만 다시 묻습니다.", code: ["ORDER BY b.distance_km ASC NULLS LAST, b.name ASC","prev && distanceKm(prev, origin) < REFETCH_MOVE_KM ? prev : origin"] },
           { text: "기종 필터는 고른 기종을 전부 가진 오락실만 골라 옵니다. 같은 기종이 두 번 들어오면 결과가 비던 버그를 고쳤습니다.", code: ["HAVING COUNT(DISTINCT am.machine_id) = array_length($4::int[], 1)","HAVING … = (SELECT COUNT(DISTINCT x) FROM unnest($4::int[]) AS x)"] },
         ],
       },
@@ -439,9 +439,9 @@ export const projects = [
         tech: [
           { text: "Gemini에게 앱 DB를 조회하는 함수를 쥐여 줘서 앱 안의 데이터로 답합니다. 결과를 8곳에서 자르던 것을 쪽 나누기로 바꾸고, 기종 별칭도 풀어 줍니다.", code: ["const MAX_ROWS = 8; … m.name.toLowerCase().includes(needle)","PAGE_SIZE = 5 · MAX_PAGE = 20 · pageOf(args.page)","resolveMachines(name, await listMachines())"] },
           { text: "범위 밖 질문은 정해 둔 한 문장으로 거절합니다. 거절할 때는 도구도 검색도 부르지 않도록 규칙을 다시 썼습니다.", code: ["…는 도구를 부르지 말고 \"…리듬게임에 대해서만 답할 수 있어요.\" 한 문장으로만 거절","범위 밖 질문은 **도구도 검색도 부르지 말고** 다음 한 문장으로만 거절합니다"] },
-          { text: "처음엔 로그인 없이 무제한으로 불리던 대화 API에 로그인 필수 · 사람당 하루 40회 · 전체 하루 2,000회 한도를 붙였습니다. API 키는 처음부터 서버에만 있습니다.", code: ["export async function POST(request) { … new GoogleGenAI(…) }","consume(`chat:player:${guard.playerId}`, CHAT_DAILY_LIMIT_PER_PLAYER, DAY_MS)"] },
+          { text: "처음엔 로그인 없이 무제한으로 불리던 대화 API에 로그인 필수, 사람당 하루 40회, 전체 하루 2,000회 한도를 붙였습니다. API 키는 처음부터 서버에만 있습니다.", code: ["export async function POST(request) { … new GoogleGenAI(…) }","consume(`chat:player:${guard.playerId}`, CHAT_DAILY_LIMIT_PER_PLAYER, DAY_MS)"] },
           { text: "기종 추정은 검색과 응답 형식을 한 요청에 묶으면 검색이 아예 돌지 않아, 검색 → 형식 맞추기 두 단계로 나눴습니다.", code: ["config: { tools: [{ googleSearch: {} }], responseSchema: schema, … }","① tools: [{ googleSearch: {} }] → ② responseSchema: schema"] },
-          { text: "쓰던 모델이 지원 종료를 앞둬, 모델 이름을 한 곳에 모으고 배포 없이 환경 변수로 바꿀 수 있게 했습니다. 모든 호출에 응답 대기 상한을 걸고, 크레딧 소진(402)은 키 오류와 따로 알립니다. 챗봇에는 서열표 곡 · 채보 레벨을 찾는 도구를 더했습니다.", code: ["return process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;","if (err.status === 402) return 'credit';","search_charts · search_reports(오락실 이름)"] },
+          { text: "쓰던 모델이 지원 종료를 앞둬, 모델 이름을 한 곳에 모으고 배포 없이 환경 변수로 바꿀 수 있게 했습니다. 모든 호출에 응답 대기 상한을 걸고, 크레딧 소진(402)은 키 오류와 따로 알립니다. 챗봇에는 서열표 곡, 채보 레벨을 찾는 도구를 더했습니다.", code: ["return process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;","if (err.status === 402) return 'credit';","search_charts · search_reports(오락실 이름)"] },
         ],
       },
       {
@@ -449,7 +449,7 @@ export const projects = [
         anim: "/projects/arcade-finder/05-report.webp",
         caption: "기체 한 대가 한 줄입니다. 그래서 1호기, 2호기, 3호기의 상태를 따로따로 제보합니다.",
         tech: [
-          { text: "기종마다 대수만 적던 표를 기체 한 대를 한 줄로 두는 표로 바꿔, 1호기 · 2호기 상태를 따로 받습니다.", code: ["arcade_machines (arcade_id, machine_id, cabinet_count, condition)","arcade_cabinets (… cabinet_no …) UNIQUE (arcade_id, machine_id, cabinet_no)"] },
+          { text: "기종마다 대수만 적던 표를 기체 한 대를 한 줄로 두는 표로 바꿔, 1호기, 2호기 상태를 따로 받습니다.", code: ["arcade_machines (arcade_id, machine_id, cabinet_count, condition)","arcade_cabinets (… cabinet_no …) UNIQUE (arcade_id, machine_id, cabinet_no)"] },
           { text: "상태 점수는 최근 30일 제보와 등록 상태를 함께 평균 내 1 ~ 5 정수로 반올림해 보여 줍니다.", code: "ROUND((COALESCE(rep.total, 0) + COALESCE(c.condition, 0))::numeric / …)::int" },
           { text: "대기 줄은 기체가 아니라 기종 단위로 받습니다. 줄은 게임 앞에 서기 때문입니다.", code: "CHECK (kind = 'condition' OR cabinet_id IS NULL)" },
         ],
@@ -460,7 +460,7 @@ export const projects = [
         caption: "올라온 제보는 실시간 피드에 모이고, 피드는 30초마다 저절로 새로 고쳐집니다.",
         tech: [
           { text: "제보 피드는 30초마다 새로 불러옵니다. 서버 오류 한 번에 목록이 비던 것을 고쳐, 실패하면 옛 목록을 두고 안내만 띄웁니다.", code: ["await fetch(`/api/reports?${params}`).then((r) => r.json());","if (!res.ok) { setLoadError(…); return; } … catch { … }"] },
-          { text: "검색 입력은 300ms 동안 모았다가 보내고, 엔터 · 버튼은 기다리지 않고 바로 찾습니다. 모바일 한글 입력 중 엔터로 마지막 글자가 빠지던 것도 고쳤습니다.", code: ["const submitSearch = () => setDebouncedQ(q);","const submitSearch = (value: string) => { setQ(value); setDebouncedQ(value); };"] },
+          { text: "검색 입력은 300ms 동안 모았다가 보내고, 엔터, 버튼은 기다리지 않고 바로 찾습니다. 모바일 한글 입력 중 엔터로 마지막 글자가 빠지던 것도 고쳤습니다.", code: ["const submitSearch = () => setDebouncedQ(q);","const submitSearch = (value: string) => { setQ(value); setDebouncedQ(value); };"] },
           { text: "대기 제보는 정해 둔 시간이 지나면 목록에서 빠지고 실제로 지워집니다. 처음 90분에서 6시간으로 늘리며 삭제를 더했고, 그 뒤 4시간으로 줄였습니다.", code: ["r.created_at > now() - make_interval(mins => cfg.queue_ttl_minutes)","SET queue_ttl_minutes = 360 …; DELETE FROM machine_reports … 'queue' …","SET queue_ttl_minutes = 240 WHERE id = 1 AND queue_ttl_minutes = 360;"] },
           { text: "만료 제보를 정리하는 쿼리가 지울 게 없어도 표 전체를 훑던 것을, 부분 인덱스로 바꿨습니다(3.81ms → 0.46ms, 부하 시험 데이터).", code: ["DELETE … WHERE r.kind = 'queue' AND r.created_at <= …","CREATE INDEX … ON machine_reports (created_at) WHERE kind = 'queue';"] },
         ],
@@ -472,7 +472,7 @@ export const projects = [
         tech: [
           { text: "‘클리어한 사람만 투표’를 DB 규칙으로 막아, API를 우회해도 표가 들어가지 않습니다.", code: "FOREIGN KEY (player_id, chart_id) REFERENCES clear_records (player_id, chart_id)" },
           { text: "평균과 등급은 투표가 들어올 때 그 채보만 다시 계산해 두고, 볼 때는 계산하지 않습니다.", code: "UPDATE charts c SET vote_count = sc.n, avg_vote = …, tier_code = CASE … END" },
-          { text: "등급은 평균과 가장 가까운 기준점으로 정합니다. 정확히 가운데면 늘 높은 등급이 이기던 것을 안쪽 등급으로 바꿨습니다. 지금은 펌프 · 사운드 볼텍스 · EZ2DJ 세 기종을 지원합니다.", code: ["ORDER BY abs(g.anchor - sc.avg_vote) ASC, g.sort_order ASC","ORDER BY abs(g.anchor - sc.avg_vote) ASC, abs(g.anchor) ASC, g.sort_order ASC"] },
+          { text: "등급은 평균과 가장 가까운 기준점으로 정합니다. 정확히 가운데면 늘 높은 등급이 이기던 것을 안쪽 등급으로 바꿨습니다. 지금은 펌프, 사운드 볼텍스, EZ2DJ 세 기종을 지원합니다.", code: ["ORDER BY abs(g.anchor - sc.avg_vote) ASC, g.sort_order ASC","ORDER BY abs(g.anchor - sc.avg_vote) ASC, abs(g.anchor) ASC, g.sort_order ASC"] },
         ],
       },
       {
@@ -492,7 +492,7 @@ export const projects = [
         tech: [
           { text: "게임마다 테이블을 나누지 않고 글에 게임 칸 하나를 둬서, 게임이 늘어도 테이블은 늘지 않습니다.", code: "machine_id INTEGER REFERENCES machines(id) ON DELETE CASCADE," },
           { text: "말머리는 별도 표로 둬서, 고정 목록을 코드에 박지 않았습니다.", code: "category TEXT NOT NULL REFERENCES board_categories(code)," },
-          { text: "댓글 수 · 추천 수는 볼 때마다 세지 않고 바뀔 때만 다시 적어 둡니다.", code: "UPDATE posts SET comment_count = s.comments, like_count = s.likes" },
+          { text: "댓글 수, 추천 수는 볼 때마다 세지 않고 바뀔 때만 다시 적어 둡니다.", code: "UPDATE posts SET comment_count = s.comments, like_count = s.likes" },
           { text: "전체 글 수를 목록 쿼리에 합쳤더니 5만 건에서 141ms가 걸려, 다시 따로 세고(5.9ms) 30초 캐시를 붙였습니다.", code: ["SELECT COUNT(*)::int AS total FROM posts p WHERE …","SELECT x.*, (COUNT(*) OVER ())::int AS total_count FROM (…) x","const countPosts = cacheReference(countPostsUncached, 'post-count', 30_000);"] },
           { text: "게시판 검색은 띄어 쓴 낱말이 모두 든 글을 찾습니다. 전에는 ‘펌프 판정 느림’처럼 여러 낱말로 찾으면 0건이었습니다. 글은 한 시간에 10개, 댓글은 60개까지 쓸 수 있습니다.", code: ["post: { … perHour: limitFromEnv('POST_HOURLY_LIMIT', 10) }","comment: { … perHour: limitFromEnv('COMMENT_HOURLY_LIMIT', 60) }"] },
         ],
@@ -504,17 +504,17 @@ export const projects = [
         tech: [
           { text: "서식 없이 글자만 저장하던 편집기를 Tiptap으로 바꾸고, 저장은 HTML이 아니라 JSON으로 합니다. HTML을 그대로 그리지 않아 스크립트를 끼워 넣을 틈이 없습니다.", code: ["serialize(): out += child.nodeValue … imageMarker(id)","posts.body_doc JSONB ← normalizeDoc(doc) → <RichText>"] },
           { text: "사진과 동영상은 합쳐서 한 글에 5개까지 넣습니다.", code: "if (ids.length > MAX_ATTACHMENTS_PER_POST) … '첨부는 사진·동영상 합쳐 5개까지'" },
-          { text: "글자 색 · 크기 · 서체는 정해 둔 목록 밖 값을 저장 전에 버립니다.", code: "if (color && COLOR_VALUES.has(color)) kept.color = color;" },
+          { text: "글자 색, 크기, 서체는 정해 둔 목록 밖 값을 저장 전에 버립니다.", code: "if (color && COLOR_VALUES.has(color)) kept.color = color;" },
           { text: "글을 읽기만 하는 사람은 편집기 코드를 받지 않도록, 글쓰기를 열 때만 내려받습니다.", code: ["import PostForm from './PostForm';","const PostForm = dynamic(() => import('./PostForm'), { ssr: false, … });"] },
         ],
       },
       {
         src: "/projects/arcade-finder/11-post-video.jpg",
         anim: "/projects/arcade-finder/11-post-video.webp",
-        caption: "[동영상]을 누르면 파일 선택 창이 열리고, MP4 · MOV 파일만 골라 보여 줍니다. 영상을 고르고 [열기]를 누르면 서버로 올라가는 동안 ‘올리는 중…’이 뜨고, 다 올라가면 커서 자리에 플레이어가 들어갑니다. 유튜브는 주소만 붙여도 본문에 영상이 박히고, 올린 글의 영상은 화면에 보일 때만 불러옵니다.",
+        caption: "[동영상]을 누르면 파일 선택 창이 열리고, MP4, MOV 파일만 골라 보여 줍니다. 영상을 고르고 [열기]를 누르면 서버로 올라가는 동안 ‘올리는 중…’이 뜨고, 다 올라가면 커서 자리에 플레이어가 들어갑니다. 유튜브는 주소만 붙여도 본문에 영상이 박히고, 올린 글의 영상은 화면에 보일 때만 불러옵니다.",
         tech: [
           { text: "유튜브 링크는 영상 id만 저장하고, 추적 쿠키가 없는 주소는 코드가 만듭니다.", code: "return `https://www.youtube-nocookie.com/embed/${videoId}`;" },
-          { text: "유튜브 · 사진 · 동영상은 화면에 보일 때만 불러오고, 16:9 자리를 미리 잡아 화면이 밀리지 않습니다. 측정 글의 첫 화면 첨부 전송이 19.44MB에서 0이 됐습니다.", code: ["<iframe src={youtubeEmbedUrl(videoId)} title=\"유튜브 영상\" … allowFullScreen />","<iframe … loading=\"lazy\" />"] },
+          { text: "유튜브, 사진, 동영상은 화면에 보일 때만 불러오고, 16:9 자리를 미리 잡아 화면이 밀리지 않습니다. 측정 글의 첫 화면 첨부 전송이 19.44MB에서 0이 됐습니다.", code: ["<iframe src={youtubeEmbedUrl(videoId)} title=\"유튜브 영상\" … allowFullScreen />","<iframe … loading=\"lazy\" />"] },
           { text: "첨부 동영상 구간 요청 때 파일 전체를 메모리에 올리던 것을, 필요한 구간만 흘려 보내도록 고쳤습니다(QA 때 28MB 파일).", code: ["await read(attachment.storageKey) … data.subarray(range.start, range.end + 1)","createReadStream(resolveKey(storageKey), range)"] },
         ],
       },
@@ -525,7 +525,7 @@ export const projects = [
       {
         title: "지도를 축소할 때마다 화면이 끊김",
         problem: "오락실 900여 곳을 지도에 다 올리자 축소할 때마다 화면이 크게 끊겼습니다.",
-        cause: "처음에는 지점 이름표가 너무 많아서라고 보고 이름표를 호버 · 클릭 때만 띄웠습니다. 렉은 줄었지만 모바일에서는 오히려 불편해졌습니다. 실제 원인은 화면 밖 마커까지 전부 DOM으로 만들어 그리던 것이었습니다.",
+        cause: "처음에는 지점 이름표가 너무 많아서라고 보고 이름표를 호버, 클릭 때만 띄웠습니다. 렉은 줄었지만 모바일에서는 오히려 불편해졌습니다. 실제 원인은 화면 밖 마커까지 전부 DOM으로 만들어 그리던 것이었습니다.",
         fix: "지도가 멈춘 뒤 뷰포트 안의 마커만 그리게 했습니다. 화면에서 빠진 마커는 버리지 않고 풀에 넣어 다시 쓰고, 위치는 transform으로 옮깁니다.",
         result: "초기 마커 동기화 622ms → 156ms(−75%), 지도 영역의 DOM 노드 7,462 → 1,902, JS 힙 23.68MB → 14.32MB.",
         more: { href: "/projects/arcade-finder/viewport-culling", label: "수정 내용 자세히 보기" },
@@ -561,16 +561,16 @@ export const projects = [
         problem: "아이폰에서 챗봇을 열면 화면이 확대되며 위로 밀렸고, 키보드 위에 검은 띠가 생겼습니다.",
         cause: "원인이 둘이었습니다. 입력칸이 13px이라 iOS가 확대한 뒤 풀지 않았습니다. 또 패널이 화면 아래에 fixed로 붙어 있었는데, iOS 키보드는 레이아웃 높이를 줄이지 않아 입력칸이 키보드 밑으로 들어가고 iOS가 페이지를 밀어 올렸습니다.",
         fix: "터치 화면에서는 입력칸을 16px로 키우고 열 때 자동 포커스를 껐습니다. visualViewport의 위치와 높이를 CSS 변수로 넘겨 패널을 키보드 바로 위에 붙이고, iOS가 민 스크롤은 원래 자리로 되돌립니다.",
-        result: "키보드 336px · 밀림 250px을 흉내 낸 모바일 환경에서 패널이 보이는 영역에 정확히 맞는 것을 확인했습니다.",
+        result: "키보드 336px, 밀림 250px을 흉내 낸 모바일 환경에서 패널이 보이는 영역에 정확히 맞는 것을 확인했습니다.",
         visual: {
           type: "flow",
           before: [
-            "입력칸 13px · 하단 fixed",
+            "입력칸 13px, 하단 fixed",
             "iOS가 확대하고 밀어 올림",
             "키보드 위 검은 띠"
           ],
           after: [
-            "입력칸 16px · visualViewport",
+            "입력칸 16px, visualViewport",
             "패널을 키보드 바로 위에",
             "화면이 제자리"
           ]
@@ -614,7 +614,7 @@ export const projects = [
           type: "compare",
           rows: [
             {
-              label: "서버 응답 p95 · 20 VU",
+              label: "서버 응답 p95, 20 VU",
               before: 287,
               after: 39,
               beforeText: "287ms",
@@ -647,7 +647,7 @@ export const projects = [
         title: "실서버에서만 SNS 로그인 실패",
         problem: "실서버에 올린 뒤 SNS 로그인 마지막 단계에서 연결 실패가 났고, 일부 제공자는 설정 오류 화면을 띄웠습니다.",
         cause: "원인이 두 겹이었습니다. 리다이렉트를 request.url 기준으로 만들었는데 리버스 프록시 뒤에서는 이 값이 공개 도메인이 아니라 내부 주소였습니다. 개발 서버는 안팎 주소가 같아 드러나지 않았습니다. 여기에 제공자 콘솔의 콜백 등록이 빠졌거나 http로 들어가 있었습니다.",
-        fix: "리다이렉트를 설정값(APP_URL) 기준으로 만드는 함수 하나로 모아 OAuth 시작 · 콜백 · 인증 메일에 썼습니다. redirect_uri만 바꾼 대조 요청으로 콘솔 등록 여부를 가려낸 뒤 고쳤습니다.",
+        fix: "리다이렉트를 설정값(APP_URL) 기준으로 만드는 함수 하나로 모아 OAuth 시작, 콜백, 인증 메일에 썼습니다. redirect_uri만 바꾼 대조 요청으로 콘솔 등록 여부를 가려낸 뒤 고쳤습니다.",
         result: "수정 전 코드에서 실패하던 3건을 포함해 테스트 4건을 더했고, 인가 단계가 8회 연속 통과했습니다.",
         visual: {
           type: "flow",
@@ -666,7 +666,7 @@ export const projects = [
       {
         title: "보안 헤더를 넣자 지도가 빈 화면이 됨",
         problem: "출시 전에 보안 헤더(CSP)를 합친 다음 날, 지도가 통째로 빈 화면이었습니다. 브라우저 콘솔에는 위반이 263건 쌓여 있었고 지도 객체(window.naver.maps)는 만들어지지 않았습니다.",
-        cause: "허용 목록이 틀린 곳이 둘이었습니다. 지도 SDK는 내부 주소를 프로토콜 없이 만들어 페이지와 같은 스킴으로 붙는데, 개발 서버는 http 인데 목록에는 https:// 가 박혀 있어 요청이 전부 막혔습니다. 또 최초 SDK만 naver.com이고 타일 · 스타일 · 아이콘은 naver.net 인데 이 도메인이 목록에서 통째로 빠져 있었습니다. 앞선 QA 보고서에도 '지도가 CSP 아래에서 도는지 확인하지 못했다' 고 적혀 있던 자리입니다.",
+        cause: "허용 목록이 틀린 곳이 둘이었습니다. 지도 SDK는 내부 주소를 프로토콜 없이 만들어 페이지와 같은 스킴으로 붙는데, 개발 서버는 http 인데 목록에는 https:// 가 박혀 있어 요청이 전부 막혔습니다. 또 최초 SDK만 naver.com이고 타일, 스타일, 아이콘은 naver.net 인데 이 도메인이 목록에서 통째로 빠져 있었습니다. 앞선 QA 보고서에도 '지도가 CSP 아래에서 도는지 확인하지 못했다' 고 적혀 있던 자리입니다.",
         fix: "지도 출처에서 스킴을 빼 페이지와 같은 스킴에 맞게 했고, naver.net을 허용 목록에 더했습니다. 운영(https)에서는 https만 맞으므로 느슨해지지 않습니다. 지도와 무관한 제3자 오류 수집 도메인은 일부러 막은 채로 두었습니다.",
         result: "지도가 만들어지고 마커 229개와 타일이 정상으로 뜨는 것을 확인했고, 남은 위반은 막아 두기로 한 오류 수집 하나뿐이었습니다.",
         visual: {
@@ -674,12 +674,12 @@ export const projects = [
           before: [
             "허용 목록에 https:// 를 박음",
             "naver.net이 목록에서 빠짐",
-            "위반 263건 · 지도 빈 화면"
+            "위반 263건, 지도 빈 화면"
           ],
           after: [
             "스킴을 빼 페이지에 맞춤",
             "naver.net 허용",
-            "마커 229개 · 타일 정상"
+            "마커 229개, 타일 정상"
           ]
         },
       },
@@ -688,12 +688,12 @@ export const projects = [
       {
         kind: "learned",
         title: "가입자와 DAU를 정하고 나서 권고가 162배 과했다는 걸 알았습니다",
-        desc: "‘200 VU에서 p95 90ms’ 같은 숫자를 쌓았지만 그 200 VU가 우리 서비스로 몇 명인지 몰랐습니다. 가입자 · DAU를 정하자 8프로세스 권고는 162배 과했고, 한 달 내내 못 본 병목(무압축 응답)이 그제야 보였습니다.",
+        desc: "‘200 VU에서 p95 90ms’ 같은 숫자를 쌓았지만 그 200 VU가 우리 서비스로 몇 명인지 몰랐습니다. 가입자, DAU를 정하자 8프로세스 권고는 162배 과했고, 한 달 내내 못 본 병목(무압축 응답)이 그제야 보였습니다.",
       },
       {
         kind: "learned",
         title: "next dev로 잰 값 4개와 빈 DB 기준선을 버렸습니다",
-        desc: "next dev를 프로덕션으로 착각해 측정 4개가 틀렸고, 빈 DB 위의 기준선은 7배 낙관적이었고, 부하 생성기가 서버보다 먼저 바닥났습니다. 서버가 프로덕션 빌드인지 · 데이터가 목표 규모인지 · 생성기가 서버보다 빠른지, 이 셋을 확인하지 않고 잰 값은 버렸습니다.",
+        desc: "next dev를 프로덕션으로 착각해 측정 4개가 틀렸고, 빈 DB 위의 기준선은 7배 낙관적이었고, 부하 생성기가 서버보다 먼저 바닥났습니다. 서버가 프로덕션 빌드인지, 데이터가 목표 규모인지, 생성기가 서버보다 빠른지, 이 셋을 확인하지 않고 잰 값은 버렸습니다.",
       },
       {
         kind: "learned",
@@ -718,7 +718,7 @@ export const projects = [
       {
         kind: "open",
         title: "허위 제보 방어는 아직 검증하지 못했습니다",
-        desc: "‘서로 다른 2명 · 익명 제외’ 임계값에 제보 10분 창 제한과 가입 24시간 미만 계정 제외를 더했습니다. 11.20에 신고 · 차단 · 계정 정지와 관리 화면을 붙였지만 아직 운영 서버에 올리지 않았고, 실제 제보가 쌓인 상태에서 시험해 보지 못했습니다.",
+        desc: "‘서로 다른 2명, 익명 제외’ 임계값에 제보 10분 창 제한과 가입 24시간 미만 계정 제외를 더했습니다. 11.20에 신고, 차단, 계정 정지와 관리 화면을 붙였지만 아직 운영 서버에 올리지 않았고, 실제 제보가 쌓인 상태에서 시험해 보지 못했습니다.",
       },
       {
         kind: "open",
@@ -728,7 +728,7 @@ export const projects = [
       {
         kind: "open",
         title: "영업시간은 일부만 채웠습니다",
-        desc: "네이버 지역검색 API 응답에 영업시간 필드가 없어 926곳 중 1곳만 채워져 있었습니다. 나무위키 오락실 문서에 적힌 영업시간을 원문 그대로 옮겨 개발 DB에서 111곳까지 채웠지만, 운영 서버에는 아직 올리지 않았습니다. 11.25에 상세 화면의 ‘정보가 달라요’로 이용자가 영업시간 · 문 닫음 · 옮김을 알리고 관리자가 확인해 반영하는 길을 더했습니다. 영업시간은 승인하면 출처를 ‘이용자 제보’로 남기고, 문 닫음 · 옮김은 자동으로 바꾸지 않습니다. 이것도 아직 개발 DB에만 있습니다.",
+        desc: "네이버 지역검색 API 응답에 영업시간 필드가 없어 926곳 중 1곳만 채워져 있었습니다. 나무위키 오락실 문서에 적힌 영업시간을 원문 그대로 옮겨 개발 DB에서 111곳까지 채웠지만, 운영 서버에는 아직 올리지 않았습니다. 11.25에 상세 화면의 ‘정보가 달라요’로 이용자가 영업시간, 문 닫음, 옮김을 알리고 관리자가 확인해 반영하는 길을 더했습니다. 영업시간은 승인하면 출처를 ‘이용자 제보’로 남기고, 문 닫음, 옮김은 자동으로 바꾸지 않습니다. 이것도 아직 개발 DB에만 있습니다.",
       },
     ],
   },

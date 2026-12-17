@@ -29,7 +29,7 @@ export const navItems = [
   { href: "/projects", label: "프로젝트" },
   // { href: "/process", label: "진행 방식" },
   { href: "/education", label: "교육" },
-  { href: "/about", label: "이력서와 연락처", short: "이력서 · 연락처" },
+  { href: "/about", label: "이력서와 연락처", short: "이력서, 연락처" },
 ];
 
 // 히어로 폴더 줄 왼쪽의 작은 글입니다.
@@ -177,7 +177,7 @@ export const skillColors = {
 
 // 푸터의 아이콘 출처입니다. Git 로고(CC BY 3.0)는 출처를 밝혀야 해서 싣습니다(12-03).
 export const footerCredit = {
-  text: "기술 아이콘: Simple Icons(CC0) · Git 로고: Jason Long(CC BY 3.0)",
+  text: "기술 아이콘 : Simple Icons(CC0), Git 로고 : Jason Long(CC BY 3.0)",
   href: "https://simpleicons.org",
 };
 
