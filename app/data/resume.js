@@ -18,7 +18,7 @@ export const resume = {
       label: "Algorithm",
       value: "solved.ac/profile/mick243",
       href: "https://solved.ac/profile/mick243",
-      note: "Gold V · 197문제",
+      note: "Gold V, 197문제",
     },
     { label: "Portfolio", value: "demo-project-gamma-brown.vercel.app", href: "https://demo-project-gamma-brown.vercel.app" },
   ],
@@ -39,7 +39,7 @@ export const resume = {
   // 역량 : 역량마다 프로젝트 이름과 사례 문장(한 칸이 한 문장)
   competencies: [
     {
-      skill: "React · TypeScript 개발",
+      skill: "React, TypeScript 개발",
       project: { name: "오락실 파인더", sub: "위치 기반 탐색 앱" },
       lines: [
         "GPS 갱신할 때마다 부모요소와 같이 다시 그려지던 지점 목록과 상세 패널을 useCallback으로 고정한 뒤 memo로 분리해 막았습니다",
@@ -80,7 +80,7 @@ export const resume = {
     },
     {
       skill: "커뮤니케이션",
-      project: { name: "외주", sub: "쇼핑몰 2곳: Deeto, RANGE" },
+      project: { name: "외주", sub: "쇼핑몰 2곳 : Deeto, RANGE" },
       lines: [
         "Deeto, RANGE 퍼블리싱 작업을 하였습니다.",
         "디자이너와 클라이언트랑 소통하면서 일정 조율, 의견 교환, 디자인 시안 변경 등 여러 협업을 진행한 경험이 있습니다.",
@@ -105,7 +105,7 @@ export const resume = {
       period: "2025.09 ~ 2026.03",
       name: "외주 쇼핑몰 2곳",
       lines: ["디자이너와 클라이언트랑 미팅과 메신저로 소통하며 업무를 진행", "몰 오픈 이후 지속적인 요구 사항 반영 및 보수 작업"],
-      stack: "카페24 · Figma",
+      stack: "카페24, Figma",
     },
     {
       stage: "AI/AX 활용능력 학습, 구현능력 향상",
@@ -118,8 +118,8 @@ export const resume = {
       period: "2026.10 ~ 2026.11",
       name: "AI 네이티브 커리어 캠프",
       lines: [
-        "BANDIT 프로젝트: 6인 팀 프로젝트 DB 설계, 서버 연결 및 배포",
-        "한 줄 데스크: 서버 연결 및 배포, AI를 붙인 서비스 구현",
+        "BANDIT 프로젝트 : 6인 팀 프로젝트 DB 설계, 서버 연결 및 배포",
+        "한 줄 데스크 : 서버 연결 및 배포, AI를 붙인 서비스 구현",
       ],
     },
   ],
@@ -148,7 +148,7 @@ export const resume = {
       ],
       result: ["초기 마커 동기화로 렌더 속도 622ms → 156ms로 개선.", "지도 API 응답 1.2MB → 90KB로 감소"],
       stack: "Next.js, React, TypeScript, PostgreSQL, Prisma, Vitest, k6, Prometheus, Grafana, Naver Maps, Naver Cloud Platform",
-      shot: { src: "/resume/arcade.jpg", alt: "오락실 파인더 지도 화면", caption: "지도 화면: 화면 안에 들어온 마커만 표시" },
+      shot: { src: "/resume/arcade.jpg", alt: "오락실 파인더 지도 화면", caption: "지도 화면 : 화면 안에 들어온 마커만 표시" },
     },
     {
       name: "한 줄 데스크",
@@ -171,7 +171,7 @@ export const resume = {
       shot: {
         src: "/resume/one-line-desk.jpg",
         alt: "한 줄 데스크 회의실 후보 화면",
-        caption: "회의실 화면: 후보 카드에서 예약 전 한 번 더 확인",
+        caption: "회의실 화면 : 후보 카드에서 예약 전 한 번 더 확인",
       },
     },
     {
@@ -199,7 +199,7 @@ export const resume = {
       shot: {
         src: "/resume/petmedisearch.jpg",
         alt: "PetMediSearch 홈과 지도 화면",
-        caption: "홈 · 지도 화면: 화면 범위 안 시설을 묶어 표시",
+        caption: "홈, 지도 화면 : 화면 범위 안 시설을 묶어 표시",
       },
     },
     {
@@ -231,7 +231,7 @@ export const resume = {
       shot: {
         src: "/resume/bandit.jpg",
         alt: "BANDIT 터미널 실행 화면",
-        caption: "Claude Code 터미널: 작업 전 확인할 변경 안내",
+        caption: "Claude Code 터미널 : 작업 전 확인할 변경 안내",
       },
     },
   ],
@@ -240,7 +240,7 @@ export const resume = {
   experience: [
     {
       name: "외주 쇼핑몰 구축",
-      sub: "카페24 · 2곳",
+      sub: "카페24, 2곳",
       period: "2025.09 ~ 2026.03",
       points: [
         "Deeto: 퍼블리싱 담당 디자이너와 Figma를 이용한 디자인 변경 사항을 반영해 나가며 디자이너와 첫 협업 경험",
@@ -267,7 +267,7 @@ export const resume = {
       period: "2024.04 ~ 2024.10",
       points: [
         "CS 지식 및 프론트엔드, 백엔드 개념 학습, Swagger를 이용한 API 명세와 JWT 구축 등 풀스택 실습",
-        "8월 개인 미니 프로젝트(2주), 9~10월 팀 프로젝트 PetMediSearch(반려동물 병원 · 약국 찾는 위치 기반 서비스)",
+        "8월 개인 미니 프로젝트(2주), 9~10월 팀 프로젝트 PetMediSearch(반려동물 병원, 약국 찾는 위치 기반 서비스)",
         "팀원 한 명이 초기에 이탈하자 업무 재분담과 데일리 워크타임을 가지며 팀원과 업무 및 일정을 조정하여 프로젝트 완성",
       ],
     },

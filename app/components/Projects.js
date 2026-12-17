@@ -221,7 +221,7 @@ export default function Projects() {
                   <article
                     key={p.slug}
                     className="pj-slide"
-                    aria-label={`${ordered.length}개 중 ${i + 1}번째: ${p.name}`}
+                    aria-label={`${ordered.length}개 중 ${i + 1}번째 : ${p.name}`}
                   >
                     <Link href={`/projects/${p.slug}`} className="pj-card card">
                       <div className="pj-media">

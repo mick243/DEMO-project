@@ -8,7 +8,7 @@ export const metadata = {
   title: `이력서 | ${resume.name}`,
   description: resume.headline.length
     ? resume.headline.join(" ")
-    : `${resume.name} · ${resume.role} 이력서 : 역량, 성장 과정, 프로젝트, 외주 경험, 교육`,
+    : `${resume.name}, ${resume.role} 이력서 : 역량, 성장 과정, 프로젝트, 외주 경험, 교육`,
 };
 
 /** 프로젝트 상세와 같은 모양의 섹션 머리를 씁니다. */
