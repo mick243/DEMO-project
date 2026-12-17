@@ -146,8 +146,8 @@ function StarBlock({ step, project }) {
   return (
     <section className="star-step">
       <div className="star-mark">
-        <span className="star-key">{step.key}</span>
-        {step.en && <span className="star-en">{step.en}</span>}
+        <span className="star-key" aria-hidden="true">{step.key}</span>
+        {step.en && <span className="star-en" aria-hidden="true">{step.en}</span>}
         <span className="star-label">{step.label}</span>
       </div>
       <div className="star-body">
@@ -330,7 +330,7 @@ export default function ProjectDetail({ params }) {
             {/* 트러블슈팅 — STAR 바로 아래에 둡니다. 문제 · 원인 · 해결 · 결과 순서이고, more 가 있으면 자세한 정리로 보냅니다. */}
             {project.troubles?.length > 0 && (
               <>
-                <SectionHead id="troubles" title={detailCopy.troublesTitle} desc={detailCopy.troublesDesc} />
+                <SectionHead id="troubles" title={detailCopy.troublesTitle} />
                 <ol className="troubles">
                   {project.troubles.map((t, i) => (
                     <li key={t.title} className="trouble">
@@ -474,7 +474,6 @@ export default function ProjectDetail({ params }) {
                   id="lessons"
                   eyebrow="Retrospective"
                   title="배운 것과 남은 것"
-                  desc="프로젝트를 하면서 새로 배운 점과 아직 손대지 못한 과제를 정리했습니다."
                 />
                 <ul className="lessons">
                   {project.learned.map((l) => (

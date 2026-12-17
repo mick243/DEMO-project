@@ -49,16 +49,16 @@ export const resume = {
       skill: "웹 성능 최적화",
       project: { name: "오락실 파인더", sub: "위치 기반 탐색 앱" },
       lines: [
-        "지도가 느리게 출력되는 문제를 파악하였고, 뷰포트 컬링으로 초기 마커 동기화하여 지연시간을 622 → 156ms로 줄였습니다.",
+        "지도가 느리게 출력되는 문제를 파악하였고, 뷰포트 컬링으로 초기 마커 동기화하여 지연시간을 622 → 156ms로 감소.",
       ],
     },
     {
       skill: "테스트와 품질 검증",
       project: { name: "오락실 파인더", sub: "위치 기반 탐색 앱" },
       lines: [
-        "K6를 이용하여 부하 테스트를 하였습니다.",
-        "라우트 핸들러 JSON을 brotli 비동기 압축하여 세션당 전송량을 줄였습니다.",
-        "상관 서브쿼리를 CTE 집계로 바꿔 쿼리 버퍼를 44,042 → 163으로 줄였습니다. K6 10배 부하에서 p95 98.9 → 51.8ms(−48%)로 줄였습니다.",
+        "k6를 이용하여 부하 테스트를 하였습니다.",
+        "라우트 핸들러 JSON을 brotli 비동기 압축하여 세션당 전송량 감소",
+        "상관 서브쿼리를 CTE 집계로 바꿔 쿼리 버퍼를 44,042 → 163으로 감소. k6 10배 부하에서 p95 98.9 → 51.8ms(−48%)로 감소",
       ],
     },
     {
@@ -80,7 +80,7 @@ export const resume = {
     },
     {
       skill: "커뮤니케이션",
-      project: { name: "외주", sub: "쇼핑몰 2곳 : Deeto, RANGE" },
+      project: { name: "외주", sub: "쇼핑몰 2곳: Deeto, RANGE" },
       lines: [
         "Deeto, RANGE 퍼블리싱 작업을 하였습니다.",
         "디자이너와 클라이언트랑 소통하면서 일정 조율, 의견 교환, 디자인 시안 변경 등 여러 협업을 진행한 경험이 있습니다.",
@@ -118,15 +118,15 @@ export const resume = {
       period: "2026.10 ~ 2026.11",
       name: "AI 네이티브 커리어 캠프",
       lines: [
-        "BANDIT 프로젝트 : 6인 팀 프로젝트 DB 설계, 서버 연결 및 배포",
-        "한 줄 데스크 : 서버 연결 및 배포, AI를 붙인 서비스 구현",
+        "BANDIT 프로젝트: 6인 팀 프로젝트 DB 설계, 서버 연결 및 배포",
+        "한 줄 데스크: 서버 연결 및 배포, AI를 붙인 서비스 구현",
       ],
     },
   ],
   // 스킬 칸은 홈 기술 스택(portfolioData.js 의 skillGroups)에서 만들어 두 곳이 어긋나지 않게 합니다(12-03).
   skillGroups: [
     { title: "주력 기술", items: siteSkillGroups.filter((g) => g.primary).flatMap((g) => g.items) },
-    { title: "함께 쓴 기술", items: siteSkillGroups.filter((g) => !g.primary).flatMap((g) => g.items) },
+    { title: "함께 다룬 기술", items: siteSkillGroups.filter((g) => !g.primary).flatMap((g) => g.items) },
   ],
 
   // detail 은 이 사이트의 프로젝트 상세 페이지, shot 은 public/resume/ 의 실행 화면(2:1)입니다.
@@ -148,7 +148,7 @@ export const resume = {
       ],
       result: ["초기 마커 동기화로 렌더 속도 622ms → 156ms로 개선.", "지도 API 응답 1.2MB → 90KB로 감소"],
       stack: "Next.js, React, TypeScript, PostgreSQL, Prisma, Vitest, k6, Prometheus, Grafana, Naver Maps, Naver Cloud Platform",
-      shot: { src: "/resume/arcade.jpg", alt: "오락실 파인더 지도 화면", caption: "지도 화면 : 화면 안에 들어온 마커만 표시" },
+      shot: { src: "/resume/arcade.jpg", alt: "오락실 파인더 지도 화면", caption: "지도 화면: 화면 안에 들어온 마커만 표시" },
     },
     {
       name: "한 줄 데스크",
@@ -171,7 +171,7 @@ export const resume = {
       shot: {
         src: "/resume/one-line-desk.jpg",
         alt: "한 줄 데스크 회의실 후보 화면",
-        caption: "회의실 화면 : 후보 카드에서 예약 전 한 번 더 확인",
+        caption: "회의실 화면: 후보 카드에서 예약 전 한 번 더 확인",
       },
     },
     {
@@ -192,14 +192,14 @@ export const resume = {
       ],
       result: [
         "지도 응답 13MB → 1,221B(서울 전역 한 화면, 격자 집계)로 감소",
-        "서버가 글을 전부 보내고 화면이 필요한 만큼 잘라 쓰던 것을, 서버가 필요한 쪽만 잘라 보내게 바꿔 게시글 응답을 30.7MB → 4.6KB(글 2만 건 시드)로 줄였습니다.",
+        "서버가 글을 전부 보내고 화면이 필요한 만큼 잘라 쓰던 것을, 서버가 필요한 쪽만 잘라 보내게 바꿔 게시글 응답을 30.7MB → 4.6KB(글 2만 건 시드)로 감소",
         "k6 200 VU 부하에서 실패 0건(로컬 한 대)",
       ],
       stack: "React, TypeScript, Vite, Redux, Express, Prisma, MySQL, k6, Kakao Map",
       shot: {
         src: "/resume/petmedisearch.jpg",
         alt: "PetMediSearch 홈과 지도 화면",
-        caption: "홈 · 지도 화면 : 화면 범위 안 시설을 묶어 표시",
+        caption: "홈 · 지도 화면: 화면 범위 안 시설을 묶어 표시",
       },
     },
     {
@@ -231,7 +231,7 @@ export const resume = {
       shot: {
         src: "/resume/bandit.jpg",
         alt: "BANDIT 터미널 실행 화면",
-        caption: "Claude Code 터미널 : 작업 전 확인할 변경 안내",
+        caption: "Claude Code 터미널: 작업 전 확인할 변경 안내",
       },
     },
   ],
@@ -243,8 +243,8 @@ export const resume = {
       sub: "카페24 · 2곳",
       period: "2025.09 ~ 2026.03",
       points: [
-        "Deeto : 퍼블리싱 담당 디자이너와 Figma를 이용한 디자인 변경 사항을 반영해 나가며 디자이너와 첫 협업 경험",
-        "RANGE : 디자이너, 클라이언트와 미팅 및 소통하며 의견 및 일정 조율, UI/UX 구현과 쇼핑몰 전체 스타일을 구축, 지속적인 디자인이나 퍼블리싱 요구 사항 작업 중",
+        "Deeto: 퍼블리싱 담당 디자이너와 Figma를 이용한 디자인 변경 사항을 반영해 나가며 디자이너와 첫 협업 경험",
+        "RANGE: 디자이너, 클라이언트와 미팅 및 소통하며 의견 및 일정 조율, UI/UX 구현과 쇼핑몰 전체 스타일을 구축, 지속적인 디자인이나 퍼블리싱 요구 사항 작업 중",
       ],
     },
   ],

@@ -56,8 +56,8 @@ export const ddTocLabels = {
 
 // 없는 주소로 들어왔을 때 보이는 화면(app/not-found.js)의 문구입니다.
 export const notFound = {
-  title: "찾는 페이지가 없어요",
-  desc: "주소가 바뀌었을 수 있어요. 홈이나 프로젝트 목록에서 다시 찾아보세요.",
+  title: "찾는 페이지가 없습니다",
+  desc: "주소가 바뀌었을 수 있습니다. 홈이나 프로젝트 목록에서 다시 찾을 수 있습니다.",
 };
 
 // 소개 섹션 카드. 이력서와 GitHub 두 장을 같은 크기로 나란히 둡니다(1:1).
@@ -68,7 +68,7 @@ export const aboutCards = [
     icon: "resume",
     eyebrow: "Resume",
     title: "이력서 전문 보기",
-    desc: "핵심역량, 성장 과정, 프로젝트 4건의 과정과 결과를 한 페이지에 모았어요.",
+    desc: "핵심역량, 성장 과정, 프로젝트 4건의 과정과 결과를 한 페이지에 모았습니다.",
   },
   {
     href: "https://github.com/mick243",
@@ -76,7 +76,7 @@ export const aboutCards = [
     icon: "github",
     eyebrow: "GitHub",
     title: "코드 저장소 보기",
-    desc: "github.com/mick243에서 프로젝트 코드와 커밋 기록을 볼 수 있어요.",
+    desc: "github.com/mick243에서 프로젝트 코드와 커밋 기록을 볼 수 있습니다.",
   },
 ];
 
@@ -105,7 +105,7 @@ export const skillGroups = [
     key: "lib_infra_tools",
     icon: "cloud",
     title: "Library · Infra · Tool",
-    sub: "함께 다룬 기술",
+    sub: "도구 · 인프라",
     items: [
       "Styled-components",
       "Redux",
@@ -187,8 +187,8 @@ export const education = [
     period: "2026.07 ~ 2026.11",
     name: "AI Native Career Camp",
     desc: [
-      "프롬프트 설계, 반복 작업 템플릿화, MCP 스킬 사용 등 AI와 AX 활용 능력을 교육받고 실습했습니다",
-      "교육 내용을 바탕으로 프로젝트를 진행하며 활용 능력을 키웠습니다.",
+      "프롬프트 설계, 반복 작업 템플릿화, MCP 도구 사용을 배우고 실습했습니다.",
+      "배운 내용을 프로젝트에 적용했습니다.",
     ],
     tags: ["AI Native", "생산성"],
   },

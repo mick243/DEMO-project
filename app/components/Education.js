@@ -8,7 +8,7 @@ export default function Education() {
       <div className="container">
         <Reveal>
           <h2 className="section-title">교육</h2>
-          <p className="section-desc">개발 역량을 쌓은 교육 과정이에요.</p>
+          <p className="section-desc">개발 역량을 쌓은 교육 과정입니다.</p>
         </Reveal>
         <div className="timeline">
           {education.map((e, i) => (

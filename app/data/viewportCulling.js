@@ -15,8 +15,8 @@ export const viewportCulling = {
   slug: "arcade-finder",
   // 상세 페이지 성능 표의 href 와 같아야 그 표를 맨 위에 다시 싣습니다.
   path: "/projects/arcade-finder/viewport-culling",
-  eyebrow: "Deep dive",
-  title: "클라이언트 : 뷰포트 컬링 전후",
+  eyebrow: "깊이 보기",
+  title: "클라이언트: 뷰포트 컬링 전후",
   lede: "지도에 전국 오락실 1,449곳을 전부 마커(지도 위에 찍는 핀)로 올리던 것을, 지금 화면에 보이는 337곳만 그리게 바꿨습니다. 이런 방식을 뷰포트 컬링이라고 합니다. 무엇을 고쳤고 왜 그만큼 줄었는지 코드와 함께 정리했습니다.",
 
   meta: [
@@ -28,14 +28,14 @@ export const viewportCulling = {
 
   // 표 자체는 projects.js 의 perf[0].rows 를 그대로 다시 씁니다 (수치를 두 곳에 적지 않습니다).
   summaryNote:
-    "이 표의 수치는 DB에 묻는 질문(SQL)을 고쳐서 얻은 게 아닙니다. 이때 서버 쪽 쿼리는 한 줄도 건드리지 않았고, 브라우저가 이미 받아 둔 목록에서 무엇을 그릴지 고르는 조건 한 줄만 바꿨습니다. SQL을 고쳐서 얻은 수치는 아래 ‘939번 돌던 집계를 한 번으로 합친’ 절에 따로 적었습니다.",
+    "이 표의 수치는 서버 쿼리를 고쳐서 얻은 것이 아닙니다. 이때 서버 쪽 쿼리는 한 줄도 건드리지 않았고, 브라우저가 이미 받아 둔 목록에서 무엇을 그릴지 고르는 조건 한 줄만 바꿨습니다. SQL을 고쳐서 얻은 수치는 아래 ‘939번 돌던 집계를 한 번으로 합친’ 절에 따로 적었습니다.",
 
   // 용어 풀이(glossary)는 12-07 이 페이지에서 빼고 따로 PDF 로만 남겼습니다. 서버 페이지는 그대로 씁니다.
 
   sections: [
     {
       id: "records",
-      eyebrow: "01 Records",
+      eyebrow: "01 기록",
       title: "어디에 남아 있는 기록인가",
       desc: "표의 다섯 줄은 전부 한 장의 작업 메모에서 나왔습니다.",
       blocks: [
@@ -70,13 +70,13 @@ export const viewportCulling = {
 
     {
       id: "predicate",
-      eyebrow: "02 The predicate",
-      title: "실제로 바뀐 ‘조건’은 한 줄입니다",
-      desc: "SQL로 비유하면 WHERE 절(조건)을 DB가 아니라 화면에 그리기 바로 앞에 붙인 셈입니다. 데이터는 여전히 전국 것을 다 받아 메모리에 들고 있고, 조건은 그리기 직전에만 걸립니다.",
+      eyebrow: "02 조건",
+      title: "바뀐 것은 그릴 대상을 고르는 조건 한 줄입니다",
+      desc: "SQL의 WHERE 절처럼, 조건을 화면에 그리기 바로 앞에서 겁니다. 데이터는 여전히 전국 것을 다 받아 메모리에 들고 있고, 조건은 그리기 직전에만 걸립니다.",
       blocks: [
         {
           kind: "code",
-          caption: "components/NaverMap.tsx : 그릴 것을 고르는 조건",
+          caption: "components/NaverMap.tsx: 그릴 것을 고르는 조건",
           code: `const CULL_MARGIN = 0.2;
 
 /** 지금 보이는 범위 + 여백. 'idle' 로 지도가 멈춘 뒤에 읽는다 */
@@ -100,9 +100,9 @@ const inView = useMemo(() => {
         {
           kind: "list",
           items: [
-            "CULL_MARGIN 0.2 : 화면 가장자리에 두는 여유(히스테리시스)입니다. 이름표가 점 오른쪽으로 뻗기 때문에 점이 화면 밖으로 1px 나간 곳도 이름표는 보여야 합니다. 경계에 걸친 마커가 붙었다 떨어졌다 하는 것도 이 여백이 막아 줍니다.",
-            "idle : 지도 움직임이 멈춘 뒤에 한 번 오는 신호입니다. 화면 한 장을 그리는 데 허락된 시간(프레임 예산) 안에서는 일하지 않으려고 이 신호를 골랐습니다. 보이는 범위가 바뀔 때마다 오는 신호(bounds_changed)를 쓰면 지도를 끌어 옮기는 동안 프레임마다 마커를 다시 맞춰야 합니다.",
-            "a.id === selectedId : 선택한 오락실은 화면 밖이어도 그리는 예외입니다. 목록에서 먼 곳을 누르면 지도가 옮겨 가는데, 그 사이 한 프레임 마커가 없으면 선택 표시가 깜빡입니다.",
+            "CULL_MARGIN 0.2: 화면 가장자리에 두는 여유(히스테리시스)입니다. 이름표가 점 오른쪽으로 뻗기 때문에 점이 화면 밖으로 1px 나간 곳도 이름표는 보여야 합니다. 경계에 걸친 마커가 붙었다 떨어졌다 하는 것도 이 여백이 막아 줍니다.",
+            "idle: 지도 움직임이 멈춘 뒤에 한 번 오는 신호입니다. 화면 한 장을 그리는 데 허락된 시간(프레임 예산) 안에서는 일하지 않으려고 이 신호를 골랐습니다. 보이는 범위가 바뀔 때마다 오는 신호(bounds_changed)를 쓰면 지도를 끌어 옮기는 동안 프레임마다 마커를 다시 맞춰야 합니다.",
+            "a.id === selectedId: 선택한 오락실은 화면 밖이어도 그리는 예외입니다. 목록에서 먼 곳을 누르면 지도가 옮겨 가는데, 그 사이 한 프레임 마커가 없으면 선택 표시가 깜빡입니다.",
           ],
         },
         {
@@ -114,13 +114,13 @@ const inView = useMemo(() => {
 
     {
       id: "loop",
-      eyebrow: "03 Before / After",
+      eyebrow: "03 전후 비교",
       title: "마커 동기화 루프",
       desc: "마커를 지도에 맞추는 코드(React의 useEffect)에서 네 가지가 한꺼번에 바뀌었습니다. 훑는 대상, 마커를 없애는 방식, 바뀌었는지 판단하는 방식, 마커를 만드는 방식입니다.",
       blocks: [
         {
           kind: "code",
-          caption: "이전 : 받은 것을 전부 그린다",
+          caption: "이전: 받은 것을 전부 그린다",
           code: `useEffect(() => {
   const markers = markersRef.current;
   const nextIds = new Set(arcades.map((a) => a.id));   // ← 전국 1,449곳
@@ -155,7 +155,7 @@ const inView = useMemo(() => {
         },
         {
           kind: "code",
-          caption: "이후 : 화면 안의 것만, 떼지 않고, 바뀐 것만",
+          caption: "이후: 화면 안의 것만, 떼지 않고, 바뀐 것만",
           code: `useEffect(() => {
   const perfT0 = performance.now();                     // 계측 (lib/map-perf.ts)
   const perfDraw0 = drawTally.n;
@@ -224,13 +224,13 @@ const inView = useMemo(() => {
 
     {
       id: "overlay",
-      eyebrow: "04 Overlay",
+      eyebrow: "04 오버레이",
       title: "기본 Marker를 버리고 오버레이를 직접 만들었습니다",
       desc: "네이버 지도의 기본 마커(naver.maps.Marker)는 left/top으로 위치를 잡아서, 지도를 옮기거나 확대할 때마다 브라우저가 화면 배치를 다시 계산합니다(리플로우). OverlayView를 바탕으로 마커를 직접 만들어 위치를 transform으로 옮기게 바꿨고, 강제 동기 레이아웃(배치를 그 자리에서 다시 계산하느라 걸린 시간)이 6,445 → 2,397ms로 줄어든 것도 이 구조 덕분입니다.",
       blocks: [
         {
           kind: "code",
-          caption: "components/NaverMap.tsx : draw, hide, reuse",
+          caption: "components/NaverMap.tsx: draw, hide, reuse",
           code: `draw() {
   if (!this.getMap() || this.isHidden) return;
   drawTally.n += 1;                                     // 계측 카운터
@@ -258,7 +258,7 @@ reuse(o) {                            // 숨겨 둔 것을 다른 오락실로 �
           kind: "list",
           items: [
             "클릭 같은 동작을 받는 장치(리스너)는 마커가 지도에 붙을 때(onAdd) 한 번만 답니다. onClick은 갈아 끼울 수 있어서(reuse) 핸들러가 그때그때 최신 값을 읽습니다. 재활용할 때마다 리스너를 떼고 다시 달면 그만큼 비용이 듭니다.",
-            "will-change: transform은 ‘이 요소는 곧 움직인다’고 브라우저에 미리 알려 별도 층으로 올려 두게 하는 설정이고, 기본값은 false 입니다. 337개를 전부 올려 보니 오히려 손해였습니다. 좌표가 계속 바뀌는 ‘내 위치’ 마커만 true로 둡니다.",
+            "will-change: transform은 ‘이 요소는 곧 움직인다’고 브라우저에 미리 알려 별도 층으로 올려 두게 하는 설정이고, 기본값은 false입니다. 337개를 전부 올려 보니 오히려 손해였습니다. 좌표가 계속 바뀌는 ‘내 위치’ 마커만 true로 둡니다.",
             "앵커(마커의 어느 지점을 좌표에 맞출지)를 Point(12, 34)에서 Point(0, 0)으로 바꿨습니다. 순위 뱃지나 알약(둥근 이름표)이 있느냐에 따라 점 앞에 붙는 것이 달라져 JS 상수로는 맞출 수 없어서, 위치를 되미는 보정을 CSS로 넘겼습니다.",
           ],
         },
@@ -267,7 +267,7 @@ reuse(o) {                            // 숨겨 둔 것을 다른 오락실로 �
 
     {
       id: "sidebar",
-      eyebrow: "05 Consistency",
+      eyebrow: "05 목록과 지도",
       title: "사이드바도 같은 조건을 쓰게 했습니다",
       desc: "지도만 자르면 “지도엔 없는데 목록엔 있는” 줄이 생깁니다. 목록도 같은 inBox를 쓰게 했습니다.",
       blocks: [
@@ -296,9 +296,9 @@ const offscreen = inRadius.length - inViewport.length;   // "화면 안 N곳 중
 
     {
       id: "theory",
-      eyebrow: "06 Theory",
+      eyebrow: "06 계산",
       title: "왜 이만큼 줄었나",
-      desc: "비용은 ‘받은 행 수’가 아니라 ‘그린 노드 수’(화면 부품의 개수)에 비례합니다.",
+      desc: "받은 행은 1,449개 그대로였고, 비용은 그린 노드 수(337개)에 따라 줄었습니다.",
       blocks: [
         {
           kind: "table",
@@ -311,15 +311,15 @@ const offscreen = inRadius.length - inViewport.length;   // "화면 안 N곳 중
         },
         {
           kind: "text",
-          text: "데이터를 들고 있는 비용은 그리는 비용의 1/39 입니다. 그래서 줄일 곳은 “무엇을 받는가”가 아니라 “무엇을 그리는가”였습니다. 서울 zoom 12에서 남은 마커는 337개이고, 나머지 1,112개는 아예 만들어지지 않았습니다. 표의 다섯 줄이 모두 이 1,112에서 나옵니다.",
+          text: "데이터를 들고 있는 비용은 그리는 비용의 1/39입니다. 그래서 이번에는 그리는 양을 줄였습니다. 서울 zoom 12에서 남은 마커는 337개이고, 나머지 1,112개는 아예 만들어지지 않았습니다. 표의 다섯 줄이 모두 이 1,112에서 나옵니다.",
         },
         {
           kind: "list",
           items: [
-            "DOM 7,462 → 1,902 : 1,112 × 5노드 = 5,560 감소로 정확히 맞습니다.",
-            "힙 23.68 → 14.32MB : 1,112 × 8.6KB ≈ 9.36MB 감소로 맞습니다.",
-            "초기 동기화 622 → 156ms : 마커를 만드는 반복은 개수에 비례해 시간이 늘고(O(N)), 한 번에 이어서 도는 작업이라 그동안 화면이 멈춥니다(블로킹). 4.0배 줄어, 마커 개수가 줄어든 비율(4.3배)과 거의 같습니다. 622ms는 1초에 60장을 그리는 화면(60fps)에서 37장을 그릴 시간을 통째로 쓴 셈입니다.",
-            "draw() 1,449회 → 337회 : OverlayView.draw()는 마커마다 위도와 경도를 화면 위의 픽셀 위치로 바꿉니다(투영). 호출 수가 곧 마커 수라 −77%가 그대로 나옵니다.",
+            "DOM 7,462 → 1,902: 1,112 × 5노드 = 5,560 감소로 정확히 맞습니다.",
+            "힙 23.68 → 14.32MB: 1,112 × 8.6KB ≈ 9.36MB 감소로 맞습니다.",
+            "초기 동기화 622 → 156ms: 마커를 만드는 반복은 개수에 비례해 시간이 늘고(O(N)), 한 번에 이어서 도는 작업이라 그동안 화면이 멈춥니다(블로킹). 4.0배 줄어, 마커 개수가 줄어든 비율(4.3배)과 거의 같습니다. 622ms는 1초에 60장을 그리는 화면(60fps)에서 37장을 그릴 시간을 통째로 쓴 셈입니다.",
+            "draw() 1,449회 → 337회: OverlayView.draw()는 마커마다 위도와 경도를 화면 위의 픽셀 위치로 바꿉니다(투영). 호출 수가 곧 마커 수라 −77%가 그대로 나옵니다.",
           ],
         },
         {
@@ -331,9 +331,9 @@ const offscreen = inRadius.length - inViewport.length;   // "화면 안 N곳 중
 
     {
       id: "tradeoff",
-      eyebrow: "07 Trade-off",
+      eyebrow: "07 새로 든 비용",
       title: "컬링이 새로 만든 비용",
-      desc: "컬링은 처음에 한 번 크게 들던 비용을 지도를 움직일 때마다 조금씩 드는 비용으로 바꾸는 거래입니다. 보이는 범위가 바뀔 때마다 마커를 붙이고 떼는 일이 새로 생깁니다.",
+      desc: "컬링은 처음 드는 비용을 지도를 움직일 때마다 나눠 내는 방식입니다. 보이는 범위가 바뀔 때마다 마커를 붙이고 떼는 일이 새로 생깁니다.",
       blocks: [
         {
           kind: "table",
@@ -350,8 +350,8 @@ const offscreen = inRadius.length - inViewport.length;   // "화면 안 N곳 중
         {
           kind: "list",
           items: [
-            "마커 풀링(마커를 버리지 않고 모아 두었다가 다시 쓰는 방식) : 지도에서 마커를 떼어 내는 setMap(null)이 개당 1.66ms 라서, 142개를 떼면 236ms 동안 화면이 멈춥니다. 떼지 않고 숨겨 모아 뒀다가 갈아 끼우면 1ms 면 됩니다. 풀 상한 200은 화면 하나에 들어가는 분량입니다.",
-            "2단계 비교(셰이프 디핑, 이전과 달라진 것만 골라 고치는 방식) : 목록을 다시 받으면 1,449개가 전부 새 객체가 되지만 내용은 대개 그대로입니다. ‘같은 객체인가’만 보면 화면에 붙은 마커 전부의 내부 HTML을 괜히 다시 씁니다(실측 200ms). ‘내용이 같은가’까지 보는 단계를 더하자 동기화가 64.6 → 30.8ms, draw()가 474 → 7회로 줄었습니다.",
+            "마커 풀링(마커를 버리지 않고 모아 두었다가 다시 쓰는 방식): 지도에서 마커를 떼어 내는 setMap(null)이 개당 1.66ms라서, 142개를 떼면 236ms 동안 화면이 멈춥니다. 떼지 않고 숨겨 모아 뒀다가 갈아 끼우면 1ms면 됩니다. 풀 상한 200은 화면 하나에 들어가는 분량입니다.",
+            "2단계 비교(셰이프 디핑, 이전과 달라진 것만 골라 고치는 방식): 목록을 다시 받으면 1,449개가 전부 새 객체가 되지만 내용은 대개 그대로입니다. ‘같은 객체인가’만 보면 화면에 붙은 마커 전부의 내부 HTML을 괜히 다시 씁니다(실측 200ms). ‘내용이 같은가’까지 보는 단계를 더하자 동기화가 64.6 → 30.8ms, draw()가 474 → 7회로 줄었습니다.",
             "이 작업은 idle 신호 때만 돌기 때문에 지도를 끌어 옮기는 동안의 프레임에는 끼어들지 않습니다. 처음 화면이 622ms 멈추던 것을 없앤 대가로는 남는 거래라고 봤습니다.",
           ],
         },
@@ -360,13 +360,13 @@ const offscreen = inRadius.length - inViewport.length;   // "화면 안 N곳 중
 
     {
       id: "measure",
-      eyebrow: "08 Method",
+      eyebrow: "08 측정 방법",
       title: "같은 화면에서 컬링을 측정했습니다",
       desc: "성능 기록(프로파일러) 두 개를 나란히 놓고 비교하지 않았습니다. 지도 위치와 줌, 그사이 브라우저 상태가 달라서 같은 조건이었는지 알 수 없기 때문입니다.",
       blocks: [
         {
           kind: "code",
-          caption: "lib/map-perf.ts : 컬링을 런타임에 끄는 스위치",
+          caption: "lib/map-perf.ts: 컬링을 런타임에 끄는 스위치",
           code: `let cullingOff = false;
 
 export function setCullingOff(next) {
@@ -387,13 +387,13 @@ export function useCullingOff() {
 
     {
       id: "sql",
-      eyebrow: "09 Server",
+      eyebrow: "09 서버 집계",
       title: "939번 돌던 집계를 한 번으로 합쳐 p95를 130 → 70ms로 줄였습니다",
       desc: "오락실마다 한 번씩, 939번 다시 돌던 보유 기종 집계를 CTE 두 개로 한 번만 하게 바꿨습니다. 한 번 조회에 읽는 양이 44,042버퍼에서 163버퍼로 줄었고, 부하를 건 상태의 p95는 130.0ms에서 70.1ms가 됐습니다. 위 표와는 관계없는 서버 작업이라 수치도 따로 냈습니다(2026.09.11).",
       blocks: [
         {
           kind: "code",
-          caption: "이전 : 상관 서브쿼리 (loops=939, 전체 버퍼의 98%)",
+          caption: "이전: 상관 서브쿼리 (loops=939, 전체 버퍼의 98%)",
           lang: "sql",
           code: `SELECT b.*, COALESCE((
   SELECT json_agg(json_build_object(… , 'cabinets', cab.cabinets, …))
@@ -413,7 +413,7 @@ FROM base b`,
         },
         {
           kind: "code",
-          caption: "이후 : 집계를 미리 한 번만 해 두는 CTE 두 개(쿼리 안의 임시 결과표)",
+          caption: "이후: 집계를 미리 한 번만 해 두는 CTE 두 개(쿼리 안의 임시 결과표)",
           lang: "sql",
           code: `cab_agg AS (
   SELECT c.arcade_id, c.machine_id, COUNT(c.id)::int AS cabinet_count, json_agg(…) AS cabinets
@@ -442,7 +442,7 @@ LEFT JOIN mach_agg ma ON ma.arcade_id = b.id`,
         },
         {
           kind: "text",
-          text: "이전 코드는 보유 기종을 세는 계산을 SELECT 목록 안의 상관 서브쿼리(바깥 쿼리의 행마다 다시 도는 안쪽 쿼리)로 했고, 마지막 줄이 WHERE am.arcade_id = b.id 였습니다. 그래서 오락실마다 한 번씩, 939회 돌았습니다. 게다가 그 안의 machine_live와 cabinet_condition은 제보 테이블 전체를 집계하는 뷰(저장해 둔 조회 규칙)라서 전체 집계가 939번 다시 계산됐습니다. 이후 코드는 이 집계를 CTE 두 개에서 한 번만 합니다.",
+          text: "이전 코드는 보유 기종을 세는 계산을 SELECT 목록 안의 상관 서브쿼리(바깥 쿼리의 행마다 다시 도는 안쪽 쿼리)로 했고, 마지막 줄이 WHERE am.arcade_id = b.id였습니다. 그래서 오락실마다 한 번씩, 939회 돌았습니다. 게다가 그 안의 machine_live와 cabinet_condition은 제보 테이블 전체를 집계하는 뷰(저장해 둔 조회 규칙)라서 전체 집계가 939번 다시 계산됐습니다. 이후 코드는 이 집계를 CTE 두 개에서 한 번만 합니다.",
         },
         {
           kind: "table",
@@ -459,7 +459,7 @@ LEFT JOIN mach_agg ma ON ma.arcade_id = b.id`,
         },
         {
           kind: "code",
-          caption: "lib/arcades.ts : 필터 위치를 당기고, 정렬에 타이브레이커를 박았습니다",
+          caption: "lib/arcades.ts: 필터 위치를 당기고, 정렬에 타이브레이커를 박았습니다",
           lang: "sql",
           diff: true,
           code: `  WITH scored AS (            -- 이름 검색 · 기종 AND 필터 · haversine 거리
@@ -491,7 +491,7 @@ LEFT JOIN mach_agg ma ON ma.arcade_id = b.id`,
 
     {
       id: "wrap",
-      eyebrow: "10 Wrap-up",
+      eyebrow: "10 정리",
       title: "정리",
       desc: "",
       blocks: [
@@ -512,7 +512,6 @@ LEFT JOIN mach_agg ma ON ma.arcade_id = b.id`,
         },
         {
           kind: "text",
-          text: "두 작업의 원리는 같습니다. 하나씩 여러 번 하던 일을 한 번에 하거나, 대상을 먼저 줄였습니다. 컬링은 1,449개를 그리던 것을 337개로 줄였고, CTE는 939번 하던 집계를 한 번으로 합쳤습니다.",
         },
       ],
     },

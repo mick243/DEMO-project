@@ -178,7 +178,7 @@ export default function Projects() {
         <Reveal>
           <h2 className="section-title">진행한 프로젝트</h2>
           <p className="section-desc">
-            목록을 누르거나 스크롤해서 한 장씩 넘겨 보세요. 카드를 누르면 만든 과정과 바뀐 숫자를 자세히 볼 수 있어요.
+            목록을 누르거나 스크롤하면 한 장씩 넘어갑니다. 카드를 누르면 만든 과정과 바뀐 숫자를 자세히 볼 수 있습니다.
           </p>
         </Reveal>
 

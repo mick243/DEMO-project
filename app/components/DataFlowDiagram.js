@@ -251,13 +251,13 @@ export default function DataFlowDiagram({ flow, id }) {
 
   return (
     <figure className="df dfd">
-      <p className="dfd-hint">옆으로 밀면 흐름도 전체를 볼 수 있어요.</p>
+      <p className="dfd-hint">옆으로 밀면 흐름도 전체를 볼 수 있습니다.</p>
       <div className="dfd-scroll">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           className="dfd-svg"
           role="img"
-          aria-label={`데이터 흐름도. 구성 요소 ${Object.keys(nodes).length}개, 흐름 ${edges.length}개. 같은 내용을 목록 보기에서 글로 읽을 수 있어요.`}
+          aria-label={`데이터 흐름도. 구성 요소 ${Object.keys(nodes).length}개, 흐름 ${edges.length}개. 같은 내용을 목록 보기에서 글로 읽을 수 있습니다.`}
         >
           <defs>
             <marker id={markerId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
