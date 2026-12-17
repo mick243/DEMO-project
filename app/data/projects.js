@@ -1037,7 +1037,7 @@ export const projects = [
         caption: "홈 한 화면에 아이 카드와 다음 접종까지 남은 날, 즐겨찾기 수, 커뮤니티 최신 글을 모았습니다.",
         tech: [
           { text: "접종 D-day는 화면에서 셉니다. 날짜만 있는 값을 보는 사람의 자정 기준으로 읽도록 고쳐, 시간대 때문에 하루 어긋나던 것을 막았습니다.", code: ["const target = new Date(date);","const target = parseServerTime(date);"] },
-          { text: "‘오후 2시 반 예약’처럼 시각도 적을 수 있게, 날짜 칸은 그대로 두고 시각 칸을 따로 더했습니다.", code: "ADD COLUMN `due_time` time NULL DEFAULT NULL … AFTER `due_date`" },
+          { text: "‘14시 30분 예약’처럼 시각도 적을 수 있게, 날짜 칸은 그대로 두고 시각 칸을 따로 더했습니다.", code: "ADD COLUMN `due_time` time NULL DEFAULT NULL … AFTER `due_date`" },
           { text: "로그인하지 않아도 검색으로 가는 버튼은 그대로 두고, 반려동물 카드 자리에만 로그인 안내를 띄웁니다. 병원 찾기는 계정 없이도 되는 일이라서입니다.", code: "<SearchBt type=\"button\" onClick={() => navigate('/search')}>" },
         ],
       },
@@ -1589,7 +1589,7 @@ export const projects = [
         tech: [
           { text: "길이를 말하지 않으면 1시간으로 잡고, 이제는 그렇게 했다고 답에 적습니다.", code: ["minutes: slots.minutes ?? defaultMinutes,","const lengthNote = slots.minutes ? '' : ` · 길이를 말하지 않아 …으로 봤어요…`;"] },
           { text: "읽은 조건을 칩으로 보여 주고, 칩을 고치면 새 창을 띄우지 않고 그 자리에서 다시 찾습니다.", code: ["actions.show({ title: '회의실 후보', cards: res.cards });","if (onResults) onResults(res.cards);"] },
-          { text: "‘3시 90분’의 90분은 길이로 읽고, 오전, 오후가 없는 ‘7시’는 되묻도록 규칙을 고쳤습니다.", code: ["text.match(/(오전|오후)?\\s*(\\d{1,2})\\s*시\\s*(반|(\\d{1,2})\\s*분)?/)","const rest = text.replace(/\\d{1,2}\\s*시(?!간)\\s*(?:반|[0-5]?\\d\\s*분)?/g, ' ');"] },
+          { text: "‘3시 90분’의 90분은 길이로 읽고, 7시인지 19시인지 알 수 없는 ‘7시’는 되묻도록 규칙을 고쳤습니다.", code: ["text.match(/(오전|오후)?\\s*(\\d{1,2})\\s*시\\s*(반|(\\d{1,2})\\s*분)?/)","const rest = text.replace(/\\d{1,2}\\s*시(?!간)\\s*(?:반|[0-5]?\\d\\s*분)?/g, ' ');"] },
         ],
       },
       {
