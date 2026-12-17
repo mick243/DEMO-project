@@ -370,7 +370,7 @@ export default function ProjectDetail({ params }) {
                   id="timeline"
                   eyebrow="Worklog"
                   title="작업 기록"
-                  desc={`저장소 커밋 로그를 날짜순으로 묶었습니다. ${project.timeline.length}단계 · ${commitCount}개 항목.`}
+                  desc={`저장소 커밋 로그를 날짜순으로 묶었습니다. ${project.timeline.length}단계, ${commitCount}개 항목.`}
                 />
                 <ol className="tl">
                   {project.timeline.map((ph, i) => (

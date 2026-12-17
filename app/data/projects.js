@@ -190,7 +190,7 @@ export const projects = [
     },
     perf: [
       {
-        title: "클라이언트: 뷰포트 컬링 전후",
+        title: "클라이언트 : 뷰포트 컬링 전후",
         // 제목을 누르면 딥다이브로 갑니다 (app/projects/arcade-finder/viewport-culling).
         // badge 는 제목 옆에 붙어 "눌러 볼 것이 있다" 를 알립니다.
         href: "/projects/arcade-finder/viewport-culling",
@@ -202,10 +202,10 @@ export const projects = [
           { what: "JS 힙", sub: "Heap snapshot", was: "23.68 MB", now: "14.32 MB", delta: "−40%" },
           { what: "DOM 노드", sub: "지도 영역", was: "7,462", now: "1,902", delta: "−75%" },
         ],
-        extra: "지도 라벨을 상시 렌더에서 호버 · 클릭 시 렌더로 바꾼 것만으로 Layout −14%, Recalculate Style −20%.",
+        extra: "지도 라벨을 상시 렌더에서 호버, 클릭 시 렌더로 바꾼 것만으로 Layout −14%, Recalculate Style −20%.",
       },
       {
-        title: "서버: k6, 프로덕션 빌드",
+        title: "서버 : k6, 프로덕션 빌드",
         // 제목 옆 배지를 누르면 서버 작업 정리로 갑니다 (app/projects/arcade-finder/server).
         href: "/projects/arcade-finder/server",
         badge: "서버 작업 보기",
@@ -219,7 +219,7 @@ export const projects = [
           { what: "목표 부하 p95", sub: "1 → 2 프로세스, 풀 10", was: "159 ms", now: "99 ms", delta: "−38%" },
         ],
         extra:
-          "기준은 가입자 10,000 · DAU 3,000 → 평시 피크 3.4 req/s · 동시 54명입니다. 1프로세스가 목표의 20배(69.7 req/s)에서 실패 0% · p95 159ms 였고, 천장은 서버가 아니라 부하 생성기의 VU가 먼저 바닥나 찾지 못했습니다.",
+          "기준은 가입자 10,000, DAU 3,000 → 평시 피크 3.4 req/s, 동시 54명입니다. 1프로세스가 목표의 20배(69.7 req/s)에서 실패 0%, p95 159ms 였고, 천장은 서버가 아니라 부하 생성기의 VU가 먼저 바닥나 찾지 못했습니다.",
       },
     ],
 
@@ -743,31 +743,31 @@ export const projects = [
     // 영상은 모바일 화면이라 thumbnail(두 화면 나란히)과 모양이 달라, 영상 첫 화면을 따로 둡니다(videoPoster).
     video: "/projects/petmedisearch/demo.mp4",
     videoPoster: "/projects/petmedisearch/demo-poster.jpg",
-    cardSummary: "팀으로 만든 반려동물 병원 · 약국 찾기 앱을 2년 뒤 혼자 다시 만든 프로젝트",
+    cardSummary: "팀으로 만든 반려동물 병원, 약국 찾기 앱을 2년 뒤 혼자 다시 만든 프로젝트",
     // 세로로 긴 모바일 화면을 상세 상단에 그대로 쓰면 히어로가 3천 픽셀이 됩니다.
     // 실제 화면 두 장을 16:10 으로 세워 둔 같은 이미지를 씁니다.
     hero: "/projects/petmedisearch/thumb.jpg",
     galleryPortrait: true,
     tags: ["React", "TypeScript", "Vite", "Express", "Prisma", "MySQL", "k6", "Kakao Map"],
     type: "개인 프로젝트 (1인 재작성)",
-    role: "기획 재정리 · 프론트엔드 · 백엔드 · 데이터 수집 · 성능 측정",
+    role: "기획 재정리, 프론트엔드, 백엔드, 데이터 수집, 성능 측정",
     summary:
-      "2024년 부트캠프에서 4인 팀으로 만든 반려동물 병원·약국 찾기 앱을 2년 뒤 혼자 처음부터 다시 만들었습니다. 같은 기능을 다시 쓰는 것이 목적이 아니라, 당시 시간에 쫓겨 넘어갔던 문제들을 직접 측정하고 끝까지 고쳐 보는 게 목적이었습니다. 이후 서버를 TypeScript로 옮기고 DB 접근을 Prisma로 바꿨는데, API 응답 82단계를 먼저 고정해 두고 응답이 그대로인지 확인하며 옮겼습니다.",
+      "2024년 부트캠프에서 4인 팀으로 만든 반려동물 병원, 약국 찾기 앱을 2년 뒤 혼자 처음부터 다시 만들었습니다. 같은 기능을 다시 쓰는 것이 목적이 아니라, 당시 시간에 쫓겨 넘어갔던 문제들을 직접 측정하고 끝까지 고쳐 보는 게 목적이었습니다. 이후 서버를 TypeScript로 옮기고 DB 접근을 Prisma로 바꿨는데, API 응답 82단계를 먼저 고정해 두고 응답이 그대로인지 확인하며 옮겼습니다.",
     links: [
       { label: "GitHub 저장소", href: "https://github.com/mick243/PetMediSearch-rebuild" },
       { label: "2024년 팀 프로젝트 원본", href: "https://github.com/mick243/PetMediSearch" },
     ],
 
     focus: {
-      title: "가입자 1만 · 글 2만 규모를 먼저 정하고, 고친 것은 화면에서 다시 확인했습니다",
-      body: "2024년에는 느린 화면을 ‘데이터가 적어서 그렇다’며 넘겼습니다. 이번에는 이 기준을 프로젝트 원칙으로 정하고, 실제 규모(가입자 1만 · 글 2만)의 데이터를 깔아 측정해서 나온 것만 고쳤습니다.",
+      title: "가입자 1만, 글 2만 규모를 먼저 정하고, 고친 것은 화면에서 다시 확인했습니다",
+      body: "2024년에는 느린 화면을 ‘데이터가 적어서 그렇다’며 넘겼습니다. 이번에는 이 기준을 프로젝트 원칙으로 정하고, 실제 규모(가입자 1만, 글 2만)의 데이터를 깔아 측정해서 나온 것만 고쳤습니다.",
     },
     ui: {
       libs: [
         { name: "styled-components", use: "화면 스타일 (컴포넌트 단위)" },
-        { name: "react-kakao-maps-sdk", use: "지도 · 마커 · 클러스터" },
-        { name: "React Quill", use: "글 작성 · 수정 편집기" },
-        { name: "Redux Toolkit", use: "검색 결과 · 로그인 상태" },
+        { name: "react-kakao-maps-sdk", use: "지도, 마커, 클러스터" },
+        { name: "React Quill", use: "글 작성, 수정 편집기" },
+        { name: "Redux Toolkit", use: "검색 결과, 로그인 상태" },
         { name: "react-icons", use: "아이콘" },
       ],
     },
@@ -778,7 +778,7 @@ export const projects = [
         en: "Problem",
         label: "문제",
         title: "규모를 키우자 지도 응답 13MB, 홈 목록 30.7MB가 드러났습니다",
-        body: "2024년 부트캠프 4인 팀 프로젝트에서 제 몫은 248커밋 중 18커밋이었고, 느린 화면은 ‘데이터가 적어서 그렇다’며 넘겼습니다. 실제 규모(가입자 1만 · 글 2만)로 다시 측정해 보니 이런 문제가 있었습니다.",
+        body: "2024년 부트캠프 4인 팀 프로젝트에서 제 몫은 248커밋 중 18커밋이었고, 느린 화면은 ‘데이터가 적어서 그렇다’며 넘겼습니다. 실제 규모(가입자 1만, 글 2만)로 다시 측정해 보니 이런 문제가 있었습니다.",
         points: [
           "지도가 전국 시설을 한 번에 받아 응답 13MB, 마커 2만 개를 그렸습니다.",
           "홈은 글 3건만 보여 주는데 목록 API가 30.7MB를 내려보냈습니다.",
@@ -790,12 +790,12 @@ export const projects = [
         key: "A",
         en: "Analyze",
         label: "분석",
-        title: "가입자 1만 · 글 2만 복사본 DB에서 원인을 찾고 방법을 비교했습니다",
+        title: "가입자 1만, 글 2만 복사본 DB에서 원인을 찾고 방법을 비교했습니다",
         points: [
-          "측정 규모: 시드 100건에서는 느리지 않아 보여, 가입자 1만 · 글 2만 규모의 복사본 DB를 깔고 측정했습니다.",
-          "지도: 개수로 잘라 보내면 잘린 지역이 통째로 사라졌습니다. 그래서 화면 범위 안의 시설만 받고, 넓게 볼 때는 서버가 격자로 센 숫자만 보내는 방식을 골랐습니다.",
-          "목록: 페이지네이션도 서버 쪽 상한도 없었습니다. 후기 목록은 사진 대신 장수만 싣고, 사진은 펼친 글 것만 따로 받게 했습니다.",
-          "시각: MySQL이 UTC로 돌아 모든 시각이 9시간 어긋났습니다. 이름 있는 시간대(Asia/Seoul)는 표를 미리 적재해야 해서, 세션 시간대를 +09:00으로 고정하는 쪽을 골랐습니다.",
+          "측정 규모 : 시드 100건에서는 느리지 않아 보여, 가입자 1만, 글 2만 규모의 복사본 DB를 깔고 측정했습니다.",
+          "지도 : 개수로 잘라 보내면 잘린 지역이 통째로 사라졌습니다. 그래서 화면 범위 안의 시설만 받고, 넓게 볼 때는 서버가 격자로 센 숫자만 보내는 방식을 골랐습니다.",
+          "목록 : 페이지네이션도 서버 쪽 상한도 없었습니다. 후기 목록은 사진 대신 장수만 싣고, 사진은 펼친 글 것만 따로 받게 했습니다.",
+          "시각 : MySQL이 UTC로 돌아 모든 시각이 9시간 어긋났습니다. 이름 있는 시간대(Asia/Seoul)는 표를 미리 적재해야 해서, 세션 시간대를 +09:00으로 고정하는 쪽을 골랐습니다.",
         ],
       },
       {
@@ -804,10 +804,10 @@ export const projects = [
         label: "행동",
         title: "bcrypt 강도 12와 요청 제한은 그대로 두고 응답만 줄였습니다",
         points: [
-          "로그인: 부하 중 CPU의 74%를 로그인(전체 요청의 1.7%)이 썼지만, bcrypt 강도 12는 낮추면 무차별 대입이 쉬워져 그대로 두었습니다. 대신 동시 접속이 아니라 로그인 빈도를 용량의 기준으로 삼았습니다.",
-          "사진: 후기를 펼칠 때 요청이 한 번 늘어나는 대신, 목록 응답에서 사진을 뺐습니다.",
-          "지도 흔들림: 렌더마다 다시 나가던 조회를 끊고, 요청에 순번을 매겨 마지막 응답만 반영했습니다.",
-          "부하 시험: 요청 제한을 끄지 않고, 가상 사용자마다 다른 주소를 붙여 실제와 같은 조건에서 측정했습니다.",
+          "로그인 : 부하 중 CPU의 74%를 로그인(전체 요청의 1.7%)이 썼지만, bcrypt 강도 12는 낮추면 무차별 대입이 쉬워져 그대로 두었습니다. 대신 동시 접속이 아니라 로그인 빈도를 용량의 기준으로 삼았습니다.",
+          "사진 : 후기를 펼칠 때 요청이 한 번 늘어나는 대신, 목록 응답에서 사진을 뺐습니다.",
+          "지도 흔들림 : 렌더마다 다시 나가던 조회를 끊고, 요청에 순번을 매겨 마지막 응답만 반영했습니다.",
+          "부하 시험 : 요청 제한을 끄지 않고, 가상 사용자마다 다른 주소를 붙여 실제와 같은 조건에서 측정했습니다.",
         ],
       },
       {
@@ -829,29 +829,29 @@ export const projects = [
       desc: "지도 검색, 게시판, 소셜 로그인, 시설 데이터 적재 길을 나눠 그렸습니다. 번호는 다시 만들며 고친 자리입니다.",
       lanes: [
         { key: "client", label: "화면 (React)" },
-        { key: "server", label: "서버 (Express · Prisma)" },
-        { key: "store", label: "저장소 · 외부" },
+        { key: "server", label: "서버 (Express, Prisma)" },
+        { key: "store", label: "저장소, 외부" },
       ],
       nodes: {
-        map: { label: "지도 검색 화면", lane: "client", note: "지도가 멈추면 화면 범위 · 줌을 읽어 조회" },
-        board: { label: "게시판 · 홈", lane: "client", note: "page · limit 단위로 글 요청 (홈은 3건)" },
+        map: { label: "지도 검색 화면", lane: "client", note: "지도가 멈추면 화면 범위, 줌을 읽어 조회" },
+        board: { label: "게시판, 홈", lane: "client", note: "page, limit 단위로 글 요청 (홈은 3건)" },
         login: { label: "로그인 화면", lane: "client", note: "OAuth state 발급과 대조" },
-        store: { label: "Redux 스토어", lane: "client", kind: "store", note: "검색 결과 · 로그인 토큰" },
-        api: { label: "Express API", lane: "server", note: "/facilities · /facilities/clusters · /category · /auth" },
-        job: { label: "시설 적재 잡", lane: "server", note: "공공데이터 동기화 · 좌표 변환 · 주소 지오코딩" },
-        db: { label: "MySQL 8", lane: "store", note: "시설(lat · lng 인덱스) · 글 · 사용자" },
-        kakao: { label: "Kakao Map", lane: "store", kind: "entity", note: "지도 렌더링과 화면 범위 · 줌 레벨" },
-        oauth: { label: "소셜 로그인", lane: "store", kind: "entity", note: "카카오 · 네이버 · 구글" },
+        store: { label: "Redux 스토어", lane: "client", kind: "store", note: "검색 결과, 로그인 토큰" },
+        api: { label: "Express API", lane: "server", note: "/facilities, /facilities/clusters, /category, /auth" },
+        job: { label: "시설 적재 잡", lane: "server", note: "공공데이터 동기화, 좌표 변환, 주소 지오코딩" },
+        db: { label: "MySQL 8", lane: "store", note: "시설(lat, lng 인덱스), 글, 사용자" },
+        kakao: { label: "Kakao Map", lane: "store", kind: "entity", note: "지도 렌더링과 화면 범위, 줌 레벨" },
+        oauth: { label: "소셜 로그인", lane: "store", kind: "entity", note: "카카오, 네이버, 구글" },
       },
       paths: [
         { name: "지도 넓게", steps: ["map", "bbox + 정밀도", "api", "범위 조회 + 격자 GROUP BY", "db"] },
         { name: "지도 확대", steps: ["map", "bbox + limit", "api", "범위 안 시설만", "db"] },
-        { name: "결과 표시", steps: ["api", "격자 집계 · 시설 목록", "map", "검색 결과 저장", "store"] },
-        { name: "지도 그리기", steps: ["kakao", "지도 타일 · 화면 범위", "map"] },
-        { name: "게시판", steps: ["board", "category · page · limit", "api", "LIMIT / OFFSET + 총계", "db"] },
+        { name: "결과 표시", steps: ["api", "격자 집계, 시설 목록", "map", "검색 결과 저장", "store"] },
+        { name: "지도 그리기", steps: ["kakao", "지도 타일, 화면 범위", "map"] },
+        { name: "게시판", steps: ["board", "category, page, limit", "api", "LIMIT / OFFSET + 총계", "db"] },
         {
           name: "소셜 로그인",
-          steps: ["login", "인가 요청 + state", "oauth", "code + state(대조)", "login", "인가 code", "api", "소셜 ID 조회 · 가입", "db"],
+          steps: ["login", "인가 요청 + state", "oauth", "code + state(대조)", "login", "인가 code", "api", "소셜 ID 조회, 가입", "db"],
         },
         { name: "시설 적재", steps: ["job", "변경분 시설 + 좌표", "db"] },
       ],
@@ -859,7 +859,7 @@ export const projects = [
         { node: "map", text: "전국을 한 번에 받던 지도를 화면 범위 조회로 바꾸고, 넓게 볼 때는 서버가 격자로 묶어 보냄" },
         { node: "api", text: "게시글 목록을 페이지 단위로 바꿔 응답 30.7MB → 4.6KB(글 2만 건 시드)" },
         { node: "login", text: "저장된 값이 없어도 통과하던 state 검증을 거부하도록 고치고, 한 번 쓴 값은 지움(CSRF 방지)" },
-        { node: "db", text: "DB · 서버 · 연결의 시간대를 +09:00으로 맞춰 시각 9시간 오차를 바로잡음" },
+        { node: "db", text: "DB, 서버, 연결의 시간대를 +09:00으로 맞춰 시각 9시간 오차를 바로잡음" },
       ],
       note: "state 대조는 화면에서 합니다. 시설 적재 잡은 사람이 실행하거나 cron으로 돌립니다(주기 예시는 README).",
     },
@@ -868,7 +868,7 @@ export const projects = [
         title: "목록이 싣고 있던 것 (실제 규모 시드에서)",
         rows: [
           { what: "GET /category", sub: "전체를 주고 화면은 3건만 씀", was: "30.7 MB", now: "4.6 KB", delta: "−99.9%" },
-          { what: "시설 후기 목록", sub: "페이지네이션 없음 · 사진이 목록에", was: "14.4 MB", now: "725 B", delta: "−99.9%" },
+          { what: "시설 후기 목록", sub: "페이지네이션 없음, 사진이 목록에", was: "14.4 MB", now: "725 B", delta: "−99.9%" },
           { what: "전국 시설 검색", sub: "LIMIT 없음", was: "933 KB", now: "47.8 KB", delta: "−95%" },
           { what: "댓글 300건짜리 글", sub: "스레드 전체를 한 번에", was: "68,081 B", now: "1,363 B", delta: "−98%" },
           { what: "/mypage/reviews", sub: "사진 2장짜리 후기 1건 보유 계정", was: "214,370 B", now: "289 B", delta: "−99.9%" },
@@ -877,28 +877,28 @@ export const projects = [
           "전부 눈으로 보면 멀쩡한 화면이었습니다. 시드가 100건일 때는 어느 쪽도 느리지 않았고, 규모를 목표치로 올린 뒤에야 보였습니다.",
       },
       {
-        title: "0 → 200 VU 램프 (10분 36초 · 2026.09.15)",
+        title: "0 → 200 VU 램프 (10분 36초, 2026.09.15)",
         rows: [
           { what: "처리량", sub: "50 → 100 → 200 VU", was: "33.1 req/s", now: "129.5 req/s", delta: "선형" },
           { what: "전체 p95", sub: "요청 49,101건", was: "없음", now: "42 ms", delta: "실패 0" },
           { what: "요청당 CPU", sub: "버퍼 풀이 데워지며", was: "6.42 ms", now: "4.79 ms", delta: "−25%" },
-          { what: "가장 느린 화면", sub: "login · 예산 2,000ms", was: "없음", now: "340 ms", delta: "예산 안" },
+          { what: "가장 느린 화면", sub: "login, 예산 2,000ms", was: "없음", now: "340 ms", delta: "예산 안" },
           { what: "429 응답", sub: "X-Forwarded-For 분리 뒤", was: "측정 오염", now: "0 건", delta: "없음" },
         ],
         extra:
           "꺾이는 지점을 찾지 못했습니다. 200 VU는 이 서버의 한계가 아니라 그 한참 앞입니다. 대신 CPU의 74%를 로그인이 쓰고 있었습니다. 전체 요청의 1.7%(834건)가 CPU 318.5초 중 236초를 썼고, 이 기계에서 bcrypt cost 12는 283ms 입니다. 낮추면 무차별 대입이 그만큼 쉬워지므로 고칠 것이 아니라, 용량을 늘릴 때 볼 것이 동시 접속이 아니라 로그인 빈도라는 뜻으로 읽었습니다.",
       },
       {
-        title: "오늘 다시 측정한 것 (2026.09.22 · origin/main)",
+        title: "오늘 다시 측정한 것 (2026.09.22, origin/main)",
         rows: [
-          { what: "GET /facilities", sub: "limit 300 · 컬럼 10개", was: "16개 컬럼", now: "99,487 B", delta: "332 B/건" },
+          { what: "GET /facilities", sub: "limit 300, 컬럼 10개", was: "16개 컬럼", now: "99,487 B", delta: "332 B/건" },
           { what: "GET /facilities/clusters", sub: "서울 전역 한 화면", was: "없음", now: "1,221 B", delta: "13칸" },
           { what: "GET /mypage/reviews", sub: "images 대신 image_count", was: "없음", now: "612 B", delta: "2건" },
           { what: "GET /mypage/posts", sub: "content 없음", was: "없음", now: "326 B", delta: "3건" },
-          { what: "응답 압축", sub: "gzip · br 요청에도", was: "없음", now: "적용 안 됨", delta: "미해결" },
+          { what: "응답 압축", sub: "gzip, br 요청에도", was: "없음", now: "적용 안 됨", delta: "미해결" },
         ],
         extra:
-          "문서가 '고쳤다'고 적은 세 건은 실제로 그렇게 되어 있었습니다: /facilities 응답에 뺐다고 한 여섯 컬럼이 없고, 마이페이지 두 칸도 무거운 것을 싣지 않습니다. 대신 측정하면서 새로 하나를 찾았습니다. 압축 미들웨어가 아예 없어서 99,487B가 헤더 없이 그대로 나갑니다. 같은 응답을 gzip으로 묶으면 13,802B(−86%)입니다.",
+          "문서가 '고쳤다'고 적은 세 건은 실제로 그렇게 되어 있었습니다 : /facilities 응답에 뺐다고 한 여섯 컬럼이 없고, 마이페이지 두 칸도 무거운 것을 싣지 않습니다. 대신 측정하면서 새로 하나를 찾았습니다. 압축 미들웨어가 아예 없어서 99,487B가 헤더 없이 그대로 나갑니다. 같은 응답을 gzip으로 묶으면 13,802B(−86%)입니다.",
       },
     ],
 
@@ -1058,7 +1058,7 @@ export const projects = [
         tech: [
           { text: "업종을 바꾸면 고른 업종만 서버에 다시 묻습니다. 처음에는 숫자 풍선(집계)에 업종이 전해지지 않아 필터가 무시되고 있었습니다.", code: ["if (selectedCategory === 'onlyHospital') return place.type === '병원';","...(selectedCategory === 'onlyHospital' ? { type: '병원' } : …)"] },
           { text: "업종을 빠르게 바꾸면 먼저 보낸 응답이 늦게 와 새 결과를 덮어써 지도가 요동쳤습니다. 요청에 순번을 매겨 최신 응답만 반영합니다.", code: ["const cells = await fetchPlaceClusters({…}); setClusters(cells);","const seq = ++requestSeqRef.current; … if (seq !== …current) return;"] },
-          { text: "원본 데이터가 인허가 기록이라 폐업한 곳이 섞여 있어, 서버가 처음부터 빼고 보냅니다. 지금은 말소 · 휴업도 뺍니다.", code: ["if (onlyOpened && place.dtlstatenm !== '정상') { return false; }","AND (dtlstatenm IS NULL OR dtlstatenm <> '폐업')","HIDDEN_STATES = ['폐업', '말소', '휴업']"] },
+          { text: "원본 데이터가 인허가 기록이라 폐업한 곳이 섞여 있어, 서버가 처음부터 빼고 보냅니다. 지금은 말소, 휴업도 뺍니다.", code: ["if (onlyOpened && place.dtlstatenm !== '정상') { return false; }","AND (dtlstatenm IS NULL OR dtlstatenm <> '폐업')","HIDDEN_STATES = ['폐업', '말소', '휴업']"] },
         ],
       },
       {
@@ -1066,7 +1066,7 @@ export const projects = [
         anim: "/projects/petmedisearch/04-search.webp",
         caption: "지역 이름이나 지점 이름으로 검색하면 지도가 첫 번째 결과로 옮겨 갑니다.",
         tech: [
-          { text: "이름이 바뀐 광역 지역(세종특별자치시 · 강원특별자치도 등)을 옛 이름으로 쳐도 찾도록, 검색어를 실제 저장 표기로 넓혀 줍니다. ‘세종시’는 0건에서 132건이 됐습니다.", code: ["AND (bplcnm LIKE ? OR rdnwhladdr LIKE ? OR sitewhladdr LIKE ?)","REGION_ALIASES = { '세종시': '세종특별자치시', … }"] },
+          { text: "이름이 바뀐 광역 지역(세종특별자치시, 강원특별자치도 등)을 옛 이름으로 쳐도 찾도록, 검색어를 실제 저장 표기로 넓혀 줍니다. ‘세종시’는 0건에서 132건이 됐습니다.", code: ["AND (bplcnm LIKE ? OR rdnwhladdr LIKE ? OR sitewhladdr LIKE ?)","REGION_ALIASES = { '세종시': '세종특별자치시', … }"] },
           { text: "검색어를 낱말로 나눠 상호에 그대로 맞을수록 위로 올립니다. 검색 로직은 따로 떼어 테스트를 붙였습니다.", code: ["AND (bplcnm LIKE ? OR rdnwhladdr LIKE ? OR sitewhladdr LIKE ?)","(bplcnm LIKE ?) * 3 + (bplcnm LIKE ?) * 2 + (rdnwhladdr LIKE ?)"] },
         ],
       },
@@ -1124,9 +1124,9 @@ export const projects = [
       {
         src: "/projects/petmedisearch/10-vaccinations.jpg",
         anim: "/projects/petmedisearch/10-vaccinations.webp",
-        caption: "접종·검진 일정은 남은 날짜와 시각을 함께 보여 주고, 알림은 기기마다 따로 켭니다.",
+        caption: "접종, 검진 일정은 남은 날짜와 시각을 함께 보여 주고, 알림은 기기마다 따로 켭니다.",
         tech: [
-          { text: "알림은 서버가 3일 · 2일 · 1일 전에 한 번씩 웹 푸시로 보냅니다.", code: "const DEFAULT_DAYS = [3, 2, 1];" },
+          { text: "알림은 서버가 3일, 2일, 1일 전에 한 번씩 웹 푸시로 보냅니다.", code: "const DEFAULT_DAYS = [3, 2, 1];" },
           { text: "보낸 기록을 키로 막아, 작업이 겹쳐 돌아도 같은 일정 알림이 두 번 나가지 않습니다.", code: "INSERT IGNORE INTO vaccination_reminders (vaccination_id, days_before)" },
           { text: "구독은 기기마다 따로라서 알림 토글에 ‘이 기기로’라고 적었습니다.", code: "'이 기기로 3일·2일·1일 전에 알려드려요.'" },
         ],
@@ -1166,15 +1166,15 @@ export const projects = [
     troubles: [
       {
         title: "업종을 바꿀 때마다 지도가 요동침",
-        problem: "전체 · 병원 · 약국을 짧은 간격으로 바꿔 누르면 지도가 결과 사이를 튀어 다니며 크게 흔들렸습니다. 지도를 움직이지 않아도 조회가 계속 나갔습니다.",
+        problem: "전체, 병원, 약국을 짧은 간격으로 바꿔 누르면 지도가 결과 사이를 튀어 다니며 크게 흔들렸습니다. 지도를 움직이지 않아도 조회가 계속 나갔습니다.",
         cause: "원인이 넷이었습니다. 지도 SDK가 onCreate를 useLayoutEffect 의존성으로 부르는데 매 렌더 새 함수를 넘겨 첫 조회가 렌더마다 다시 나갔고, 결과가 바뀔 때마다 지도를 옮겨 다시 조회하는 순환이 생겼습니다. 늦게 온 응답이 마지막에 고른 업종의 화면을 덮었고, 클러스터 스타일 배열도 매 렌더 새로 만들어졌습니다.",
         fix: "첫 조회를 onCreate에서 빼고, 지도 이동은 '검색을 실행했다'는 신호에만 반응하게 했습니다. 요청에 순번을 매겨 최신 응답만 반영하고, 클러스터 스타일은 한 번만 만들게 했습니다.",
         result: "업종 6번 클릭에 나가던 조회 6번 → 0번, 클러스터 다시 그리기 18번 → 0번, 검색어 네 글자를 치는 동안의 조회 4번 → 0번.",
         visual: {
           type: "compare",
           rows: [
-            { label: "업종 6번 클릭 · 불필요한 조회", before: 6, after: 0, beforeText: "6번", afterText: "0번" },
-            { label: "업종 6번 클릭 · 클러스터 다시 그리기", before: 18, after: 0, beforeText: "18번", afterText: "0번" },
+            { label: "업종 6번 클릭, 불필요한 조회", before: 6, after: 0, beforeText: "6번", afterText: "0번" },
+            { label: "업종 6번 클릭, 클러스터 다시 그리기", before: 18, after: 0, beforeText: "18번", afterText: "0번" },
             { label: "검색어 4글자 입력 중 조회", before: 4, after: 0, beforeText: "4번", afterText: "0번" }
           ],
           note: "브라우저에서 지도 API 호출과 네트워크 요청을 가로채 횟수를 셌습니다."
@@ -1183,8 +1183,8 @@ export const projects = [
       {
         title: "글 3건을 보여 주려고 30.7MB를 받음",
         problem: "홈은 글 3건만 보여 주는데, 분류별 목록 API가 그 분류의 글을 전부 본문째 내려주고 있었습니다. 시드가 100건일 때는 느리지 않아 보이지 않았습니다.",
-        cause: "목록 API에 페이지네이션도 서버 쪽 상한도 없었습니다. 가입자 1만 · 글 2만 규모의 복사본 DB를 깔고 나서야 드러났습니다.",
-        fix: "page · limit을 붙이고 상한은 서버가 정하게 했습니다. 작성 시각만으로 정렬하면 초 단위 동점에서 같은 글이 두 번 나오거나 빠져서 동점 처리 키를 함께 넣었습니다.",
+        cause: "목록 API에 페이지네이션도 서버 쪽 상한도 없었습니다. 가입자 1만, 글 2만 규모의 복사본 DB를 깔고 나서야 드러났습니다.",
+        fix: "page, limit을 붙이고 상한은 서버가 정하게 했습니다. 작성 시각만으로 정렬하면 초 단위 동점에서 같은 글이 두 번 나오거나 빠져서 동점 처리 키를 함께 넣었습니다.",
         result: "30.7MB → 4.6KB. 같은 점검에서 시설 후기 목록 14.4MB → 725B, 댓글 300건짜리 글 68,081B → 1,363B.",
         visual: {
           type: "compare",
@@ -1211,7 +1211,7 @@ export const projects = [
               afterText: "1,363B"
             }
           ],
-          note: "가입자 1만 · 글 2만 규모 복사본 DB 기준입니다. 막대는 같은 줄 안에서만 비교합니다."
+          note: "가입자 1만, 글 2만 규모 복사본 DB 기준입니다. 막대는 같은 줄 안에서만 비교합니다."
         },
       },
       {
@@ -1224,7 +1224,7 @@ export const projects = [
           type: "flow",
           before: [
             "지운 번호 재사용",
-            "같은 주소 · 다른 그림",
+            "같은 주소, 다른 그림",
             "브라우저가 옛 사본"
           ],
           after: [
@@ -1268,7 +1268,7 @@ export const projects = [
             "모든 호출이 실패"
           ],
           after: [
-            "\"0\" · \"00\" 모두 성공",
+            "\"0\", \"00\" 모두 성공",
             "500건 배치 upsert",
             "시설 6,122 → 7,093건"
           ]
@@ -1278,8 +1278,8 @@ export const projects = [
     learned: [
       {
         kind: "learned",
-        title: "가입자 1만 · 글 2만 시드를 깔자 30.7MB 목록이 드러났습니다",
-        desc: "2024년에는 느린 화면을 보고도 규모 탓으로 넘겼습니다. 이번에는 가입자 1만 · DAU 2,000을 먼저 못박고 그 규모의 시드를 복사본 DB에 깔았습니다. 그러자 30.7MB를 내려주고 3건만 쓰는 목록, 사진이 실린 후기 목록, LIMIT이 없는 전국 검색이 한꺼번에 드러났습니다. 전부 100건일 때는 빠른 화면이었습니다.",
+        title: "가입자 1만, 글 2만 시드를 깔자 30.7MB 목록이 드러났습니다",
+        desc: "2024년에는 느린 화면을 보고도 규모 탓으로 넘겼습니다. 이번에는 가입자 1만, DAU 2,000을 먼저 못박고 그 규모의 시드를 복사본 DB에 깔았습니다. 그러자 30.7MB를 내려주고 3건만 쓰는 목록, 사진이 실린 후기 목록, LIMIT이 없는 전국 검색이 한꺼번에 드러났습니다. 전부 100건일 때는 빠른 화면이었습니다.",
       },
       {
         kind: "learned",
@@ -1309,12 +1309,12 @@ export const projects = [
       {
         kind: "open",
         title: "화면 쪽 테스트가 거의 없습니다",
-        desc: "서버 테스트는 128건 중 127건이 통과합니다(1건은 DB가 있어야 해서 건너뜀). 화면은 Vitest 74건이 있지만 전부 유틸 함수 테스트입니다. 지도·검색처럼 상태가 서로를 덮어쓰기 쉬운 자리가 정작 테스트 없이 남아 있습니다.",
+        desc: "서버 테스트는 128건 중 127건이 통과합니다(1건은 DB가 있어야 해서 건너뜀). 화면은 Vitest 74건이 있지만 전부 유틸 함수 테스트입니다. 지도, 검색처럼 상태가 서로를 덮어쓰기 쉬운 자리가 정작 테스트 없이 남아 있습니다.",
       },
       {
         kind: "open",
         title: "시설 데이터가 서울에 한정돼 있습니다",
-        desc: "오늘 공공데이터포털에서 다시 받아 보니 서울 25개 자치구 7,120곳(병원 2,238 · 약국 4,882)이고, 좌표가 붙은 곳은 6,649입니다. README는 전국 31,493건이라고 적고 있는데 지금 저장소의 수집 명령이 도는 범위는 서울입니다. README와 달리 실제 DB 기준으로는 서울 지역만 적재된 상태입니다.",
+        desc: "오늘 공공데이터포털에서 다시 받아 보니 서울 25개 자치구 7,120곳(병원 2,238, 약국 4,882)이고, 좌표가 붙은 곳은 6,649입니다. README는 전국 31,493건이라고 적고 있는데 지금 저장소의 수집 명령이 도는 범위는 서울입니다. README와 달리 실제 DB 기준으로는 서울 지역만 적재된 상태입니다.",
       },
     ],
   },
@@ -1330,11 +1330,11 @@ export const projects = [
     video: "/projects/one-line-desk/demo.mp4",
     videoPoster: "/projects/one-line-desk/demo-poster.jpg",
     // 홈 카드 한 줄 설명과 대표 성과(열린 PR #35 의 칸). 그 PR 이 병합되기 전에는 화면에 쓰이지 않습니다.
-    cardSummary: "회의실 · 탕비실 · 문의를 한 줄로 묻고 확인 카드로 받는 사내 안내 데스크",
+    cardSummary: "회의실, 탕비실, 문의를 한 줄로 묻고 확인 카드로 받는 사내 안내 데스크",
     hero: "/projects/one-line-desk/01-home.jpg",
     tags: ["TypeScript", "React", "Fastify", "PostgreSQL", "PGlite", "Vitest", "MCP", "Fly.io"],
-    type: "개인 프로젝트 (1인 개발 · AI 도구 활용)",
-    role: "기획 · 설계 결정(ADR) · 프론트엔드 · 백엔드 · 보안 · 배포 전 과정",
+    type: "개인 프로젝트 (1인 개발, AI 도구 활용)",
+    role: "기획, 설계 결정(ADR), 프론트엔드, 백엔드, 보안, 배포 전 과정",
     summary:
       "회의실 잡기, 탕비실 채우기, 누구에게 물을지. 한 줄로 쓰면 확인 카드로 돌려주는 사내 안내 데스크입니다. AI는 문장을 해석만 하고, 쓰기는 사람이 확인한 카드로 일어나게 만들었습니다. 회의실 채팅만 AI와 규칙이 같은 일로 볼 때 바로 예약합니다.",
     links: [
@@ -1344,10 +1344,10 @@ export const projects = [
 
     focus: {
       title: "쓰기는 확인 카드를 거쳐야 하고, 회의실 채팅 예약만 바로 실행합니다",
-      body: "AI는 문장을 해석만 하고, 예약 · 요청 같은 쓰기는 사람이 확인한 카드로 일어나게 했습니다. 회의실 채팅에서 직접 시킨 예약만 AI와 규칙이 같은 일로 볼 때 바로 실행합니다. 화면에 보이는 내용도 AI가 지어낸 문장이 아니라 분장표 · 공지의 원문입니다.",
+      body: "AI는 문장을 해석만 하고, 예약, 요청 같은 쓰기는 사람이 확인한 카드로 일어나게 했습니다. 회의실 채팅에서 직접 시킨 예약만 AI와 규칙이 같은 일로 볼 때 바로 실행합니다. 화면에 보이는 내용도 AI가 지어낸 문장이 아니라 분장표, 공지의 원문입니다.",
     },
     ui: {
-      note: "UI 라이브러리 없이 React 컴포넌트와 CSS를 직접 만들고, 자체 UI·레이아웃 점검 기준을 세워 48건의 화면 오류를 0건으로 잡았습니다.",
+      note: "UI 라이브러리 없이 React 컴포넌트와 CSS를 직접 만들고, 자체 UI, 레이아웃 점검 기준을 세워 48건의 화면 오류를 0건으로 잡았습니다.",
     },
 
     star: [
@@ -1361,10 +1361,10 @@ export const projects = [
           "바쁘게 돌아가는 업무 속에서 단계를 하나라도 줄이기 위해, 한 줄로 물으면 근거와 함께 담당과 다음 행동을 알려 주는 안내 데스크를 기획했습니다.",
         ],
         points: [
-          "직원: 출입카드 분실, 명함, 탕비실 물품 신청, 비품 고장 신고처럼 자주 하는 업무가 아니거나 다른 부서를 거쳐야 하는 일은 번거롭습니다. 회의실은 그룹웨어 화면에서 조건을 하나씩 골라 잡아야 합니다.",
-          "탕비실: 같은 상품을 사람마다 \"제로콜라\", \"코카콜라 제로 355\"처럼 다르게 말해 요청이 흩어집니다.",
-          "총무: 회의실, 비품, \"누구한테 물어봐요\" 같은 문의를 일일이 받는 번거로움이 생길 때가 있습니다. 탕비실 요청은 일일이 조사해서 합쳐야 하는 번거로움이 있습니다.",
-          "담당 부서: 업무 분장표가 낡아도 고칠 신호가 없고, 엉뚱한 부서로 온 문의를 다시 돌려보냅니다.",
+          "직원 : 출입카드 분실, 명함, 탕비실 물품 신청, 비품 고장 신고처럼 자주 하는 업무가 아니거나 다른 부서를 거쳐야 하는 일은 번거롭습니다. 회의실은 그룹웨어 화면에서 조건을 하나씩 골라 잡아야 합니다.",
+          "탕비실 : 같은 상품을 사람마다 \"제로콜라\", \"코카콜라 제로 355\"처럼 다르게 말해 요청이 흩어집니다.",
+          "총무 : 회의실, 비품, \"누구한테 물어봐요\" 같은 문의를 일일이 받는 번거로움이 생길 때가 있습니다. 탕비실 요청은 일일이 조사해서 합쳐야 하는 번거로움이 있습니다.",
+          "담당 부서 : 업무 분장표가 낡아도 고칠 신호가 없고, 엉뚱한 부서로 온 문의를 다시 돌려보냅니다.",
         ],
       },
       {
@@ -1373,10 +1373,10 @@ export const projects = [
         label: "분석",
         title: "규칙이 먼저 읽고 AI를 한 번만 부르는 순서를 골랐습니다",
         points: [
-          "문장 해석: 규칙만 쓰면 다른 말과 줄임말(\"법카 잃어버림\")을 놓치고, AI만 쓰면 같은 문장에 다른 답이 나와도 알아챌 길이 없습니다. 규칙이 먼저 읽고 AI를 한 번 부르는 순서를 골랐습니다.",
-          "근거: AI가 카드 문장을 쓰고 나중에 검사하면 지어낸 말을 다 잡는다는 보장이 없고, 인용 기능만 믿기엔 인용문 사이의 설명을 AI가 임의로 지어낼 위험이 있습니다. 그래서 AI는 분장표 행 번호만 고르고, 화면은 원문을 그대로 그리게 했습니다.",
-          "AI 호출: 기능마다 AI를 따로 부르면 데이터 등급 검사와 모델 고정이 흩어지고, 대화를 기억하는 비서는 질문이 다른 기능으로 섞입니다. 호출은 한 곳에서, 요청 하나에 한 번만 하게 했습니다.",
-          "규칙 먼저: AI를 붙이기 전 낱말 규칙이 검증 문장 40개 중 5개에서 틀린 팀을 골라, AI보다 규칙의 오답을 먼저 고치기로 했습니다.",
+          "문장 해석 : 규칙만 쓰면 다른 말과 줄임말(\"법카 잃어버림\")을 놓치고, AI만 쓰면 같은 문장에 다른 답이 나와도 알아챌 길이 없습니다. 규칙이 먼저 읽고 AI를 한 번 부르는 순서를 골랐습니다.",
+          "근거 : AI가 카드 문장을 쓰고 나중에 검사하면 지어낸 말을 다 잡는다는 보장이 없고, 인용 기능만 믿기엔 인용문 사이의 설명을 AI가 임의로 지어낼 위험이 있습니다. 그래서 AI는 분장표 행 번호만 고르고, 화면은 원문을 그대로 그리게 했습니다.",
+          "AI 호출 : 기능마다 AI를 따로 부르면 데이터 등급 검사와 모델 고정이 흩어지고, 대화를 기억하는 비서는 질문이 다른 기능으로 섞입니다. 호출은 한 곳에서, 요청 하나에 한 번만 하게 했습니다.",
+          "규칙 먼저 : AI를 붙이기 전 낱말 규칙이 검증 문장 40개 중 5개에서 틀린 팀을 골라, AI보다 규칙의 오답을 먼저 고치기로 했습니다.",
         ],
       },
       {
@@ -1399,8 +1399,8 @@ export const projects = [
         body: "정답을 단 문장으로 낱말 규칙과 AI의 정답률을 따로 세고, 화면과 서버 시험이 CI에서 함께 확인합니다.",
         points: [
           "담당 팀 안내 오답 5건 → 0건 (AI 없이 규칙 보강만으로)",
-          "정답을 단 문장 52개로 측정한 정답률: 낱말 규칙 39/52, AI 51/52",
-          "‘잡지 마’ 같은 금지 문장 40개 · 허용 문장 20개를 화면과 서버 시험이 함께 확인합니다.",
+          "정답을 단 문장 52개로 측정한 정답률 : 낱말 규칙 39/52, AI 51/52",
+          "‘잡지 마’ 같은 금지 문장 40개, 허용 문장 20개를 화면과 서버 시험이 함께 확인합니다.",
           "PR 51개를 병합했고(마지막 11.25), 자동 테스트 1,608건이 CI에서 모두 통과합니다.",
         ],
       },
@@ -1414,53 +1414,53 @@ export const projects = [
       lanes: [
         { key: "client", label: "화면" },
         { key: "server", label: "서버 (Fastify)" },
-        { key: "store", label: "저장소 · 외부" },
+        { key: "store", label: "저장소, 외부" },
       ],
       nodes: {
-        web: { label: "웹 화면", lane: "client", note: "한 줄 입력 · 후보 카드 · 확인 시트 (React)" },
+        web: { label: "웹 화면", lane: "client", note: "한 줄 입력, 후보 카드, 확인 시트 (React)" },
         aiapp: { label: "바깥 AI 앱", lane: "client", note: "Claude 등이 OAuth로 붙어 읽기 도구만 호출" },
         api: { label: "API", lane: "server", note: "/api/ask는 읽기만, 쓰기는 /api/plans로만" },
-        rules: { label: "규칙 엔진", lane: "server", note: "낱말 규칙과 날짜 · 인원 슬롯 해석" },
-        gateway: { label: "AI 게이트웨이", lane: "server", note: "자료 등급 · 하루 상한 · 응답 구조 검증, 쓰기 도구 없음" },
+        rules: { label: "규칙 엔진", lane: "server", note: "낱말 규칙과 날짜, 인원 슬롯 해석" },
+        gateway: { label: "AI 게이트웨이", lane: "server", note: "자료 등급, 하루 상한, 응답 구조 검증, 쓰기 도구 없음" },
         plan: { label: "확인 카드", lane: "server", note: "사람이 확인하면 한 번만 실행" },
-        mcp: { label: "읽기 전용 MCP", lane: "server", note: "도구 전부 읽기, 예약자 · 본문 칸은 내보내지 않음" },
+        mcp: { label: "읽기 전용 MCP", lane: "server", note: "도구 전부 읽기, 예약자, 본문 칸은 내보내지 않음" },
         llm: { label: "LLM", lane: "store", kind: "entity", note: "분류와 슬롯 추출만 (시연은 Gemini Flash)" },
-        db: { label: "PostgreSQL · PGlite", lane: "store", note: "예약 · 확인 카드 · 감사 로그 · AI 사용량(본문 없이)" },
+        db: { label: "PostgreSQL, PGlite", lane: "store", note: "예약, 확인 카드, 감사 로그, AI 사용량(본문 없이)" },
       },
       paths: [
-        { name: "묻기", steps: ["web", "한 줄 문장", "api", "빈 방 · 행 읽기", "db"] },
+        { name: "묻기", steps: ["web", "한 줄 문장", "api", "빈 방, 행 읽기", "db"] },
         { name: "AI 해석", steps: ["api", "문장 + 오늘 날짜", "gateway", "분류 요청", "llm"] },
-        { name: "AI 없을 때", steps: ["api", "낱말 · 슬롯", "rules", "후보 카드 + 제안 토큰", "web"] },
-        { name: "확인 후 쓰기", steps: ["web", "확인 누름", "plan", "예약 · 요청 한 번 쓰기", "db"] },
-        { name: "바깥 읽기", steps: ["aiapp", "읽기 요청(OAuth)", "mcp", "빈 방 · 공지 조회", "db"] },
+        { name: "AI 없을 때", steps: ["api", "낱말, 슬롯", "rules", "후보 카드 + 제안 토큰", "web"] },
+        { name: "확인 후 쓰기", steps: ["web", "확인 누름", "plan", "예약, 요청 한 번 쓰기", "db"] },
+        { name: "바깥 읽기", steps: ["aiapp", "읽기 요청(OAuth)", "mcp", "빈 방, 공지 조회", "db"] },
       ],
       fixes: [
         { node: "rules", text: "AI를 붙이기 전에 규칙부터 고쳐 담당 팀 안내 오답 5건 → 0건(검증 문장 40개)" },
         {
           node: "gateway",
-          text: "모델 응답은 정해진 JSON 구조로 검증하고, 상한 · 실패 · 꺼짐이면 규칙 결과로 돌아가 카드를 그대로 보여 줍니다.",
+          text: "모델 응답은 정해진 JSON 구조로 검증하고, 상한, 실패, 꺼짐이면 규칙 결과로 돌아가 카드를 그대로 보여 줍니다.",
         },
         {
           node: "plan",
-          text: "쓰기는 확인한 카드로만 일어납니다. 예외는 회의실 채팅에서 직접 시킨 예약 · 장비 대여뿐이고, 운영 스위치와 하루 상한 안에서 규칙과 모델 해석이 같을 때만 서버가 계산한 값으로 실행합니다.",
+          text: "쓰기는 확인한 카드로만 일어납니다. 예외는 회의실 채팅에서 직접 시킨 예약, 장비 대여뿐이고, 운영 스위치와 하루 상한 안에서 규칙과 모델 해석이 같을 때만 서버가 계산한 값으로 실행합니다.",
         },
       ],
-      note: "시연 배포 기준: 웹은 Vercel, API는 Fly.io 한 대, DB는 PGlite입니다. MCP는 운영자 스위치로 열며 시연에서는 꺼 두었습니다.",
+      note: "시연 배포 기준 : 웹은 Vercel, API는 Fly.io 한 대, DB는 PGlite입니다. MCP는 운영자 스위치로 열며 시연에서는 꺼 두었습니다.",
     },
     perf: [
       {
-        title: "고치기 전과 후 (원래 커밋 · 회의록에서 다시 찾은 값)",
+        title: "고치기 전과 후 (원래 커밋, 회의록에서 다시 찾은 값)",
         rows: [
-          { what: "담당 카드가 틀린 팀을 고름", sub: "정답을 단 문장 40개 · 분장표 밖 15개, 규칙 보강", was: "5건 · 9건", now: "0건 · 2건", delta: "AI 없이" },
+          { what: "담당 카드가 틀린 팀을 고름", sub: "정답을 단 문장 40개, 분장표 밖 15개, 규칙 보강", was: "5건, 9건", now: "0건, 2건", delta: "AI 없이" },
           { what: "서버 시험 전체 시간", sub: "마이그레이션 끝낸 PGlite 스냅숏", was: "약 10분", now: "약 3분 20초", delta: "−67%" },
           { what: "웹 첫 JS", sub: "역할 화면 나눠 불러오기", was: "372.23 KB", now: "334.34 KB", delta: "−10%" },
           { what: "운영 설치 크기", sub: "웹 전용 패키지를 개발 의존성으로", was: "174 MB", now: "97 MB", delta: "−44%" },
-          { what: "마이그레이션 파일", sub: "모듈마다 하나 · pg_dump 비교 차이 0", was: "23개", now: "7개", delta: "−70%" },
-          { what: "자체 UI 점검", sub: "기준 위반 · 습관", was: "48 · 141", now: "0 · 0", delta: "리디자인" },
-          { what: "기록 보관", sub: "보낸 문의 · 앱 안 알림", was: "90일 · 30일", now: "7일 · 7일", delta: "최소 보관" },
+          { what: "마이그레이션 파일", sub: "모듈마다 하나, pg_dump 비교 차이 0", was: "23개", now: "7개", delta: "−70%" },
+          { what: "자체 UI 점검", sub: "기준 위반, 습관", was: "48, 141", now: "0, 0", delta: "리디자인" },
+          { what: "기록 보관", sub: "보낸 문의, 앱 안 알림", was: "90일, 30일", now: "7일, 7일", delta: "최소 보관" },
         ],
         extra:
-          "담당 카드 줄은 AI를 붙이기 전에 규칙부터 고친 결과입니다. 마이그레이션은 실제 PostgreSQL 17에 옛 23개와 새 7개를 각각 적용해 표 46 · 칸 399 · 제약 185 · 인덱스 112가 같은지 비교한 뒤 합쳤습니다.",
+          "담당 카드 줄은 AI를 붙이기 전에 규칙부터 고친 결과입니다. 마이그레이션은 실제 PostgreSQL 17에 옛 23개와 새 7개를 각각 적용해 표 46, 칸 399, 제약 185, 인덱스 112가 같은지 비교한 뒤 합쳤습니다.",
       },
     ],
 
@@ -1569,7 +1569,7 @@ export const projects = [
         tech: [
           { text: "AI는 담당 후보 가운데 번호 하나(또는 ‘없음’)만 고르고, 카드에 보이는 글은 서버가 분장표 원문 그대로 그립니다. 그래서 모델이 틀려도 없는 내용을 지어내지 못합니다.", code: "z.enum(['none', ...candidates.map((_, i) => String(i + 1))])" },
           { text: "휴가 질문은 규칙이 먼저 읽고, 규칙이 못 읽을 때만 모델을 부릅니다.", code: ["if (!LEAVE_WORDS.test(text)) return { ...rule, viaAi: false };","if (… || ruleRead || !USE_VERB.test(text)) return { ...rule, viaAi: false };","ruleRead = … || rule.planHours > 0 || rule.holidaysSkipped.length > 0 || …"] },
-          { text: "질문 원문은 DB · 로그 · 브라우저 저장소 어디에도 남기지 않습니다. 감사 로그는 정해 둔 칸만 받고, 11.24부터는 값도 코드 모양(120자 이내)인지 검사해 문장이 섞여 들어오지 못하게 했습니다.", code: "if (!ALLOWED_KEYS.has(key)) throw new Error(`감사 로그에 없는 칸이에요: ${key}`);" },
+          { text: "질문 원문은 DB, 로그, 브라우저 저장소 어디에도 남기지 않습니다. 감사 로그는 정해 둔 칸만 받고, 11.24부터는 값도 코드 모양(120자 이내)인지 검사해 문장이 섞여 들어오지 못하게 했습니다.", code: "if (!ALLOWED_KEYS.has(key)) throw new Error(`감사 로그에 없는 칸이에요: ${key}`);" },
         ],
       },
       {
@@ -1578,8 +1578,8 @@ export const projects = [
         caption: "보내기 전에 이 문장이 '찾기만 해요'인지 '바로 예약돼요'인지 먼저 알려 줍니다.",
         tech: [
           { text: "서버는 브라우저가 보여 준 미리 알림과 판단이 같을 때만 실행합니다.", code: ["const command = isCommand(text);","const command = (intent === 'reserve' && preview === 'may-run-reserve') || …"] },
-          { text: "‘잡아 줘 · 빌려 줘’처럼 쓰기 동사가 있어야 시키는 말로 보고 [예약하기]로 바뀝니다. 예전에는 ‘알려 줘’ 같은 말끝만 보고도 명령으로 읽었습니다.", code: ["return COMMAND_END.test(plain);","if (!RESERVE_VERB.test(plain) && !RENT_VERB.test(plain)) return false;"] },
-          { text: "자동 실행은 모델이 고른 일 · 장비가 규칙과 같을 때만 하고, 같은 요청은 한 번만, 사람마다 하루 5번까지입니다.", code: ["command: out.command && ruled.command","command: out.command && ruled.command && agrees"] },
+          { text: "‘잡아 줘, 빌려 줘’처럼 쓰기 동사가 있어야 시키는 말로 보고 [예약하기]로 바뀝니다. 예전에는 ‘알려 줘’ 같은 말끝만 보고도 명령으로 읽었습니다.", code: ["return COMMAND_END.test(plain);","if (!RESERVE_VERB.test(plain) && !RENT_VERB.test(plain)) return false;"] },
+          { text: "자동 실행은 모델이 고른 일, 장비가 규칙과 같을 때만 하고, 같은 요청은 한 번만, 사람마다 하루 5번까지입니다.", code: ["command: out.command && ruled.command","command: out.command && ruled.command && agrees"] },
         ],
       },
       {
@@ -1589,7 +1589,7 @@ export const projects = [
         tech: [
           { text: "길이를 말하지 않으면 1시간으로 잡고, 이제는 그렇게 했다고 답에 적습니다.", code: ["minutes: slots.minutes ?? defaultMinutes,","const lengthNote = slots.minutes ? '' : ` · 길이를 말하지 않아 …으로 봤어요…`;"] },
           { text: "읽은 조건을 칩으로 보여 주고, 칩을 고치면 새 창을 띄우지 않고 그 자리에서 다시 찾습니다.", code: ["actions.show({ title: '회의실 후보', cards: res.cards });","if (onResults) onResults(res.cards);"] },
-          { text: "‘3시 90분’의 90분은 길이로 읽고, 오전 · 오후가 없는 ‘7시’는 되묻도록 규칙을 고쳤습니다.", code: ["text.match(/(오전|오후)?\\s*(\\d{1,2})\\s*시\\s*(반|(\\d{1,2})\\s*분)?/)","const rest = text.replace(/\\d{1,2}\\s*시(?!간)\\s*(?:반|[0-5]?\\d\\s*분)?/g, ' ');"] },
+          { text: "‘3시 90분’의 90분은 길이로 읽고, 오전, 오후가 없는 ‘7시’는 되묻도록 규칙을 고쳤습니다.", code: ["text.match(/(오전|오후)?\\s*(\\d{1,2})\\s*시\\s*(반|(\\d{1,2})\\s*분)?/)","const rest = text.replace(/\\d{1,2}\\s*시(?!간)\\s*(?:반|[0-5]?\\d\\s*분)?/g, ' ');"] },
         ],
       },
       {
@@ -1609,7 +1609,7 @@ export const projects = [
         caption: "지금 비어 있는 회의실을 내 층부터 보여 주고, 점검 중인 설비도 함께 알려 줍니다.",
         tech: [
           { text: "읽기만 하는 질문이라 확인 없이 바로 답합니다.", code: "case 'overview': return { ...base, ...(await this.overview(…)) };" },
-          { text: "장비 · 대여 · 설비 점검을 따로 관리해서, 총무가 점검 중으로 바꾸면 카드에 바로 나옵니다.", code: "create table room_facility_status (… primary key (room_id, facility))" },
+          { text: "장비, 대여, 설비 점검을 따로 관리해서, 총무가 점검 중으로 바꾸면 카드에 바로 나옵니다.", code: "create table room_facility_status (… primary key (room_id, facility))" },
           { text: "줄을 누르면 하루 일정이 30분 단위로 열립니다. 날짜를 빠르게 바꿔도 늦게 온 응답이 새 날짜 일정을 덮지 않습니다.", code: ["setDay(await apiRequest<RoomDayResponse>('GET', `…/day?date=${date}`));",".then((d) => { if (!alive) return; setDay(d); … })"] },
         ],
       },
@@ -1629,7 +1629,7 @@ export const projects = [
         caption: "탕비실에 올리기 전에 우리 층 모두에게 보일 이름을 미리 보여 줍니다. 올린 사람인 내 이름은 드러나지 않습니다.",
         tech: [
           { text: "미리보기 카드가 곧 확인 단계이고, [올리기]는 제안 토큰을 키로 한 번만 게시됩니다.", code: "const receiptKey = `plan:${payload.jti}`;" },
-          { text: "게시 직전에 이름을 다시 검사해 사람 이름 · 연락처 같은 글자를 막습니다. 직원 명부의 이름까지 걸러 내도록 넓혔습니다.", code: ["const check = checkItemName(name);","return checkItemName(name, { personNames });"] },
+          { text: "게시 직전에 이름을 다시 검사해 사람 이름, 연락처 같은 글자를 막습니다. 직원 명부의 이름까지 걸러 내도록 넓혔습니다.", code: ["const check = checkItemName(name);","return checkItemName(name, { personNames });"] },
           { text: "방금 같은 품목이 올라왔으면 새 글 대신 +1로 합치고, 1인 1표에 누가 표를 줬는지는 보이지 않습니다.", code: "sameItemCard({ target: { bundleId: top.bundleId, … }, justPosted: true })" },
         ],
       },
@@ -1657,7 +1657,7 @@ export const projects = [
         src: "/projects/one-line-desk/10-team-today.jpg",
         caption: "홈의 '오늘 우리 팀' 줄에는 휴가와 자리비움 인원수만 보이고, 펼쳐야 이름이 나옵니다.",
         tech: [
-          { text: "홈에는 같은 부서에서 오늘 빠지는 사람 수만 보여 주고, [누구인지 보기]를 눌러야 이름과 시간을 보여 줍니다. 이름을 볼 때마다 접속기록이 남고, 휴가 종류 · 사유와 회의는 읽지 않습니다.", code: ["return { enabled: true, team: user.department, leave: leave.length, away: away.length, … };","await ctx.access.record({ … action: 'team.headcount', subjectRefs: refs, … });"] },
+          { text: "홈에는 같은 부서에서 오늘 빠지는 사람 수만 보여 주고, [누구인지 보기]를 눌러야 이름과 시간을 보여 줍니다. 이름을 볼 때마다 접속기록이 남고, 휴가 종류, 사유와 회의는 읽지 않습니다.", code: ["return { enabled: true, team: user.department, leave: leave.length, away: away.length, … };","await ctx.access.record({ … action: 'team.headcount', subjectRefs: refs, … });"] },
           { text: "나를 포함해 3명 이하인 팀은 수만으로도 누구인지 드러나서, 수도 이름도 보여 주지 않습니다.", code: "if (d.members.length <= TEAM_TODAY_SMALL) return { ...off(user), small: true };" },
           { text: "회사마다 켜는 같은 팀 일정 스위치 아래에 두어, 꺼져 있으면 아무것도 읽지 않습니다. 홈을 열 때마다 근태 시스템을 부르지 않도록 부서마다 5분만 기억합니다.", code: ["if (!ctx.ops.get().teamSchedule || !user.department) return off(user);","const CACHE_MS = 5 * 60_000;"] },
         ],
@@ -1666,7 +1666,7 @@ export const projects = [
         src: "/projects/one-line-desk/11-repeat-missed-week.jpg",
         caption: "매주 반복 예약에서 이미 차 있어 빠진 주가 생기면, 같은 시간에 비어 있는 다른 회의실을 버튼 하나로 붙입니다.",
         tech: [
-          { text: "반복 예약에서 뺀 주마다, 처음 찾을 때와 같은 조건(인원 · 장비 · 층)으로 같은 시간에 빈 다른 회의실 1순위를 찾아 [그날 ○○ 잡기] 버튼으로 붙입니다. 빈 곳이 없는 주는 버튼이 없고, 버튼은 4개까지입니다.", code: ["const MISSED_WEEK_ACTIONS = 4;","searchSlots({ rooms, busy, query: weekQuery, start: w.start, end: w.end, now, home: user.floor }).candidates[0]"] },
+          { text: "반복 예약에서 뺀 주마다, 처음 찾을 때와 같은 조건(인원, 장비, 층)으로 같은 시간에 빈 다른 회의실 1순위를 찾아 [그날 ○○ 잡기] 버튼으로 붙입니다. 빈 곳이 없는 주는 버튼이 없고, 버튼은 4개까지입니다.", code: ["const MISSED_WEEK_ACTIONS = 4;","searchSlots({ rooms, busy, query: weekQuery, start: w.start, end: w.end, now, home: user.floor }).candidates[0]"] },
           { text: "버튼을 눌러도 바로 잡지 않고, 다른 예약처럼 확인 시트를 한 번 거칩니다.", code: "out.push(this.primaryFor(user, best, weekQuery, `${dayLabel(date)} ${best.room.name} 잡기`));" },
           { text: "같은 날 초대에 답하지 않은 사람에게 다시 알리는 버튼과 회의 10분 전 알림도 더했습니다. 둘 다 한 사람에게 한 번만 갑니다.", code: "note: '앱 알림만 한 번 더 가요. 한 사람에게 한 번만 보낼 수 있어요'" },
         ],
@@ -1677,7 +1677,7 @@ export const projects = [
         caption: "홈에서 메뉴 이름 없이 ‘늘 먹던 걸로’라고만 써도 마지막 주문으로 카페 주문 카드가 채워집니다. 주문은 확인 시트에서 한 번 더 눌러야 들어갑니다.",
         tech: [
           { text: "AI는 ‘지난 주문을 다시 하려는 말인지’만 판단합니다. 지난 주문 내용과 금액은 AI에 보내지 않고, 서버가 내 마지막 주문으로 줄을 채웁니다.", code: ["reorder: z.boolean().default(false),","const last = await this.repeatable(user, menu);"] },
-          { text: "마지막 주문은 취소한 것을 빼고 읽습니다. 그사이 없어졌거나 품절된 메뉴 · 옵션은 빼고 카드의 ‘알아 둘 것’에 알립니다.", code: "const kept = items.filter((i) => byId.has(i.menuId) && !byId.get(i.menuId)!.soldOut);" },
+          { text: "마지막 주문은 취소한 것을 빼고 읽습니다. 그사이 없어졌거나 품절된 메뉴, 옵션은 빼고 카드의 ‘알아 둘 것’에 알립니다.", code: "const kept = items.filter((i) => byId.has(i.menuId) && !byId.get(i.menuId)!.soldOut);" },
           { text: "AI가 실패하거나 계약 전일 때는 낱말 규칙이 대신 판단합니다. ‘지난번처럼 회의실 잡아 줘’처럼 다른 기능 낱말이 함께 있으면 카페 주문으로 보지 않습니다.", code: "export const isCafeReorder = (text: string): boolean => CAFE_REORDER.test(text) && !CAFE_REORDER_NOT.test(text);" },
         ],
       },
@@ -1688,9 +1688,9 @@ export const projects = [
       {
         title: "묻기만 했는데 예약이 실행될 수 있음",
         problem: "회의실 채팅이 문장 끝 모양만 보고 실행 여부를 정해서, '찾아 줘' 같은 조회나 '잡지 마', '3시 말고' 같은 말도 실행 대상이 될 수 있었습니다.",
-        cause: "명령 판별 함수가 끝말만 봤고 쓰기 동사 · 부정 · 고쳐 말하기를 따지지 않았습니다. 모델 해석이 규칙과 달라도 실행될 수 있었습니다.",
-        fix: "쓰기 동사가 있고 조회 부탁 · 부정 · 고쳐 말하기가 없을 때만 명령으로 봅니다. 서버는 화면의 미리 보기와 같은 결과일 때만 실행하고, 모델은 실행을 낮출 수만 있습니다. 값이 둘이면 카드만 보여 줍니다.",
-        result: "금지 40 · 허용 20 문장 표를 화면과 서버 시험이 함께 쓰고, 전체 시험(공유 149 · 서버 654 · 웹 19)을 통과했습니다.",
+        cause: "명령 판별 함수가 끝말만 봤고 쓰기 동사, 부정, 고쳐 말하기를 따지지 않았습니다. 모델 해석이 규칙과 달라도 실행될 수 있었습니다.",
+        fix: "쓰기 동사가 있고 조회 부탁, 부정, 고쳐 말하기가 없을 때만 명령으로 봅니다. 서버는 화면의 미리 보기와 같은 결과일 때만 실행하고, 모델은 실행을 낮출 수만 있습니다. 값이 둘이면 카드만 보여 줍니다.",
+        result: "금지 40, 허용 20 문장 표를 화면과 서버 시험이 함께 쓰고, 전체 시험(공유 149, 서버 654, 웹 19)을 통과했습니다.",
         visual: {
           type: "flow",
           before: [
@@ -1699,9 +1699,9 @@ export const projects = [
             "잘못된 예약 위험"
           ],
           after: [
-            "쓰기 동사 · 부정 · 고쳐 말하기 확인",
+            "쓰기 동사, 부정, 고쳐 말하기 확인",
             "서버가 미리 보기와 대조",
-            "금지 40 · 허용 20 통과"
+            "금지 40, 허용 20 통과"
           ]
         },
       },
@@ -1750,7 +1750,7 @@ export const projects = [
         problem: "서버 시험을 실제 PostgreSQL에서 돌리자 시험이 10초 제한에 걸려 실패했습니다.",
         cause: "시험 파일마다 스키마를 따로 만들었는데, 마이그레이션 잠금 키가 스키마와 상관없이 하나라서 서로 다른 스키마끼리 줄을 섰습니다.",
         fix: "잠금 키에 스키마 이름을 더하고, CI에 실제 PostgreSQL로 도는 잡을 추가했습니다.",
-        result: "실제 PostgreSQL에서 서버 시험 654개가 통과했고, CI 세 잡(check · postgres · image)이 모두 성공했습니다.",
+        result: "실제 PostgreSQL에서 서버 시험 654개가 통과했고, CI 세 잡(check, postgres, image)이 모두 성공했습니다.",
         visual: {
           type: "flow",
           before: [
@@ -1775,7 +1775,7 @@ export const projects = [
       {
         kind: "learned",
         title: "규칙 보강만으로 담당 팀 오답 5건을 0건으로 줄였습니다",
-        desc: "담당 카드가 틀린 팀을 고르던 것(정답을 단 문장 40개 중 5, 분장표 밖 15개 중 9)을 규칙 보강만으로 0 · 2로 줄였습니다. 구조화 출력도 그대로 믿지 않고 서버 낱말 사전으로 다시 맞춰야 했습니다. 모델이 '빔프로젝터'를 '프로젝터'로 줄여 보냈기 때문입니다.",
+        desc: "담당 카드가 틀린 팀을 고르던 것(정답을 단 문장 40개 중 5, 분장표 밖 15개 중 9)을 규칙 보강만으로 0, 2로 줄였습니다. 구조화 출력도 그대로 믿지 않고 서버 낱말 사전으로 다시 맞춰야 했습니다. 모델이 '빔프로젝터'를 '프로젝터'로 줄여 보냈기 때문입니다.",
       },
       {
         kind: "learned",
@@ -1795,11 +1795,11 @@ export const projects = [
       {
         kind: "learned",
         title: "휴가 결재는 그룹웨어에 두고, 앱은 신청 전 카드와 승인 뒤 반영만 맡았습니다",
-        desc: "휴가 결재까지 맡으면 3년 보존 · 고칠 수 없는 원본 같은 의무가 7일 보관 원칙과 부딪혔습니다. 법 · 보안 · 아키텍처 · 시장 네 관점의 검토가 모두 같은 결론이었고, 앱은 신청 전 카드와 승인 뒤 반영만 맡았습니다.",
+        desc: "휴가 결재까지 맡으면 3년 보존, 고칠 수 없는 원본 같은 의무가 7일 보관 원칙과 부딪혔습니다. 법, 보안, 아키텍처, 시장 네 관점의 검토가 모두 같은 결론이었고, 앱은 신청 전 카드와 승인 뒤 반영만 맡았습니다.",
       },
       {
         kind: "open",
-        title: "실제 그룹웨어 · IdP 연결과 현장 측정이 아직입니다",
+        title: "실제 그룹웨어, IdP 연결과 현장 측정이 아직입니다",
         desc: "네 기능은 가상 자료와 모의 어댑터로 돌아갑니다. 실제 사내 도입을 위해서는 기획 확정과 보안 검토, 실사용 추적 지표 수집이 추가로 필요합니다.",
       },
       {
@@ -1815,7 +1815,7 @@ export const projects = [
       {
         kind: "open",
         title: "무보관 계약과 법률 확인이 남았습니다",
-        desc: "AI 공급자의 무보관(ZDR) 계약을 확인하기 전에는 등급 0만 모델로 가게 막아 두었습니다. 접속기록 · 쉬는 시간 끊기 같은 법정 조치는 문서상 '법률 자문 아님'이라, 실제 도입 전 확인이 필요합니다.",
+        desc: "AI 공급자의 무보관(ZDR) 계약을 확인하기 전에는 등급 0만 모델로 가게 막아 두었습니다. 접속기록, 쉬는 시간 끊기 같은 법정 조치는 문서상 '법률 자문 아님'이라, 실제 도입 전 확인이 필요합니다.",
       },
     ],
   },
@@ -1831,14 +1831,14 @@ export const projects = [
     hero: "/projects/bandit/01-main.jpg",
     tags: ["TypeScript", "Node.js", "MCP", "Supabase", "PostgreSQL", "Cloud Run", "Vite", "PWA"],
     type: "팀 프로젝트 (통합환경 담당)",
-    role: "저장소 구조 · 공통 타입 · DB 구조와 규칙 · MCP 서버 · 웹 앱(PWA) 뼈대 · 배포 파이프라인",
+    role: "저장소 구조, 공통 타입, DB 구조와 규칙, MCP 서버, 웹 앱(PWA) 뼈대, 배포 파이프라인",
     summary:
-      "팀이 정한 결정 사항이 바뀌면, 그 결정과 연결된 사람에게만 ‘확인할 변경’을 보내는 도구입니다. 팀원은 Claude Code 안에서 MCP 도구로 결정 사항을 다루고 웹 앱(PWA)에서 답하며, 저는 그 바탕인 공통 타입 · DB · MCP 서버 · 웹 앱(PWA) 뼈대 · 배포를 맡았습니다.",
+      "팀이 정한 결정 사항이 바뀌면, 그 결정과 연결된 사람에게만 ‘확인할 변경’을 보내는 도구입니다. 팀원은 Claude Code 안에서 MCP 도구로 결정 사항을 다루고 웹 앱(PWA)에서 답하며, 저는 그 바탕인 공통 타입, DB, MCP 서버, 웹 앱(PWA) 뼈대, 배포를 맡았습니다.",
     links: [{ label: "서비스 바로가기", href: "https://bandit-lovat.vercel.app/" }],
 
     focus: {
       title: "쓰기 규칙은 DB 함수와 트리거에 두고, 실제 환경에서 다시 확인했습니다",
-      body: "MCP 서버 · CLI · 웹 앱이 같은 DB에 붙는 구조라, 규칙을 서버 코드에만 두면 다른 길로 우회됩니다. 그래서 규칙을 DB 쪽에 두고, 로컬이 아니라 실제 Supabase에서 다시 확인했습니다.",
+      body: "MCP 서버, CLI, 웹 앱이 같은 DB에 붙는 구조라, 규칙을 서버 코드에만 두면 다른 길로 우회됩니다. 그래서 규칙을 DB 쪽에 두고, 로컬이 아니라 실제 Supabase에서 다시 확인했습니다.",
     },
     ui: {
       note: "UI 라이브러리 없이 React와 Vite로 웹 앱(PWA) 뼈대를 직접 만들었습니다.",
@@ -1863,10 +1863,10 @@ export const projects = [
         label: "분석",
         title: "쓰기는 DB 함수로만 하게 했습니다",
         points: [
-          "규칙 위치: MCP 서버 · CLI · 웹 앱이 같은 DB에 붙어, 규칙을 서버 코드에만 두면 다른 길로 우회됩니다. 쓰기는 DB 함수로만 하게 했습니다.",
-          "MCP 서버: 팀원마다 자기 PC에 등록하는 방식 대신, 팀이 함께 쓰는 HTTP 서버 하나를 골랐습니다. DB 키가 서버에만 있고, 주소 한 줄로 붙으며, 고치면 모두에게 바로 반영됩니다.",
-          "앱: 이슈 조건이 바뀌어 Electron을 빼고 웹 + PWA로 바꿨습니다. 읽기와 저장 함수만 되는 공용 키라 화면이 중간 서버 없이 DB에 바로 붙습니다.",
-          "확인 카드: 모델에게 주는 지시는 따를 가능성을 높일 뿐 보장하지 않아, 꼭 보여야 하는 카드는 모델을 거치지 않고 Claude Code 훅이 직접 그리게 했습니다.",
+          "규칙 위치 : MCP 서버, CLI, 웹 앱이 같은 DB에 붙어, 규칙을 서버 코드에만 두면 다른 길로 우회됩니다. 쓰기는 DB 함수로만 하게 했습니다.",
+          "MCP 서버 : 팀원마다 자기 PC에 등록하는 방식 대신, 팀이 함께 쓰는 HTTP 서버 하나를 골랐습니다. DB 키가 서버에만 있고, 주소 한 줄로 붙으며, 고치면 모두에게 바로 반영됩니다.",
+          "앱 : 이슈 조건이 바뀌어 Electron을 빼고 웹 + PWA로 바꿨습니다. 읽기와 저장 함수만 되는 공용 키라 화면이 중간 서버 없이 DB에 바로 붙습니다.",
+          "확인 카드 : 모델에게 주는 지시는 따를 가능성을 높일 뿐 보장하지 않아, 꼭 보여야 하는 카드는 모델을 거치지 않고 Claude Code 훅이 직접 그리게 했습니다.",
         ],
       },
       {
@@ -1891,7 +1891,7 @@ export const projects = [
           "main에 병합되면 Cloud Run에 자동으로 배포되도록 구성했습니다.",
           "SQL 검사 211개가 통과하고, 모두 ROLLBACK으로 끝나 팀 DB에 흔적을 남기지 않습니다.",
           "확인 카드가 3번 중 3번 원문 그대로 표시됩니다.",
-          "PR 12개(10개 병합) · 결정 기록 61건 · 공통 타입 41개를 남겼습니다.",
+          "PR 12개(10개 병합), 결정 기록 61건, 공통 타입 41개를 남겼습니다.",
         ],
       },
     ],
@@ -1899,8 +1899,8 @@ export const projects = [
     dataflow: {
       desc: "팀 결정을 AI 도구가 MCP로 읽고, 결정이 바뀌면 담당자에게만 확인할 변경이 생기는 흐름입니다. 번호는 제가 맡은 자리입니다.",
       lanes: [
-        { key: "client", label: "팀원 PC · 브라우저" },
-        { key: "server", label: "서버 · 배포" },
+        { key: "client", label: "팀원 PC, 브라우저" },
+        { key: "server", label: "서버, 배포" },
         { key: "store", label: "DB (Supabase)" },
       ],
       nodes: {
@@ -1908,10 +1908,10 @@ export const projects = [
         hooks: { label: "Claude Code hooks", lane: "client", note: "세션 이벤트를 서버로 보내고 알림 글을 띄움" },
         pwa: { label: "PWA 웹 앱", lane: "client", note: "공용 키로 DB에 바로 연결, 창이 열려 있으면 OS 알림" },
         cli: { label: "CLI", lane: "client", note: "team-wiki 결정을 미리 보고 DB에 넣음" },
-        mcp: { label: "MCP 서버", lane: "server", note: "Cloud Run, /mcp · /hooks, 팀 토큰 확인" },
+        mcp: { label: "MCP 서버", lane: "server", note: "Cloud Run, /mcp, /hooks, 팀 토큰 확인" },
         core: { label: "공통 DB 계층", lane: "server", note: "모든 앱이 SQL 대신 부르는 함수 (@sil/core)" },
         deploy: { label: "Cloud Build", lane: "server", note: "main 머지마다 빌드해 Cloud Run에 올림" },
-        fn: { label: "쓰기 함수 8개", lane: "store", kind: "process", note: "공용 키로 쓸 수 있는 유일한 통로, 트리거로 지우기 · 고치기 막음" },
+        fn: { label: "쓰기 함수 8개", lane: "store", kind: "process", note: "공용 키로 쓸 수 있는 유일한 통로, 트리거로 지우기, 고치기 막음" },
         checks: { label: "확인할 변경", lane: "store", note: "결정이 바뀐 트랜잭션 안에서 담당자에게만 생성" },
       },
       paths: [
@@ -1923,9 +1923,9 @@ export const projects = [
         { name: "배포", steps: ["deploy", "main 머지마다", "mcp"] },
       ],
       fixes: [
-        { node: "core", text: "공통 타입과 DB 읽기 · 쓰기 함수를 만들어 팀원 앱이 모두 같은 함수를 쓰게 함" },
+        { node: "core", text: "공통 타입과 DB 읽기, 쓰기 함수를 만들어 팀원 앱이 모두 같은 함수를 쓰게 함" },
         { node: "fn", text: "쓰기 규칙을 SQL 함수와 트리거로 강제해 앱이 규칙을 건너뛸 수 없게 함" },
-        { node: "mcp", text: "MCP 서버와 위키 도구(조회 · 검색 · 저장 · 되돌리기)" },
+        { node: "mcp", text: "MCP 서버와 위키 도구(조회, 검색, 저장, 되돌리기)" },
         { node: "pwa", text: "오프라인으로 처음 열면 빈 화면이 뜨던 서비스 워커를, 빌드 파일 목록을 설치 때 모두 저장하도록 고침" },
         { node: "deploy", text: "Cloud Run 배포 실패를 한글 파일 이름 깨짐(5개 → 0개)까지 추적해 풀고 자동 배포 구성" },
       ],
@@ -1935,11 +1935,11 @@ export const projects = [
       {
         title: "고치기 전과 후 (실제 환경에서 다시 확인한 것)",
         rows: [
-          { what: "확인할 변경 카드", sub: "대화형 세션 자동 시험 · 대기 1건 / 2건", was: "요약되거나 오해", now: "카드만 3/3 · 2/2", delta: "hooks로 그림" },
+          { what: "확인할 변경 카드", sub: "대화형 세션 자동 시험, 대기 1건 / 2건", was: "요약되거나 오해", now: "카드만 3/3, 2/2", delta: "hooks로 그림" },
           { what: "확인할 변경 생성 규칙", sub: "팀원 PR의 테스트 12가지 상황을 SQL로", was: "10번째 상황 실패", now: "12가지 일치", delta: "두 구현 동기화" },
           { what: "Container import failed", sub: "이미지 안에서 깨진 한글 파일 이름", was: "5개", now: "0개 (업로드 157개)", delta: "배포 성공" },
           { what: "배포 방식", sub: "리비전 1 ~ 7은 PC에서 손으로", was: "손 배포", now: "main 머지 → 자동", delta: "머지마다 배포" },
-          { what: "비밀 값 위치", sub: "팀 토큰 · DB 주소 · 키", was: "환경 변수 평문", now: "Secret Manager", delta: "실행 계정만 읽기" },
+          { what: "비밀 값 위치", sub: "팀 토큰, DB 주소, 키", was: "환경 변수 평문", now: "Secret Manager", delta: "실행 계정만 읽기" },
           { what: "등록 확인 출력", sub: "Authorization 헤더", was: "토큰 그대로", now: "(가림, N자)", delta: "테스트 6개" },
         ],
         extra:
@@ -2020,8 +2020,8 @@ export const projects = [
         tech: [
           { text: "처음 설계한 Electron 데스크톱 앱을 걷어 내고, Vite + React로 만든 PWA로 바꿨습니다.", code: ["defineConfig({ main: …, preload: …, renderer: { plugins: [react()] } })","base: './', plugins: [react(), serviceWorkerPrecache()],"] },
           { text: "Node 전용이던 DB 연결 코드를 떼어 내, 브라우저와 Node가 함께 씁니다.", code: ["client = createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, …)","export function connectDb(url: string, publishableKey: string): DbClient {"] },
-          { text: "쓰기 규칙은 처음부터 DB 함수 · 트리거 · RLS에 두어서, 웹 앱이 MCP 서버를 거치지 않고 DB에 바로 붙어도 같은 규칙이 지켜집니다. 그래서 MCP 서버가 꺼져 있어도 이 화면은 열립니다.", code: "revoke all on table public.standards, … from anon, authenticated;" },
-          { text: "오프라인으로 열면 빈 화면이 뜨던 문제는, 빌드할 때 서비스 워커가 JS · CSS까지 미리 저장하고 캐시 이름도 내용 해시로 바꿔 고쳤습니다.", code: ["cache.addAll([SHELL, new URL('manifest.webmanifest', SHELL).href])","const urls = [SHELL, ...PRECACHE.map((path) => new URL(path, SHELL).href)];"] },
+          { text: "쓰기 규칙은 처음부터 DB 함수, 트리거, RLS에 두어서, 웹 앱이 MCP 서버를 거치지 않고 DB에 바로 붙어도 같은 규칙이 지켜집니다. 그래서 MCP 서버가 꺼져 있어도 이 화면은 열립니다.", code: "revoke all on table public.standards, … from anon, authenticated;" },
+          { text: "오프라인으로 열면 빈 화면이 뜨던 문제는, 빌드할 때 서비스 워커가 JS, CSS까지 미리 저장하고 캐시 이름도 내용 해시로 바꿔 고쳤습니다.", code: ["cache.addAll([SHELL, new URL('manifest.webmanifest', SHELL).href])","const urls = [SHELL, ...PRECACHE.map((path) => new URL(path, SHELL).href)];"] },
         ],
       },
     ],
@@ -2031,7 +2031,7 @@ export const projects = [
       {
         title: "오프라인에서 빈 화면이 뜨는 PWA",
         problem: "웹 앱을 한 번 방문한 뒤 오프라인으로 열면 빈 화면이 나왔습니다.",
-        cause: "서비스 워커가 HTML만 저장하고 JS · CSS 번들은 저장하지 않았습니다. 여기에 vite preview가 붙이는 Vary: Origin 때문에 모듈 스크립트 요청이 저장된 응답과 맞지 않았습니다.",
+        cause: "서비스 워커가 HTML만 저장하고 JS, CSS 번들은 저장하지 않았습니다. 여기에 vite preview가 붙이는 Vary: Origin 때문에 모듈 스크립트 요청이 저장된 응답과 맞지 않았습니다.",
         fix: "빌드 뒤 단계에서 sw.js의 저장 목록과 내용 해시로 만든 캐시 이름을 채우고, 캐시 조회에 ignoreVary를 켰습니다.",
         result: "오프라인에서도 화면이 열리고, 사람이 캐시 버전 숫자를 올리는 규칙이 필요 없어졌습니다.",
         visual: {
@@ -2042,7 +2042,7 @@ export const projects = [
             "오프라인 빈 화면"
           ],
           after: [
-            "번들 목록 · 해시 캐시 이름",
+            "번들 목록, 해시 캐시 이름",
             "ignoreVary",
             "오프라인에서도 열림"
           ]
@@ -2059,7 +2059,7 @@ export const projects = [
           before: [
             "카드를 모델이 출력",
             "지시는 보장이 아님",
-            "요약 · 틀린 번호"
+            "요약, 틀린 번호"
           ],
           after: [
             "PostToolUse 훅으로 전달",
@@ -2072,7 +2072,7 @@ export const projects = [
         title: "한글 파일 이름이 막은 Cloud Run 배포",
         problem: "빌드는 성공했는데 새 리비전이 2초 만에 'Container import failed'로 켜지지 않았습니다.",
         cause: "이미지 레이어를 열어 보니 docs/ 아래 한글 이름 파일 5개의 이름이 UTF-8이 아닌 바이트로 깨져 있었습니다. 올린 소스 zip은 정상이라, 빌드 쪽에서 압축을 풀 때 깨진 것으로 판단했습니다.",
-        fix: "서버는 위키를 DB에서 읽으므로 docs/ · team-wiki/ · samples/ 를 .gcloudignore로 업로드에서 뺐습니다. 루트에 start 스크립트가 없어 실행 명령도 빌드 환경 변수로 정했습니다.",
+        fix: "서버는 위키를 DB에서 읽으므로 docs/, team-wiki/, samples/ 를 .gcloudignore로 업로드에서 뺐습니다. 루트에 start 스크립트가 없어 실행 명령도 빌드 환경 변수로 정했습니다.",
         result: "업로드 목록에서 ASCII가 아닌 이름이 0개가 됐고 배포에 성공했습니다.",
         visual: {
           type: "flow",
@@ -2117,7 +2117,7 @@ export const projects = [
         visual: {
           type: "flow",
           before: [
-            "DB 함수 · TS 함수 따로",
+            "DB 함수, TS 함수 따로",
             "버전 고르는 순서가 다름",
             "10번째 상황 실패"
           ],
@@ -2139,7 +2139,7 @@ export const projects = [
           before: [
             "claude mcp get",
             "토큰을 그대로 출력",
-            "공유 · 기록으로 샐 위험"
+            "공유, 기록으로 샐 위험"
           ],
           after: [
             "pnpm mcp:status",
@@ -2153,7 +2153,7 @@ export const projects = [
       {
         kind: "learned",
         title: "쓰기 규칙을 DB 함수와 트리거로 두고 SQL 검사 211개로 확인했습니다",
-        desc: "MCP 서버 · CLI · 웹 앱이 같은 DB에 붙는 구조에서 규칙을 서버 코드에만 두면 다른 경로로 우회됩니다. DB 함수와 트리거로 강제하자 어느 경로로 들어와도 같은 규칙이 적용됐고, SQL 검사 211개가 그 근거가 됐습니다.",
+        desc: "MCP 서버, CLI, 웹 앱이 같은 DB에 붙는 구조에서 규칙을 서버 코드에만 두면 다른 경로로 우회됩니다. DB 함수와 트리거로 강제하자 어느 경로로 들어와도 같은 규칙이 적용됐고, SQL 검사 211개가 그 근거가 됐습니다.",
       },
       {
         kind: "learned",
@@ -2178,7 +2178,7 @@ export const projects = [
       {
         kind: "learned",
         title: "157개 파일을 10.12에 한 번에 올려 충돌이 커졌습니다",
-        desc: "10.08부터 만든 코드가 10.12에야 PR 하나(157개 파일)로 올라갔고, 그사이 팀 저장소에는 다른 tsconfig · Prettier 폭 · 폴더 구조가 쌓였습니다.",
+        desc: "10.08부터 만든 코드가 10.12에야 PR 하나(157개 파일)로 올라갔고, 그사이 팀 저장소에는 다른 tsconfig, Prettier 폭, 폴더 구조가 쌓였습니다.",
       },
       {
         kind: "open",
@@ -2212,7 +2212,7 @@ export const projects = [
     cardSummary: "카페24 기반 쇼핑몰 두 곳의 UI/UX 구현과 퍼블리싱",
     tags: ["UI/UX", "카페24", "Figma", "퍼블리싱"],
     type: "외주 프로젝트",
-    role: "UI/UX · 퍼블리싱",
+    role: "UI/UX, 퍼블리싱",
     summary:
       "카페24 기반 쇼핑몰 두 곳을 구축했습니다. 페이지당 1~2일 기준을 세우고, 진행 상황을 클라이언트와 디자이너에게 미리 알리며 일했습니다.",
     focus: {
@@ -2223,7 +2223,7 @@ export const projects = [
       {
         name: "RANGE 쇼핑몰 구축",
         period: "2026.02 ~ 2026.03",
-        desc: "페이지당 1~2일이라는 현실적인 일정 기준을 세우고, 클라이언트·디자이너에게 진행 상황을 미리 알려 기한 안에 차질 없이 오픈했습니다.",
+        desc: "페이지당 1~2일이라는 현실적인 일정 기준을 세우고, 클라이언트, 디자이너에게 진행 상황을 미리 알려 기한 안에 차질 없이 오픈했습니다.",
         tags: ["UI/UX", "카페24", "Figma"],
         link: { label: "range8.kr", href: "https://range8.kr/" },
       },
