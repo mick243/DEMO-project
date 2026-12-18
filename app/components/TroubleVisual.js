@@ -14,6 +14,46 @@ function changeLabel(before, after) {
   return `${pct > 0 ? "+" : "−"}${Math.abs(pct).toFixed(digits)}%`;
 }
 
+/**
+ * 원형 게이지 — 첫 번째(대표) 지표에 씁니다. Healthcare 대시보드의 겹반원 게이지를 따랐습니다.
+ * 바깥 호 = 이전(전체), 안쪽 호 = 이후가 이전의 몇 %인지. 가운데 큰 글씨는 이후 값, 작은 글씨는 이전 값입니다.
+ * 새 숫자는 만들지 않고 데이터의 값만 다시 그립니다.
+ */
+function Gauge({ row }) {
+  const ratio = Math.min(Math.max(row.after / (row.before || 1), 0.008), 1);
+  const change = row.change ?? changeLabel(row.before, row.after);
+  const arc = (r) => `M ${100 - r} 100 A ${r} ${r} 0 0 1 ${100 + r} 100`;
+  return (
+    <div className="tv-gauge" title={`${row.label} 이전: ${row.beforeText}, 이후: ${row.afterText}`}>
+      <div className="tv-gauge-head">
+        <span className="tv-row-label">{row.label}</span>
+        {change && <span className="tv-change">{change}</span>}
+      </div>
+      <div className="tv-gauge-body">
+        <svg viewBox="0 0 200 108" className="tv-gauge-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="tvg" x1="0" x2="1">
+              <stop offset="0" stopColor="#39c5bb" />
+              <stop offset="1" stopColor="#b8e65a" />
+            </linearGradient>
+          </defs>
+          <path d={arc(88)} pathLength="100" className="tv-arc-before" />
+          <path d={arc(68)} pathLength="100" className="tv-arc-track" />
+          <path d={arc(68)} pathLength="100" className="tv-arc-after" strokeDasharray={`${ratio * 100} 100`} />
+        </svg>
+        <div className="tv-gauge-num">
+          <b>{row.afterText}</b>
+          <span>/ {row.beforeText}</span>
+        </div>
+      </div>
+      <div className="tv-gauge-legend">
+        <span>이전 {row.beforeText}</span>
+        <span>이후 {row.afterText}</span>
+      </div>
+    </div>
+  );
+}
+
 function CompareRow({ row }) {
   const max = Math.max(row.before, row.after);
   // 값이 아주 작아도 막대가 있다는 것은 보이게 최소 폭을 둡니다. 실제 값은 옆 숫자가 말합니다.
@@ -77,10 +117,16 @@ export default function TroubleVisual({ visual }) {
   if (!visual) return null;
   if (visual.type === "compare") {
     return (
-      <figure className="tv tv-compare">
-        {visual.rows.map((row) => (
-          <CompareRow key={row.label} row={row} />
-        ))}
+      <figure className="tv tv-compare tv-mixed">
+        {/* 첫 지표는 원형 게이지, 나머지 지표는 가로 막대 */}
+        <Gauge row={visual.rows[0]} />
+        {visual.rows.length > 1 && (
+          <div className="tv-rest">
+            {visual.rows.slice(1).map((row) => (
+              <CompareRow key={row.label} row={row} />
+            ))}
+          </div>
+        )}
         {visual.note && <figcaption className="tv-note">{visual.note}</figcaption>}
       </figure>
     );

@@ -331,25 +331,30 @@ export default function ProjectDetail({ params }) {
             {project.troubles?.length > 0 && (
               <>
                 <SectionHead id="troubles" title={detailCopy.troublesTitle} />
-                <ol className="troubles">
+                {/* Healthcare Analytics 양식 — 왼쪽 작은 번호 라벨, 오른쪽 큰 제목 + 문제 · 원인 · 해결 · 결과 네 칸 + 그래프. 내용은 그대로입니다. */}
+                <ol className="hc-list">
                   {project.troubles.map((t, i) => (
-                    <li key={t.title} className="trouble">
-                      <span className="trouble-no">{String(i + 1).padStart(2, "0")}</span>
-                      <h3 className="trouble-title">{t.title}</h3>
-                      <dl className="resume-star trouble-steps">
-                        {TROUBLE_STEPS.filter(([key]) => t[key]).map(([key, label]) => (
-                          <div key={key}>
-                            <dt>{label}</dt>
-                            <dd>{t[key]}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                      <TroubleVisual visual={t.visual} />
-                      {t.more && (
-                        <Link href={t.more.href} className="trouble-more">
-                          {t.more.label}
-                        </Link>
-                      )}
+                    <li key={t.title} className="hc-item">
+                      <span className="hc-label">{String(i + 1).padStart(2, "0")}</span>
+                      <div className="hc-main">
+                        <h3 className="hc-title">{t.title}</h3>
+                        <dl className="hc-cols">
+                          {TROUBLE_STEPS.filter(([key]) => t[key]).map(([key, label]) => (
+                            <div key={key}>
+                              <dt>{label}</dt>
+                              <dd>{t[key]}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                        <div className="hc-visual">
+                          <TroubleVisual visual={t.visual} />
+                        </div>
+                        {t.more && (
+                          <Link href={t.more.href} className="trouble-more">
+                            {t.more.label}
+                          </Link>
+                        )}
+                      </div>
                     </li>
                   ))}
                 </ol>
@@ -434,23 +439,26 @@ export default function ProjectDetail({ params }) {
                   title="작동 화면"
                   desc={detailCopy.screensDesc}
                 />
-                <div className="shots">
-                  {project.gallery.map((g) => (
-                    <figure key={g.src} className={`shot${project.galleryPortrait ? " portrait" : ""}`}>
-                      {/* anim 이 있으면 실제 작동을 녹화한 움직이는 WebP 를 보여 주고, 움직임 줄이기를 켠 사람에게는 src(정지 화면)를 줍니다. */}
-                      {g.anim ? (
-                        <picture>
-                          <source srcSet={g.src} media="(prefers-reduced-motion: reduce)" />
-                          <img src={g.anim} alt={g.caption} loading="lazy" />
-                        </picture>
-                      ) : (
-                        <img src={g.src} alt={g.caption} loading="lazy" />
-                      )}
-                      <figcaption>
+                {/* Kolo 양식 — 큰 둥근 패널 안에서 한쪽은 작동 화면, 반대쪽은 캡션 + 구현 메모. 좌우가 번갈아 놓입니다. 구현 메모는 접지 않고 펼쳐 둡니다. */}
+                <div className="kp-list">
+                  {project.gallery.map((g, idx) => (
+                    <figure key={g.src} className={`kp-panel${idx % 2 ? " flip" : ""}${project.galleryPortrait ? " portrait" : ""}`}>
+                      <div className="kp-media">
+                        {/* anim 이 있으면 실제 작동을 녹화한 움직이는 WebP 를 보여 주고, 움직임 줄이기를 켠 사람에게는 src(정지 화면)를 줍니다. */}
+                        {g.anim ? (
+                          <picture>
+                            <source srcSet={g.src} media="(prefers-reduced-motion: reduce)" />
+                            <img src={g.anim} alt={g.caption} loading="lazy" />
+                          </picture>
+                        ) : (
+                          <img src={g.src} alt={g.caption} loading="lazy" />
+                        )}
+                      </div>
+                      <figcaption className="kp-text">
                         <p className="shot-caption">{g.caption}</p>
                         {g.tech && (
-                          <details className="shot-more">
-                            <summary>구현 메모</summary>
+                          <div className="kp-memo">
+                            <h4 className="kp-memo-label">구현 메모</h4>
                             <div className="shot-tech">
                               {techLines(g.tech).map((line, i) => (
                                 <div key={i} className="shot-tech-line">
@@ -459,7 +467,7 @@ export default function ProjectDetail({ params }) {
                                 </div>
                               ))}
                             </div>
-                          </details>
+                          </div>
                         )}
                       </figcaption>
                     </figure>
@@ -475,12 +483,13 @@ export default function ProjectDetail({ params }) {
                   eyebrow="Retrospective"
                   title="배운 것과 남은 것"
                 />
-                <ul className="lessons">
+                {/* Portfolio site 양식 — 얇은 선 아래 2열 카드, 카드마다 제목 · 설명 · 아래 모노체 캡션(배운 것 / 남은 것). 내용은 그대로입니다. */}
+                <ul className="pl-grid">
                   {project.learned.map((l) => (
-                    <li key={l.title} className={`lesson ${l.kind}`}>
-                      <span className="lesson-flag">{l.kind === "open" ? "남은 것" : "배운 것"}</span>
-                      <h3 className="lesson-title">{l.title}</h3>
-                      <p className="lesson-desc">{l.desc}</p>
+                    <li key={l.title} className={`pl-card ${l.kind}`}>
+                      <h3 className="pl-title">{l.title}</h3>
+                      <p className="pl-desc">{l.desc}</p>
+                      <span className="pl-flag">{l.kind === "open" ? "남은 것" : "배운 것"}</span>
                     </li>
                   ))}
                 </ul>
