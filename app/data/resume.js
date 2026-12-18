@@ -224,7 +224,7 @@ export const resume = {
         "토큰이 화면에 찍히는 경로를 막아 토큰 노출 차단",
         [
           "Cloud Run 운영 서버의 성능을 측정했습니다.",
-          "48시간 요청 2,511건, 응답 p50 0.22초, hooks p95 0.65초, 메모리 최대 약 200MiB, CPU 최대 26%",
+          "48시간 요청 2,251건, 응답 p50 0.22초, hooks p95 0.65초, 메모리 최대 약 200MiB, CPU 최대 26%",
         ],
       ],
       stack: "TypeScript, Node.js, MCP SDK, Supabase, PostgreSQL, Cloud Run, React, Vite, PWA",
