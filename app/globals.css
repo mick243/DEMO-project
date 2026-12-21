@@ -2237,6 +2237,41 @@ body:has(.detail) {
 .kp-memo-label, .hc-label, .pl-flag, .tv-bar-name, .tv-row-label { font-family: var(--font-mono); }
 .kp-memo { border-top-color: rgba(28, 28, 26, 0.14); }
 
+/* 위아래로 쌓기 — 캡션(제목 역할) → 화면(패널 폭 전체) → 구현 메모. 좌우 번갈기는 쓰지 않습니다. */
+.kp-panel:has(.kp-memo-wide),
+.kp-panel.flip:has(.kp-memo-wide) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.kp-panel:has(.kp-memo-wide) .kp-text { order: 1; padding-top: 0; }
+.kp-panel:has(.kp-memo-wide) .kp-media { order: 2; position: static; }
+.kp-panel:has(.kp-memo-wide) .shot-caption { max-width: 40em; }
+.kp-memo-wide { order: 3; padding-top: 20px; min-width: 0; }
+/* 카드 겹침 줄이기 — 흰 상자 · 왼쪽 선 · 안쪽 여백을 빼서 코드가 폭을 꽉 채웁니다. */
+.kp-memo-wide .shot-tech { padding: 0; background: none; border: 0; border-radius: 0; }
+.kp-memo-wide .shot-tech-line p { max-width: 760px; }
+.kp-memo-wide .shot-tech-code code { font-size: 13px; }
+
+/* 세로로 긴 화면(휴대폰)은 쌓으면 양옆이 비므로 옆에 둡니다 — 한쪽은 화면, 반대쪽은 캡션 위 · 구현 메모 아래. 좌우 번갈기는 그대로. */
+.kp-panel.portrait:has(.kp-memo-wide) {
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(28px, 4vw, 52px);
+  row-gap: 0;
+  align-items: start;
+}
+.kp-panel.portrait.flip:has(.kp-memo-wide) { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); }
+.kp-panel.portrait:has(.kp-memo-wide) .kp-media { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: 24px; }
+.kp-panel.portrait:has(.kp-memo-wide) .kp-text { grid-column: 2; grid-row: 1; }
+.kp-panel.portrait:has(.kp-memo-wide) .kp-memo-wide { grid-column: 2; grid-row: 2; margin-top: 22px; padding-top: 16px; }
+.kp-panel.portrait.flip:has(.kp-memo-wide) .kp-media { grid-column: 2; }
+.kp-panel.portrait.flip:has(.kp-memo-wide) .kp-text,
+.kp-panel.portrait.flip:has(.kp-memo-wide) .kp-memo-wide { grid-column: 1; }
+@media (max-width: 860px) {
+  .kp-panel.portrait:has(.kp-memo-wide),
+  .kp-panel.portrait.flip:has(.kp-memo-wide) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 24px; }
+  .kp-list .kp-panel.portrait.kp-panel:has(.kp-memo-wide) > * { grid-column: auto; grid-row: auto; }
+  .kp-panel.portrait:has(.kp-memo-wide) .kp-media { position: static; }
+  .kp-panel.portrait:has(.kp-memo-wide) .kp-memo-wide { margin-top: 0; }
+}
+
 /* 트러블슈팅 번호는 점 글씨 */
 .hc-label { font-family: var(--font-dot); font-size: 26px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; padding-top: 6px; }
 .hc-item { border-top-color: rgba(28, 28, 26, 0.16); }
