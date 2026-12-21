@@ -21,14 +21,14 @@ export const heroChecklist = [
 ];
 
 // 홈 폴더 · 아래 탭이 함께 쓰는 목록입니다. 한 칸이 페이지 하나입니다(12-03 A' — 이전 히어로는 claude/portfolio-homepage-pdf-audit-82a280 에 있음).
+// 12-21 에 기술 스택 · 교육 두 칸을 한 페이지(/skills)로 묶어, 홈 폴더 셋 · 아래 탭 넷(홈 + 셋)이 됐습니다.
 // 아래 탭의 맨 앞 칸입니다(12-03 — 위쪽 헤더를 없애며 홈 가는 길을 여기로).
 export const homeItem = { href: "/", label: "홈" };
 
 export const navItems = [
-  { href: "/skills", label: "기술 스택" },
+  { href: "/skills", label: "기술 스택과 교육", short: "기술, 교육" },
   { href: "/projects", label: "프로젝트" },
   // { href: "/process", label: "진행 방식" },
-  { href: "/education", label: "교육" },
   { href: "/about", label: "이력서와 연락처", short: "이력서, 연락처" },
 ];
 

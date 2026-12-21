@@ -249,7 +249,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .hero-folders {
   display: grid;
-  grid-template-columns: repeat(4, 120px);
+  grid-auto-flow: column;
+  grid-auto-columns: 120px;
   gap: 36px;
 }
 .folder-link {
@@ -289,7 +290,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 @media (max-width: 760px) {
   .hero-board { padding-top: 64px; padding-bottom: 40px; }
-  .hero-folders { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
+  .hero-folders { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 28px 12px; }
   .hero-folder .folder-svg { width: 88px; }
 }
  
@@ -339,7 +340,10 @@ body .footer { padding-bottom: calc(40px + 92px); }
     left: 0; right: 0; bottom: 0;
     transform: none;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    /* 칸 너비는 화면의 1/5 로 두고(칸이 다섯이던 때의 간격), 칸 수가 줄어도 가운데로 모읍니다(12-21 — 지금 넷). */
+    grid-auto-flow: column;
+    grid-auto-columns: 20%;
+    justify-content: center;
     gap: 0;
     padding: 6px 2px calc(6px + env(safe-area-inset-bottom));
     border: none;
