@@ -4,7 +4,7 @@ import Icon from "./Icons";
 import Folder from "./Folder";
 import { profile, heroChecklist, navItems, heroFoldersLabel } from "../data/portfolioData";
 
-// 홈 첫 화면 전체입니다. 큰 직무명과 이름, 아래에 네 페이지로 가는 폴더(12-03 A').
+// 홈 첫 화면 전체입니다. 큰 직무명과 이름, 아래에 페이지로 가는 폴더 셋(기술 스택과 교육 · 프로젝트 · 이력서와 연락처, 12-21).
 export default function Hero() {
   return (
     <section id="top" className="hero">

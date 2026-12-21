@@ -7,7 +7,7 @@ import HomeIcon from "./HomeIcon";
 import { homeItem, navItems } from "../data/portfolioData";
 
 // 위쪽 헤더 대신, 모든 하위 페이지 아래에 붙는 탭입니다(12-03).
-// 맨 앞은 홈, 그 뒤로 폴더 넷. PC 에서는 가운데에 뜬 막대, 모바일에서는 아래에 꽉 찬 줄입니다.
+// 맨 앞은 홈, 그 뒤로 홈 폴더와 같은 칸(지금 셋). PC 에서는 가운데에 뜬 막대, 모바일에서는 아래에 꽉 찬 줄입니다.
 export default function TabBar() {
   const pathname = usePathname();
   // 프로젝트 상세 · 딥다이브는 '프로젝트' 에 표시를 답니다.
