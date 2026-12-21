@@ -439,7 +439,7 @@ export default function ProjectDetail({ params }) {
                   title="작동 화면"
                   desc={detailCopy.screensDesc}
                 />
-                {/* Kolo 양식 — 큰 둥근 패널 안에서 한쪽은 작동 화면, 반대쪽은 캡션 + 구현 메모. 좌우가 번갈아 놓입니다. 구현 메모는 접지 않고 펼쳐 둡니다. */}
+                {/* Kolo 양식 — 큰 둥근 패널. 가로 화면은 캡션 → 화면 → 구현 메모로 쌓고, 세로 화면(portrait)은 화면 옆에 캡션 · 구현 메모를 두고 좌우를 번갈아 놓습니다(배치는 globals.css). 구현 메모는 접지 않고 펼쳐 둡니다. */}
                 <div className="kp-list">
                   {project.gallery.map((g, idx) => (
                     <figure key={g.src} className={`kp-panel${idx % 2 ? " flip" : ""}${project.galleryPortrait ? " portrait" : ""}`}>
@@ -456,20 +456,21 @@ export default function ProjectDetail({ params }) {
                       </div>
                       <figcaption className="kp-text">
                         <p className="shot-caption">{g.caption}</p>
-                        {g.tech && (
-                          <div className="kp-memo">
-                            <h4 className="kp-memo-label">구현 메모</h4>
-                            <div className="shot-tech">
-                              {techLines(g.tech).map((line, i) => (
-                                <div key={i} className="shot-tech-line">
-                                  <p>{line.text}</p>
-                                  <TechCode code={line.code} />
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        )}
                       </figcaption>
+                      {/* 구현 메모는 화면 · 캡션 아래 줄로 내려 패널 가로 전체를 씁니다. 코드가 좁은 칸에 갇히지 않게 합니다. */}
+                      {g.tech && (
+                        <div className="kp-memo kp-memo-wide">
+                          <h4 className="kp-memo-label">구현 메모</h4>
+                          <div className="shot-tech">
+                            {techLines(g.tech).map((line, i) => (
+                              <div key={i} className="shot-tech-line">
+                                <p>{line.text}</p>
+                                <TechCode code={line.code} />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </figure>
                   ))}
                 </div>
